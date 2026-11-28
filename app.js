@@ -1,0 +1,223 @@
+import { LANGS, PACKS, T } from "./i18n.js";
+
+// ---------------------------------------------------------------------------
+// Configuración
+// ---------------------------------------------------------------------------
+const PRIVACY_URL = "https://www.joseba-bakartxo.com/politica-de-privacidad"; // TODO: confirmar URL real
+const ACK_TIMEOUT_MS = 12000;
+
+// ---------------------------------------------------------------------------
+// Estado
+// ---------------------------------------------------------------------------
+const params = new URLSearchParams(location.search);
+let lang = LANGS.includes(params.get("lang")) ? params.get("lang") : (LANGS.find((l) => (navigator.language || "").toLowerCase().startsWith(l)) || "es");
+let step = 0;            // 0 intro · 1 tu baztango · 2 milongas · 3 clases/encuentros · 4 alojamiento · 5 futuro · 6 gracias
+let sending = false;
+let parentOrigin = null; // se fija con el saludo del puente de Wix
+const answers = {};
+const app = document.getElementById("app");
+
+// ---------------------------------------------------------------------------
+// Definición de preguntas agrupadas (clave estable = nombre de campo en Wix)
+// ---------------------------------------------------------------------------
+function groups(t, s) {
+  const isHotel = answers.pack === "ep";
+  if (s === 2) return [
+    [t.gAmanecer, [["mJue", t.jue, "DJ Joseba Pagola · 23:00 – 07:00"], ["mVie", t.vie, "DJ Ignacio Cavalieri · 23:00 – 07:00"], ["mSab", t.sab, "DJ Carlos Cabral · 23:00 – 07:00"]]],
+    [t.gTarde, [["mBienvenida", t.bienvenida, `${t.juev} · DJ Gustavo Dicri`], ["mVespertina", t.vespertina, `${t.vier} · DJ Gustavo Dicri`], ["mAtardecer", t.atardecer, `${t.domi} · DJ Joseba Pagola`]]]
+  ];
+  if (s === 3) return [
+    [t.gClases, [["claseA", t.claseA, `${t.vier} · ${t.ambos}`], ["claseB", t.claseB, `${t.saba} · ${t.ambos}`]]],
+    [t.gEncuentro, [["coctel", t.coctel, t.juev], ["sidra", t.sidra, t.saba], ["txakoli", t.txakoli, t.domi], ["comida", t.comida, t.domi]]],
+    [t.gPista, [["pista", t.pista, t.pistaS], ["sonido", t.sonido, t.sonidoS], ["ambiente", t.ambiente, t.ambienteS]]],
+    [t.gOrg, [["informacion", t.info, t.infoS], ["reserva", t.reserva, t.reservaS], ["calidadPrecio", t.precio, t.precioS]]]
+  ];
+  if (s === 4 && isHotel) return [
+    [t.gEstancia, [["hHabitacion", t.habitacion, t.habitacionS], ["hLimpieza", t.limpieza, t.limpiezaS], ["hPersonal", t.personal, t.personalS], ["hParking", t.parking, t.parkingS]]],
+    [t.gComida, [["hDesayuno", t.desayuno, t.desayunoS], ["hPension", t.pension, t.pensionS]]],
+    [t.gTecho, [["hMismoTecho", t.techo, t.techoS]]]
+  ];
+  if (s === 4) return [
+    [t.gCada, [["xLlegada", t.llegada, t.llegadaS], ["xParking", t.parking, t.parkingS], ["xInformacion", t.infoExt, t.infoExtS], ["xParte", t.parte, t.parteS]]]
+  ];
+  return [];
+}
+
+// ---------------------------------------------------------------------------
+// Piezas de interfaz
+// ---------------------------------------------------------------------------
+const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+function scale(key, values, extraClass = "") {
+  return `<div class="scale ${extraClass}" role="radiogroup">${values.map(([v, label]) => `
+    <label class="seg${v === "na" ? " na" : ""}"><input type="radio" name="${key}" value="${v}"${String(answers[key]) === String(v) ? " checked" : ""} aria-label="${esc(label)}"><span>${esc(label)}</span></label>`).join("")}</div>`;
+}
+function rating(key, t) {
+  return scale(key, [[1, "1"], [2, "2"], [3, "3"], [4, "4"], [5, "5"], ["na", t.na]]);
+}
+function choice(key, legend, options) {
+  return `<fieldset class="q"><legend class="qh">${legend}</legend><div class="opts">${options.map((o, i) => `
+    <label class="opt"><input type="radio" name="${key}" value="${i}"${String(answers[key]) === String(i) ? " checked" : ""}><span>${esc(o)}</span></label>`).join("")}</div></fieldset>`;
+}
+function text(key, label, placeholder = "", rows = 3) {
+  return `<label class="q"><span class="qh">${label}</span><textarea class="fld" name="${key}" rows="${rows}" maxlength="1500" placeholder="${esc(placeholder)}">${esc(answers[key] || "")}</textarea></label>`;
+}
+function groupBlock([q, rows], t) {
+  return `<fieldset class="group"><legend class="qh">${q}</legend>${rows.map(([key, label, sub]) => `
+    <div class="row"><div class="rl"><b>${esc(label)}</b><small>${esc(sub)}</small></div>${rating(key, t)}</div>`).join("")}</fieldset>`;
+}
+const eb = (s) => `<span class="eb">${s}</span>`;
+
+// ---------------------------------------------------------------------------
+// Render
+// ---------------------------------------------------------------------------
+function render() {
+  const t = T[lang];
+  document.documentElement.lang = lang;
+  const isHotel = answers.pack === "ep";
+  const stepName = step === 4 ? (isHotel ? t.steps[4] : t.steps[5]) : step === 5 ? t.steps[6] : t.steps[step];
+  let body = "";
+
+  if (step === 0) body = `
+    <section class="stack">${eb(t.introEb)}<h2>${t.introH}</h2><p class="muted big">${t.introP}</p>
+      <div class="facts"><div><b>${t.f1v}</b><small>${t.f1l}</small></div><div><b>${t.f2v}</b><small>${t.f2l}</small></div><div><b>${t.f3v}</b><small>${t.f3l}</small></div></div></section>`;
+
+  if (step === 1) body = `
+    <section class="stack">${eb(t.steps[1])}
+      <fieldset class="q"><legend class="qh">${t.qPack}</legend><div class="packs">${PACKS.map(([id, name]) => `
+        <label class="pack"><input type="radio" name="pack" value="${id}"${answers.pack === id ? " checked" : ""}><span>${esc(name || t.packExt)}</span></label>`).join("")}</div></fieldset>
+      ${choice("ediciones", t.qEd, t.ed)}</section>`;
+
+  if (step >= 2 && step <= 4) {
+    const head = step === 4
+      ? `${eb(isHotel ? t.hotelEb : t.extEb)}<h2>${isHotel ? t.hotelH : t.extH}</h2>`
+      : eb(stepName);
+    body = `<section class="stack">${head}<p class="muted">${t.scale}</p>${groups(t, step).map((g) => groupBlock(g, t)).join("")}`;
+    if (step === 2) body += text("tanda", t.qTanda, t.phTanda, 2);
+    if (step === 3) body += `<fieldset class="group gold"><legend class="qh">${t.qNps}</legend><p class="muted">${t.npsS}</p>
+      <div class="scroll">${scale("nps", Array.from({ length: 11 }, (_, i) => [i, String(i)]), "nps")}</div></fieldset>`;
+    if (step === 4 && isHotel) body += choice("repetirHotel", t.qRepetir, t.repetir) + text("notaHotel", t.qHotelNota, t.phHotel);
+    body += `</section>`;
+  }
+
+  if (step === 5) body = `
+    <section class="stack">${eb(t.futEb)}<h2>${t.futH}</h2>
+      ${choice("ritmo", t.qRitmo, t.ritmo)}
+      ${text("momento", t.qMomento, t.phMomento)}
+      ${text("mejoras", t.qMejora)}
+      <label class="q"><span class="qh">${t.qSugerencia}</span><input class="fld" type="text" name="sugerencias" maxlength="500" value="${esc(answers.sugerencias || "")}"></label>
+      ${choice("volver", t.qVolver, t.volver)}
+      <label class="q"><span class="qh">${t.qEmail} <small class="muted">${t.emailS}</small></span><input class="fld" type="email" name="email" maxlength="200" placeholder="tu@email.com" value="${esc(answers.email || "")}"></label>
+      <label class="consent"><input type="checkbox" name="consentimiento"${answers.consentimiento ? " checked" : ""}><span>${esc(t.consent)} <a href="${PRIVACY_URL}" target="_blank" rel="noopener">${t.privacy}</a></span></label>
+    </section>`;
+
+  if (step === 6) body = `
+    <section class="stack center done">${eb(t.doneEb)}<h2>${t.doneH}</h2><p class="muted big">${t.doneP}</p><p class="sign">Joseba &amp; Bakartxo</p></section>`;
+
+  const progress = step > 0 && step < 6 ? `
+    <div class="progress"><div class="pl"><span>${stepName}</span><span>${step} / 5</span></div><div class="bar"><i style="width:${(step / 5) * 100}%"></i></div></div>` : "";
+
+  const nav = step < 6 ? `
+    <nav class="nav">${step > 0 ? `<button type="button" class="btn ghost" data-act="back">${t.back}</button>` : ""}<span class="sp"></span>
+      <span class="warn" id="warn" role="alert"></span>
+      <button type="button" class="btn primary" data-act="next"${sending ? " disabled" : ""}>${sending ? t.sending : step === 0 ? t.start : step === 5 ? t.send : t.next}</button></nav>` : "";
+
+  app.innerHTML = `
+    <header class="hero">
+      <div class="langs" role="group" aria-label="Idioma">${LANGS.map((l) => `<button type="button" data-lang="${l}" aria-pressed="${l === lang}">${l.toUpperCase()}</button>`).join("")}</div>
+      <div class="mk">20</div><div class="date">${t.date}</div>
+      <h1>Baztango <em>20.</em></h1><p class="lead">${t.lead}</p>
+    </header>
+    ${progress}
+    <main class="card">${body}${nav}</main>
+    <footer>${esc(t.footer)}</footer>`;
+}
+
+// ---------------------------------------------------------------------------
+// Eventos
+// ---------------------------------------------------------------------------
+app.addEventListener("change", (e) => {
+  const el = e.target;
+  if (!el.name) return;
+  if (el.type === "checkbox") answers[el.name] = el.checked;
+  else answers[el.name] = el.value;
+  if (el.name === "pack") warn("");
+});
+app.addEventListener("input", (e) => {
+  const el = e.target;
+  if (el.name && (el.tagName === "TEXTAREA" || el.type === "text" || el.type === "email")) answers[el.name] = el.value;
+});
+app.addEventListener("click", (e) => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  if (b.dataset.lang) { lang = b.dataset.lang; render(); return; }
+  if (b.dataset.act === "back") go(step - 1);
+  if (b.dataset.act === "next") next();
+});
+
+function warn(msg) { const w = document.getElementById("warn"); if (w) w.textContent = msg; }
+function go(s) { step = Math.max(0, Math.min(6, s)); render(); window.scrollTo({ top: 0, behavior: "smooth" }); }
+
+function next() {
+  const t = T[lang];
+  if (step === 1 && !answers.pack) return warn(t.needPack);
+  if (step === 5) {
+    if ((answers.email || "").trim() && !answers.consentimiento) return warn(t.needConsent);
+    return submit();
+  }
+  go(step + 1);
+}
+
+// ---------------------------------------------------------------------------
+// Envío: la encuesta habla con el puente del bloque HTML de Wix (wix/bloque-html.html),
+// que reenvía la respuesta al código de página Velo (wix/pagina-encuesta.js).
+// ---------------------------------------------------------------------------
+function payload() {
+  const t = T.es;
+  const isHotel = answers.pack === "ep";
+  const num = (k) => (answers[k] === undefined || answers[k] === "na" ? null : Number(answers[k]));
+  const opt = (k, list) => (answers[k] === undefined ? null : list[Number(answers[k])]);
+  const str = (k, max = 1500) => ((answers[k] || "").trim().slice(0, max) || null);
+  const out = {
+    idioma: lang,
+    pack: (PACKS.find(([id]) => id === answers.pack) || [])[1] || t.packExt,
+    alojadoHotel: isHotel,
+    ediciones: opt("ediciones", t.ed),
+    tanda: str("tanda"),
+    nps: num("nps"),
+    repetirHotel: isHotel ? opt("repetirHotel", t.repetir) : null,
+    notaHotel: isHotel ? str("notaHotel") : null,
+    ritmo: opt("ritmo", t.ritmo),
+    momento: str("momento"),
+    mejoras: str("mejoras"),
+    sugerencias: str("sugerencias", 500),
+    volver: opt("volver", t.volver),
+    email: answers.consentimiento ? str("email", 200) : null,
+    consentimiento: !!answers.consentimiento && !!str("email", 200)
+  };
+  for (const s of [2, 3, 4]) for (const [, rows] of groups(t, s)) for (const [key] of rows) out[key] = num(key);
+  return out;
+}
+
+const pending = new Map();
+function submit() {
+  const t = T[lang];
+  if (window.parent === window || !parentOrigin) { warn(t.error); return; }
+  sending = true; render();
+  const id = Math.random().toString(36).slice(2);
+  const timer = setTimeout(() => { pending.delete(id); sending = false; render(); warn(t.error); }, ACK_TIMEOUT_MS);
+  pending.set(id, timer);
+  window.parent.postMessage({ type: "bz-submit", id, payload: payload() }, parentOrigin);
+}
+
+window.addEventListener("message", (e) => {
+  const d = e.data;
+  if (!d || typeof d !== "object" || e.source !== window.parent) return;
+  if (d.type === "bz-hello") { parentOrigin = e.origin; return; }
+  if (d.type === "bz-ack" && e.origin === parentOrigin && pending.has(d.id)) {
+    clearTimeout(pending.get(d.id)); pending.delete(d.id); sending = false;
+    if (d.ok) go(6); else { render(); warn(T[lang].error); }
+  }
+});
+
+render();

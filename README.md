@@ -1,0 +1,53 @@
+# Baztango 20 · Cuestionario de satisfacción
+
+Encuesta posterior al festival **Baztango 20** (26–29 noviembre 2026, Hotel Luze El Toro, Berrioplano), con la estética de la landing (`joteiza003/baztango-landing`) y en 5 idiomas (ES / EU / EN / FR / DE).
+
+- **Web:** https://joteiza003.github.io/baztango-encuesta/ (GitHub Pages, rama `main`, carpeta raíz)
+- **Dónde se ve:** dentro de una página de Wix, en un bloque HTML
+- **Dónde se guardan las respuestas:** colección CMS de Wix `EncuestaBaztango20`
+
+## Recorrido
+
+1. Bienvenida
+2. Tu Baztango: pack (obligatorio) y ediciones vividas
+3. Milongas y DJs: milongas hasta el amanecer (jue, vie, sáb) y de tarde (bienvenida, vespertina, atardecer)
+4. Clases y encuentros: clases de Bakartxo, momentos de encuentro, pista y organización, y recomendación 0–10
+5. Según el pack:
+   - **Estado Puro + Hotel** → estancia, comida, todo bajo el mismo techo, si repetiría y nota para el hotel
+   - **Resto** → llegada, parking, información para no alojados y sentirse parte del encuentro
+6. Hacia Baztango 21: ritmo, momento favorito, mejoras, sugerencias, si volverá y email opcional con consentimiento
+
+Idioma: `?lang=eu|en|fr|de` en la URL, o el selector de la cabecera. Por defecto, el del navegador.
+
+## Cómo llegan las respuestas a Wix
+
+```
+encuesta (GitHub Pages) ──postMessage──▶ bloque HTML de Wix (puente) ──▶ código de página Velo ──▶ CMS
+                         ◀──── confirmación (bz-ack) ─────────────────────
+```
+
+La encuesta solo muestra "Gracias" cuando Wix confirma que la respuesta se ha guardado.
+
+## Montaje en Wix
+
+1. **Activar el modo desarrollador** del sitio (Dev Mode / Velo).
+2. **Crear la colección CMS** `EncuestaBaztango20`. Permisos: *Formulario* (cualquiera puede añadir; solo administradores leen).
+   Campos (el ID de campo exactamente así):
+
+   | Tipo | Campos |
+   |---|---|
+   | Texto | `idioma`, `pack`, `ediciones`, `tanda`, `repetirHotel`, `notaHotel`, `ritmo`, `momento`, `mejoras`, `sugerencias`, `volver`, `email` |
+   | Booleano | `alojadoHotel`, `consentimiento` |
+   | Número | `nps`, `mJue`, `mVie`, `mSab`, `mBienvenida`, `mVespertina`, `mAtardecer`, `claseA`, `claseB`, `coctel`, `sidra`, `txakoli`, `comida`, `pista`, `sonido`, `ambiente`, `informacion`, `reserva`, `calidadPrecio`, `hHabitacion`, `hLimpieza`, `hPersonal`, `hParking`, `hDesayuno`, `hPension`, `hMismoTecho`, `xLlegada`, `xParking`, `xInformacion`, `xParte` |
+
+   Las valoraciones van de 1 a 5 (vacío = N/A o sin responder); `nps` de 0 a 10. Las respuestas de opción se guardan siempre en castellano para poder comparar, y `idioma` indica en qué idioma se respondió.
+3. **Crear la página** (p. ej. `/baztango/encuesta`), fondo `#05060a`, y añadir *Insertar código → Insertar HTML*:
+   - modo **Código**, pegar `wix/bloque-html.html`
+   - ID del elemento: `encuesta`
+   - ancho completo; alto ~1100 px en escritorio (la encuesta hace scroll dentro del bloque)
+4. **Pegar el código de página** `wix/pagina-encuesta.js` en el panel de código de esa página.
+5. Publicar y hacer una respuesta de prueba; comprobar que aparece en el CMS y borrarla.
+
+## Pendiente
+
+- URL real de la política de privacidad (`PRIVACY_URL` en `app.js`).

@@ -1,0 +1,34 @@
+<!-- Pegar en Wix: Añadir > Insertar código > Insertar HTML > "Código" (no "Dirección web").
+     Carga la encuesta desde GitHub Pages y hace de puente entre la encuesta y el código de la página (Velo). -->
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>html,body{margin:0;height:100%;background:#05060a}iframe{border:0;width:100%;height:100%;display:block}</style>
+</head>
+<body>
+<iframe id="encuesta" title="Baztango 20 · Cuestionario de satisfacción" src="https://joteiza003.github.io/baztango-encuesta/"></iframe>
+<script>
+  var ORIGIN = "https://joteiza003.github.io";
+  var frame = document.getElementById("encuesta");
+
+  // 1) Saludo: la encuesta aprende a quién debe responder
+  frame.addEventListener("load", function () {
+    frame.contentWindow.postMessage({ type: "bz-hello" }, ORIGIN);
+  });
+
+  window.addEventListener("message", function (e) {
+    var d = e.data;
+    if (!d || typeof d !== "object") return;
+    // 2) Respuesta de la encuesta -> página de Wix
+    if (e.origin === ORIGIN && e.source === frame.contentWindow && d.type === "bz-submit") {
+      window.parent.postMessage(d, "*");
+    }
+    // 3) Confirmación de la página de Wix -> encuesta
+    else if (e.source === window.parent && d.type === "bz-ack") {
+      frame.contentWindow.postMessage(d, ORIGIN);
+    }
+  });
+</script>
+</body>
+</html>
