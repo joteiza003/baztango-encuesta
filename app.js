@@ -202,19 +202,20 @@ function payload() {
 const pending = new Map();
 function submit() {
   const t = T[lang];
-  if (window.parent === window || !parentOrigin) { warn(t.error); return; }
+  if (window.parent === window) { warn(t.error); return; }
   sending = true; render();
   const id = Math.random().toString(36).slice(2);
   const timer = setTimeout(() => { pending.delete(id); sending = false; render(); warn(t.error); }, ACK_TIMEOUT_MS);
   pending.set(id, timer);
-  window.parent.postMessage({ type: "bz-submit", id, payload: payload() }, parentOrigin);
+  // Con el puente de Wix conocemos su origen; si la encuesta está incrustada directamente, se envía a la página padre.
+  window.parent.postMessage({ type: "bz-submit", id, payload: payload() }, parentOrigin || "*");
 }
 
 window.addEventListener("message", (e) => {
   const d = e.data;
   if (!d || typeof d !== "object" || e.source !== window.parent) return;
   if (d.type === "bz-hello") { parentOrigin = e.origin; return; }
-  if (d.type === "bz-ack" && e.origin === parentOrigin && pending.has(d.id)) {
+  if (d.type === "bz-ack" && (!parentOrigin || e.origin === parentOrigin) && pending.has(d.id)) {
     clearTimeout(pending.get(d.id)); pending.delete(d.id); sending = false;
     if (d.ok) go(6); else { render(); warn(T[lang].error); }
   }
