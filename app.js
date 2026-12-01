@@ -1,4 +1,4 @@
-import { LANGS, PACKS, T } from "./i18n.js?v=20261201w";
+import { LANGS, PACKS, T } from "./i18n.js?v=20261201x";
 
 // ---------------------------------------------------------------------------
 // Configuración
@@ -32,14 +32,14 @@ function groups(t, s) {
     [t.gClases, [["claseA", t.claseA, `${t.vier} · ${t.ambos}`], ["claseB", t.claseB, `${t.saba} · ${t.ambos}`]]]
   ];
   if (s === 4) return [
-    [t.gEncuentro, [["coctel", t.coctel, t.juev, "sugCoctel"], ["sidra", t.sidra, t.saba], ["txakoli", t.txakoli, t.domi, "sugTxakoli"], ["comida", t.comida, t.domi, "sugComida"]]]
+    [t.gEncuentro, [["coctel", t.coctel, t.juev], ["sidra", t.sidra, t.saba], ["txakoli", t.txakoli, t.domi], ["comida", t.comida, t.domi]]]
   ];
   if (s === 5) return [
     [t.gOrg, [["informacion", t.info, t.infoS], ["reserva", t.reserva, t.reservaS], ["calidadPrecio", t.precio, t.precioS]]]
   ];
   if (s === 6 && isHotel) return [
     [t.gEstancia, [["hHabitacion", t.habitacion, t.habitacionS], ["hLimpieza", t.limpieza, t.limpiezaS], ["hPersonal", t.personal, t.personalS], ["hParking", t.parking, t.parkingS]]],
-    [t.gComida, [["hDesayuno", t.desayuno, t.desayunoS, "sugDesayuno"], ["hPension", t.pension, t.pensionS, "sugPension"]]],
+    [t.gComida, [["hDesayuno", t.desayuno, t.desayunoS], ["hPension", t.pension, t.pensionS]]],
     [t.gTecho, [["hMismoTecho", t.techo, t.techoS]]]
   ];
   if (s === 6) return [
@@ -111,7 +111,7 @@ function render() {
       : eb(stepName);
     const G = groups(t, step).map((g) => groupBlock(g, t));
     body = `<section class="stack">${head}<p class="muted">${t.scale}</p>`;
-    if (step === 2) body += G[0] + G[1] + choice("prefVespertina", t.qVesp, t.oVesp) + G[2] + djBlock(t);
+    if (step === 2) body += G[0] + G[1] + G[2] + djBlock(t);
     else if (step === 3) body += choice("tomoClases", t.qTomoClases, t.oTomoClases) + `<div class="reveal-box" data-show-when="tomoClases"${answers.tomoClases === "0" ? "" : " hidden"}>${G[0]}</div>` + formatoBlock(t) + `<label class="q"><span class="qh">${t.qSugerencia}</span><input class="fld" type="text" name="sugerencias" maxlength="500" value="${esc(answers.sugerencias || "")}"></label>`;
     else if (step === 4) body += G[0] + choice("prefCubano", t.qCubano, t.oCubano);
     else body += G.join("");
@@ -350,7 +350,6 @@ function payload() {
     momento: str("momento"),
     mejoras: str("mejoras"),
     sugerencias: str("sugerencias", 500),
-    prefVespertina: opt("prefVespertina", t.oVesp),
     prefCubano: opt("prefCubano", t.oCubano),
     tomoClases: opt("tomoClases", t.oTomoClases),
     formatoClases: opt("formatoClases", t.oClases),
@@ -358,11 +357,6 @@ function payload() {
     djPropuesto1: str("djPropuesto1", 120),
     djPropuesto2: str("djPropuesto2", 120),
     djPropuesto3: str("djPropuesto3", 120),
-    sugCoctel: str("sugCoctel", 500),
-    sugTxakoli: str("sugTxakoli", 500),
-    sugComida: str("sugComida", 500),
-    sugDesayuno: isHotel ? str("sugDesayuno", 500) : null,
-    sugPension: isHotel ? str("sugPension", 500) : null,
     volver: opt("volver", t.volver),
     email: answers.consentimiento ? str("email", 200) : null,
     consentimiento: !!answers.consentimiento && !!str("email", 200)
