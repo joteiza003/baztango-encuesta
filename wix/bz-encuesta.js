@@ -29,7 +29,9 @@
         this.frame = this.shadowRoot.querySelector("iframe");
         // Saludo: la encuesta aprende a quién debe responder
         this.frame.addEventListener("load", () => this.frame.contentWindow.postMessage({ type: "bz-hello" }, ORIGIN));
-        this.frame.src = URL_ENCUESTA;
+        // Idioma del enlace (?lang=eu) -> encuesta
+        var lang = String(new URLSearchParams(window.location.search).get("lang") || "").toLowerCase();
+        this.frame.src = ["es", "eu", "en", "fr", "de"].indexOf(lang) >= 0 ? URL_ENCUESTA + "?lang=" + lang : URL_ENCUESTA;
       }
       window.addEventListener("message", this.onMessage);
 
