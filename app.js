@@ -63,7 +63,7 @@ function text(key, label, placeholder = "", rows = 3) {
   return `<label class="q"><span class="qh">${label}</span><textarea class="fld" name="${key}" rows="${rows}" maxlength="1500" placeholder="${esc(placeholder)}">${esc(answers[key] || "")}</textarea></label>`;
 }
 function groupBlock([q, rows], t) {
-  return `<fieldset class="group"><legend class="qh">${q}</legend>${rows.map(([key, label, sub]) => `
+  return `<fieldset class="group" data-tilt="3"><legend class="qh">${q}</legend>${rows.map(([key, label, sub]) => `
     <div class="row"><div class="rl"><b>${esc(label)}</b><small>${esc(sub)}</small></div>${rating(key, t)}</div>`).join("")}</fieldset>`;
 }
 const eb = (s) => `<span class="eb">${s}</span>`;
@@ -80,7 +80,7 @@ function render() {
 
   if (step === 0) body = `
     <section class="stack">${eb(t.introEb)}<h2>${t.introH}</h2><p class="muted big">${t.introP}</p>
-      <div class="facts"><div><b>${t.f1v}</b><small>${t.f1l}</small></div><div><b>${t.f2v}</b><small>${t.f2l}</small></div><div><b>${t.f3v}</b><small>${t.f3l}</small></div></div></section>`;
+      <div class="facts"><div data-tilt="10"><b>${t.f1v}</b><small>${t.f1l}</small></div><div data-tilt="10"><b>${t.f2v}</b><small>${t.f2l}</small></div><div data-tilt="10"><b>${t.f3v}</b><small>${t.f3l}</small></div></div></section>`;
 
   if (step === 1) body = `
     <section class="stack">${eb(t.steps[1])}
@@ -94,7 +94,7 @@ function render() {
       : eb(stepName);
     body = `<section class="stack">${head}<p class="muted">${t.scale}</p>${groups(t, step).map((g) => groupBlock(g, t)).join("")}`;
     if (step === 2) body += text("tanda", t.qTanda, t.phTanda, 2);
-    if (step === 3) body += `<fieldset class="group gold"><legend class="qh">${t.qNps}</legend><p class="muted">${t.npsS}</p>
+    if (step === 3) body += `<fieldset class="group gold" data-tilt="3"><legend class="qh">${t.qNps}</legend><p class="muted">${t.npsS}</p>
       <div class="scroll">${scale("nps", Array.from({ length: 11 }, (_, i) => [i, String(i)]), "nps")}</div></fieldset>`;
     if (step === 4 && isHotel) body += choice("repetirHotel", t.qRepetir, t.repetir) + text("notaHotel", t.qHotelNota, t.phHotel);
     body += `</section>`;
@@ -112,25 +112,41 @@ function render() {
     </section>`;
 
   if (step === 6) body = `
-    <section class="stack center done">${eb(t.doneEb)}<h2>${t.doneH}</h2><p class="muted big">${t.doneP}</p><p class="sign">Joseba &amp; Bakartxo</p></section>`;
+    <section class="stack center done"><img class="art-sm" src="assets/bruja.webp" alt="">${eb(t.doneEb)}<h2>${t.doneH}</h2><p class="muted big">${t.doneP}</p><p class="sign">Joseba &amp; Bakartxo</p></section>`;
 
+  const names = [t.steps[1], t.steps[2], t.steps[3], isHotel ? t.steps[4] : t.steps[5], t.steps[6]];
   const progress = step > 0 && step < 6 ? `
-    <div class="progress"><div class="pl"><span>${stepName}</span><span>${step} / 5</span></div><div class="bar"><i style="width:${(step / 5) * 100}%"></i></div></div>` : "";
+    <nav class="constellation" aria-label="${esc(stepName)} · ${step} / 5" style="--p:${((step - 1) / 4) * 100}%">
+      <div class="track"><i></i></div>
+      <ol>${names.map((n, i) => {
+        const s = i + 1, st = s < step ? "done" : s === step ? "now" : "";
+        return `<li class="${st}"><button type="button" ${s < step ? `data-goto="${s}"` : "tabindex=\"-1\""} aria-label="${esc(n)}"${s === step ? ' aria-current="step"' : ""}>${s}</button><small>${esc(n)}</small></li>`;
+      }).join("")}</ol>
+    </nav>` : "";
 
   const nav = step < 6 ? `
     <nav class="nav">${step > 0 ? `<button type="button" class="btn ghost" data-act="back">${t.back}</button>` : ""}<span class="sp"></span>
       <span class="warn" id="warn" role="alert"></span>
       <button type="button" class="btn primary" data-act="next"${sending ? " disabled" : ""}>${sending ? t.sending : step === 0 ? t.start : step === 5 ? t.send : t.next}</button></nav>` : "";
 
-  app.innerHTML = `
+  const langs = `<div class="langs" role="group" aria-label="Idioma">${LANGS.map((l) => `<button type="button" data-lang="${l}" aria-pressed="${l === lang}">${l.toUpperCase()}</button>`).join("")}</div>`;
+  const header = step === 0 ? `
     <header class="hero">
-      <div class="langs" role="group" aria-label="Idioma">${LANGS.map((l) => `<button type="button" data-lang="${l}" aria-pressed="${l === lang}">${l.toUpperCase()}</button>`).join("")}</div>
-      <div class="mk">20</div><div class="date">${t.date}</div>
-      <h1>Baztango <em>20.</em></h1><p class="lead">${t.lead}</p>
-    </header>
+      ${langs}
+      <div class="stage" data-tilt="10"><img class="art" src="assets/bruja.webp" alt="" width="820" height="843"></div>
+      <img class="wordmark" src="assets/wordmark.webp" alt="Baztango 20" width="900" height="145">
+      <div class="date">${t.date}</div>
+      <p class="lead">${t.lead}</p>
+    </header>` : `
+    <header class="topbar"><img class="wordmark" src="assets/wordmark.webp" alt="Baztango 20" width="900" height="145">${langs}</header>`;
+
+  app.innerHTML = `
+    ${header}
     ${progress}
-    <main class="card">${body}${nav}</main>
+    <main class="card${enterClass ? " " + enterClass : ""}">${body}${nav}</main>
     <footer>${esc(t.footer)}</footer>`;
+  enterClass = "";
+  if (window.BZFX) { window.BZFX.tilt(app); if (step === 6) setTimeout(() => window.BZFX.burst(), 350); }
 }
 
 // ---------------------------------------------------------------------------
@@ -151,12 +167,28 @@ app.addEventListener("click", (e) => {
   const b = e.target.closest("button");
   if (!b) return;
   if (b.dataset.lang) { lang = b.dataset.lang; render(); return; }
+  if (b.dataset.goto) { go(Number(b.dataset.goto)); return; }
   if (b.dataset.act === "back") go(step - 1);
   if (b.dataset.act === "next") next();
 });
 
 function warn(msg) { const w = document.getElementById("warn"); if (w) w.textContent = msg; }
-function go(s) { step = Math.max(0, Math.min(6, s)); render(); window.scrollTo({ top: 0, behavior: "smooth" }); }
+let enterClass = "", moving = false;
+function go(s) {
+  s = Math.max(0, Math.min(6, s));
+  if (moving || s === step) return;
+  const dir = s > step ? "next" : "back";
+  const card = app.querySelector(".card");
+  const reduce = window.BZFX && window.BZFX.reduce;
+  const swap = () => {
+    step = s; enterClass = "enter-" + dir; moving = false; render();
+    window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+  };
+  if (!card || reduce) return swap();
+  moving = true;
+  card.classList.add("leave-" + dir);
+  setTimeout(swap, 300);
+}
 
 function next() {
   const t = T[lang];

@@ -2,53 +2,86 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#07050a">
 <title>Baztango · Política de privacidad</title>
-<meta name="description" content="Política de privacidad de Baztango, el encuentro anual de tango de la Escuela de Baile J&B.">
+<meta name="description" content="Política de privacidad de Baztango, el encuentro anual de tango de la Escuela de Baile J&amp;B.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,600;1,6..96,400;1,6..96,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500;1,9..144,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
+<script src="fx.js"></script>
 <style>
-.doc{display:flex;flex-direction:column;gap:30px}
-.doc section{display:flex;flex-direction:column;gap:12px}
-.doc h2{font-size:clamp(24px,4vw,30px)}
-.doc p,.doc li{margin:0;font-size:16px;color:var(--muted)}
-.doc ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px}
-.doc strong{color:var(--ink);font-weight:700}
-.doc table{width:100%;border-collapse:collapse;font-size:14px}
-.doc th,.doc td{text-align:left;vertical-align:top;padding:12px 10px;border-top:1px solid var(--line-soft);color:var(--muted)}
-.doc th{font:800 11px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--gold);border-top:0}
-.doc td:first-child{color:var(--ink);font-weight:700}
-.tbl{overflow-x:auto}
-.toc{display:flex;flex-wrap:wrap;gap:8px}
-.toc a{font:700 12px var(--sans);text-decoration:none;padding:8px 14px;border:1px solid var(--line);border-radius:999px;color:var(--muted)}
-.toc a:hover{color:var(--gold);border-color:var(--gold)}
-.upd{font-size:13px;color:var(--faint)}
-.lang-block{display:flex;flex-direction:column;gap:28px}
+.readbar{position:fixed;top:0;left:0;right:0;height:3px;z-index:5;transform-origin:0 50%;transform:scaleX(var(--read,0));background:linear-gradient(90deg,var(--green-deep),var(--green),var(--red));box-shadow:0 0 16px var(--red)}
+.pv-top{position:relative;z-index:4;display:flex;justify-content:flex-end;padding:12px 0}
+.lang-block{display:flex;flex-direction:column;gap:34px}
 .lang-block[hidden]{display:none}
-.langs{align-self:center}
+.lang-block:not([hidden]){animation:inNext .7s var(--ease) both}
+.pv-hero{gap:18px;padding:30px 0 10px}
+.pv-hero .wordmark{width:min(80vw,440px)}
+.pv-hero h1{font-size:clamp(42px,8vw,76px);animation:stamp .9s .2s var(--spring) both}
+.pv-layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:32px;align-items:start}
+.pv-toc{position:sticky;top:76px;display:flex;flex-direction:column;gap:4px;padding:18px;border-radius:22px;border:1px solid var(--line);background:rgba(10,8,12,.7);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.pv-toc .eb{margin-bottom:8px}
+.pv-toc a{position:relative;display:flex;gap:10px;align-items:baseline;padding:9px 10px;border-radius:12px;text-decoration:none;font:600 14px var(--sans);color:var(--faint);transition:color .3s,background .3s,transform .35s var(--spring)}
+.pv-toc a b{font:400 12px var(--slab);color:rgba(246,236,217,.35);transition:color .3s}
+.pv-toc a:hover{color:var(--ink);transform:translateX(4px)}
+.pv-toc a.on{color:var(--ink);background:linear-gradient(90deg,rgba(229,50,43,.22),transparent)}
+.pv-toc a.on b{color:var(--red-2)}
+.pv-toc a.on::before{content:"";position:absolute;left:-1px;top:20%;bottom:20%;width:3px;border-radius:3px;background:var(--red);box-shadow:0 0 12px var(--red)}
+.doc{gap:0;padding:clamp(22px,4vw,40px)}
+.pv-sec{display:flex;flex-direction:column;gap:14px;padding:30px 0;border-top:1px dashed rgba(246,236,217,.1);scroll-margin-top:80px}
+.pv-sec:first-child{border-top:0;padding-top:4px}
+.doc h2{font-size:clamp(26px,4vw,36px)}
+.doc p,.doc li{margin:0;font-size:16px;color:var(--muted)}
+.doc ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px}
+.doc li{position:relative;padding-left:26px}
+.doc li::before{content:"";position:absolute;left:2px;top:.45em;width:12px;height:12px;background:var(--green);clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%)}
+.doc li:nth-child(even)::before{background:var(--red)}
+.doc strong{color:var(--ink);font-weight:700}
+.tbl{overflow-x:auto;border-radius:18px;border:1px solid var(--line);background:rgba(246,236,217,.02)}
+.doc table{width:100%;border-collapse:collapse;font-size:14px}
+.doc th,.doc td{text-align:left;vertical-align:top;padding:14px 16px;border-top:1px solid var(--line);color:var(--muted);transition:background .3s}
+.doc th{font:800 11px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--green-2);border-top:0;background:rgba(146,195,65,.06)}
+.doc td:first-child{color:var(--ink);font-weight:700}
+.doc tbody tr:hover td{background:rgba(229,50,43,.08)}
+.upd{padding-top:24px;font-size:13px!important;color:var(--faint)!important}
+.totop{position:fixed;right:18px;bottom:18px;z-index:5;width:48px;height:48px;border-radius:50%;border:1px solid var(--line-red);background:rgba(10,8,12,.8);color:var(--ink);font:400 18px var(--slab);cursor:pointer;opacity:0;transform:translateY(20px) scale(.8);transition:all .45s var(--spring)}
+.totop.show{opacity:1;transform:none}
+.totop:hover{background:var(--red)}
+@media (max-width:820px){
+  .pv-layout{grid-template-columns:1fr}
+  .pv-toc{position:relative;top:0;flex-direction:row;flex-wrap:wrap;gap:6px}
+  .pv-toc .eb{width:100%}
+  .pv-toc a{padding:8px 12px;border:1px solid var(--line);border-radius:999px;font-size:13px}
+  .pv-toc a.on::before{display:none}
+}
 </style>
 </head>
 <body>
-<div class="wrap">
-<div class="langs" role="group" aria-label="Idioma / Hizkuntza / Language / Langue / Sprache"><button type="button" data-set="es" aria-pressed="false">ES</button><button type="button" data-set="eu" aria-pressed="false">EU</button><button type="button" data-set="en" aria-pressed="false">EN</button><button type="button" data-set="fr" aria-pressed="false">FR</button><button type="button" data-set="de" aria-pressed="false">DE</button></div>
+<canvas id="sky" aria-hidden="true"></canvas>
+<div class="moon" aria-hidden="true"><img src="assets/luna.webp" alt=""></div>
+<div class="grain" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
+<div class="readbar" aria-hidden="true"></div>
+<div class="wrap" style="max-width:1080px">
+<div class="pv-top"><div class="langs" role="group" aria-label="Idioma / Hizkuntza / Language / Langue / Sprache"><button type="button" data-set="es" aria-pressed="false">ES</button><button type="button" data-set="eu" aria-pressed="false">EU</button><button type="button" data-set="en" aria-pressed="false">EN</button><button type="button" data-set="fr" aria-pressed="false">FR</button><button type="button" data-set="de" aria-pressed="false">DE</button></div></div>
 <article class="lang-block" lang="es" data-lang="es" data-title="Política de privacidad" hidden>
-<header class="hero">
-  <div class="mk">20</div>
-  <div class="date">Baztango · Escuela de Baile J&amp;B</div>
+<header class="hero pv-hero">
+  <img class="wordmark" src="assets/wordmark.webp" alt="Baztango 20" width="900" height="145">
   <h1>Política de <em>privacidad.</em></h1>
   <p class="lead">Cómo tratamos tus datos cuando te inscribes en Baztango, participas en el encuentro o respondes a nuestra encuesta.</p>
 </header>
-<main class="card doc">
-  <nav class="toc" aria-label="Contenido"><a href="#responsable-es">Responsable</a><a href="#datos-es">Qué datos</a><a href="#finalidades-es">Para qué</a><a href="#encuesta-es">Encuesta</a><a href="#imagenes-es">Fotos y vídeo</a><a href="#destinatarios-es">Destinatarios</a><a href="#conservacion-es">Conservación</a><a href="#derechos-es">Tus derechos</a></nav>
-  <section id="responsable-es">
+<div class="pv-layout">
+  <nav class="pv-toc" aria-label="Contenido"><span class="eb">Contenido</span><a href="#responsable-es" data-spy="responsable-es"><b>01</b>Responsable</a><a href="#datos-es" data-spy="datos-es"><b>02</b>Qué datos</a><a href="#finalidades-es" data-spy="finalidades-es"><b>03</b>Para qué</a><a href="#encuesta-es" data-spy="encuesta-es"><b>04</b>Encuesta</a><a href="#imagenes-es" data-spy="imagenes-es"><b>05</b>Fotos y vídeo</a><a href="#destinatarios-es" data-spy="destinatarios-es"><b>06</b>Destinatarios</a><a href="#conservacion-es" data-spy="conservacion-es"><b>07</b>Conservación</a><a href="#derechos-es" data-spy="derechos-es"><b>08</b>Tus derechos</a></nav>
+  <main class="card doc">
+  <section id="responsable-es" class="pv-sec" data-reveal>
     <span class="eb">1 · Responsable</span>
     <h2>Quién trata <em>tus datos</em></h2>
     <p>El responsable del tratamiento es la <strong>Escuela de Baile J&amp;B</strong> (Andoain, Gipuzkoa), que organiza Baztango, su encuentro anual de tango. Puedes contactar con nosotros a través de <a href="https://www.joseba-bakartxo.com/baztango">joseba-bakartxo.com/baztango</a>.</p>
     <p>Esta política se aplica a los datos que recogemos para el encuentro: inscripciones y reservas, comunicaciones, la propia celebración del evento y la encuesta de satisfacción.</p>
   </section>
-  <section id="datos-es">
+  <section id="datos-es" class="pv-sec" data-reveal>
     <span class="eb">2 · Qué datos</span>
     <h2>Qué datos <em>tratamos</em></h2>
     <ul>
@@ -60,7 +93,7 @@
     </ul>
     <p>No te pedimos datos especialmente protegidos (como datos de salud). Si nos cuentas voluntariamente alguna necesidad, por ejemplo una alergia para las comidas del pack, la usaremos solo para atenderla.</p>
   </section>
-  <section id="finalidades-es">
+  <section id="finalidades-es" class="pv-sec" data-reveal>
     <span class="eb">3 · Para qué</span>
     <h2>Finalidades y <em>base legal</em></h2>
     <div class="tbl"><table>
@@ -76,7 +109,7 @@
     </table></div>
     <p>No tomamos decisiones automatizadas ni elaboramos perfiles con tus datos.</p>
   </section>
-  <section id="encuesta-es">
+  <section id="encuesta-es" class="pv-sec" data-reveal>
     <span class="eb">4 · Encuesta</span>
     <h2>La encuesta <em>de satisfacción</em></h2>
     <ul>
@@ -86,12 +119,12 @@
       <li>Te pedimos que no incluyas en los comentarios datos personales tuyos ni de otras personas.</li>
     </ul>
   </section>
-  <section id="imagenes-es">
+  <section id="imagenes-es" class="pv-sec" data-reveal>
     <span class="eb">5 · Fotos y vídeo</span>
     <h2>Tu imagen <em>en el encuentro</em></h2>
     <p>Durante Baztango se toman fotografías y vídeos que podemos publicar en nuestra web y redes sociales para dar a conocer el encuentro. Si no quieres aparecer, díselo al equipo durante el evento o escríbenos después a través de la web y retiraremos las imágenes en las que se te identifique.</p>
   </section>
-  <section id="destinatarios-es">
+  <section id="destinatarios-es" class="pv-sec" data-reveal>
     <span class="eb">6 · Destinatarios</span>
     <h2>Con quién <em>los compartimos</em></h2>
     <p>No vendemos ni cedemos tus datos. Solo acceden a ellos quienes necesitamos para organizar el encuentro:</p>
@@ -101,7 +134,7 @@
       <li><strong>Administraciones públicas</strong>, cuando lo exija la ley (por ejemplo, la Agencia Tributaria).</li>
     </ul>
   </section>
-  <section id="conservacion-es">
+  <section id="conservacion-es" class="pv-sec" data-reveal>
     <span class="eb">7 · Conservación</span>
     <h2>Cuánto tiempo <em>los guardamos</em></h2>
     <ul>
@@ -111,32 +144,33 @@
       <li><strong>Fotos y vídeos:</strong> mientras sigan publicados, salvo que te opongas.</li>
     </ul>
   </section>
-  <section id="derechos-es">
+  <section id="derechos-es" class="pv-sec" data-reveal>
     <span class="eb">8 · Tus derechos</span>
     <h2>Lo que <em>puedes pedirnos</em></h2>
     <p>Puedes acceder a tus datos, rectificarlos o suprimirlos, oponerte a su tratamiento, limitarlo, pedir su portabilidad y retirar tu consentimiento en cualquier momento, sin que eso afecte a lo tratado antes. Escríbenos a través de <a href="https://www.joseba-bakartxo.com/baztango">joseba-bakartxo.com/baztango</a> indicando qué derecho quieres ejercer; podemos pedirte que acredites tu identidad.</p>
     <p>Si crees que no hemos tratado bien tus datos, puedes reclamar ante la Agencia Española de Protección de Datos (<a href="https://www.aepd.es" target="_blank" rel="noopener">aepd.es</a>) o ante la autoridad de protección de datos de tu país.</p>
   </section>
-  <p class="upd">Última actualización: diciembre de 2026.</p>
-</main>
+    <p class="upd">Última actualización: diciembre de 2026.</p>
+  </main>
+</div>
 <footer>Baztango · Escuela de Baile J&amp;B · <a href="https://www.joseba-bakartxo.com/baztango" target="_top">Ir a Baztango</a></footer>
 </article>
 <article class="lang-block" lang="eu" data-lang="eu" data-title="Pribatutasun politika" hidden>
-<header class="hero">
-  <div class="mk">20</div>
-  <div class="date">Baztango · Escuela de Baile J&amp;B</div>
+<header class="hero pv-hero">
+  <img class="wordmark" src="assets/wordmark.webp" alt="Baztango 20" width="900" height="145">
   <h1>Pribatutasun <em>politika.</em></h1>
   <p class="lead">Nola tratatzen ditugun zure datuak Baztangon izena ematen duzunean, topaketan parte hartzen duzunean edo gure inkesta erantzuten duzunean.</p>
 </header>
-<main class="card doc">
-  <nav class="toc" aria-label="Edukia"><a href="#responsable-eu">Arduraduna</a><a href="#datos-eu">Zer datu</a><a href="#finalidades-eu">Zertarako</a><a href="#encuesta-eu">Inkesta</a><a href="#imagenes-eu">Argazkiak</a><a href="#destinatarios-eu">Hartzaileak</a><a href="#conservacion-eu">Gordetzea</a><a href="#derechos-eu">Eskubideak</a></nav>
-  <section id="responsable-eu">
+<div class="pv-layout">
+  <nav class="pv-toc" aria-label="Edukia"><span class="eb">Edukia</span><a href="#responsable-eu" data-spy="responsable-eu"><b>01</b>Arduraduna</a><a href="#datos-eu" data-spy="datos-eu"><b>02</b>Zer datu</a><a href="#finalidades-eu" data-spy="finalidades-eu"><b>03</b>Zertarako</a><a href="#encuesta-eu" data-spy="encuesta-eu"><b>04</b>Inkesta</a><a href="#imagenes-eu" data-spy="imagenes-eu"><b>05</b>Argazkiak</a><a href="#destinatarios-eu" data-spy="destinatarios-eu"><b>06</b>Hartzaileak</a><a href="#conservacion-eu" data-spy="conservacion-eu"><b>07</b>Gordetzea</a><a href="#derechos-eu" data-spy="derechos-eu"><b>08</b>Eskubideak</a></nav>
+  <main class="card doc">
+  <section id="responsable-eu" class="pv-sec" data-reveal>
     <span class="eb">1 · Arduraduna</span>
     <h2>Nork tratatzen ditu <em>zure datuak</em></h2>
     <p>Tratamenduaren arduraduna <strong>J&amp;B Dantza Eskola</strong> da (Andoain, Gipuzkoa), Baztango bere urteroko tango topaketa antolatzen duena. Gurekin harremanetan jar zaitezke <a href="https://www.joseba-bakartxo.com/baztango">joseba-bakartxo.com/baztango</a> bidez.</p>
     <p>Politika hau topaketarako biltzen ditugun datuei aplikatzen zaie: izen-emateak eta erreserbak, komunikazioak, ekitaldia bera eta asebetetze inkesta.</p>
   </section>
-  <section id="datos-eu">
+  <section id="datos-eu" class="pv-sec" data-reveal>
     <span class="eb">2 · Zer datu</span>
     <h2>Zer datu <em>tratatzen ditugu</em></h2>
     <ul>
@@ -148,7 +182,7 @@
     </ul>
     <p>Ez dizugu datu bereziki babesturik eskatzen (osasun datuak, adibidez). Beharren bat borondatez kontatzen badiguzu, adibidez paketeko otorduetarako alergia bat, hura betetzeko soilik erabiliko dugu.</p>
   </section>
-  <section id="finalidades-eu">
+  <section id="finalidades-eu" class="pv-sec" data-reveal>
     <span class="eb">3 · Zertarako</span>
     <h2>Helburuak eta <em>oinarri juridikoa</em></h2>
     <div class="tbl"><table>
@@ -164,7 +198,7 @@
     </table></div>
     <p>Ez dugu erabaki automatizaturik hartzen ezta profilik egiten zure datuekin.</p>
   </section>
-  <section id="encuesta-eu">
+  <section id="encuesta-eu" class="pv-sec" data-reveal>
     <span class="eb">4 · Inkesta</span>
     <h2>Asebetetze <em>inkesta</em></h2>
     <ul>
@@ -174,12 +208,12 @@
       <li>Iruzkinetan zure edo beste pertsona batzuen datu pertsonalik ez sartzeko eskatzen dizugu.</li>
     </ul>
   </section>
-  <section id="imagenes-eu">
+  <section id="imagenes-eu" class="pv-sec" data-reveal>
     <span class="eb">5 · Argazkiak eta bideoa</span>
     <h2>Zure irudia <em>topaketan</em></h2>
     <p>Baztangon zehar argazkiak eta bideoak ateratzen dira, eta gure webgunean eta sare sozialetan argitara ditzakegu topaketa ezagutarazteko. Agertu nahi ez baduzu, esan taldeari ekitaldian bertan edo idatzi iezaguzu gero webgunearen bidez, eta identifika zaitzaketen irudiak kenduko ditugu.</p>
   </section>
-  <section id="destinatarios-eu">
+  <section id="destinatarios-eu" class="pv-sec" data-reveal>
     <span class="eb">6 · Hartzaileak</span>
     <h2>Norekin <em>partekatzen ditugu</em></h2>
     <p>Ez ditugu zure datuak saltzen ezta lagatzen. Topaketa antolatzeko behar ditugunek bakarrik dute haietarako sarbidea:</p>
@@ -189,7 +223,7 @@
       <li><strong>Herri administrazioak</strong>, legeak hala eskatzen duenean (adibidez, Ogasuna).</li>
     </ul>
   </section>
-  <section id="conservacion-eu">
+  <section id="conservacion-eu" class="pv-sec" data-reveal>
     <span class="eb">7 · Gordetzea</span>
     <h2>Zenbat denboraz <em>gordetzen ditugu</em></h2>
     <ul>
@@ -199,32 +233,33 @@
       <li><strong>Argazkiak eta bideoak:</strong> argitaratuta dauden bitartean, aurka egiten ez baduzu.</li>
     </ul>
   </section>
-  <section id="derechos-eu">
+  <section id="derechos-eu" class="pv-sec" data-reveal>
     <span class="eb">8 · Zure eskubideak</span>
     <h2>Zer <em>eska diezagukezun</em></h2>
     <p>Zure datuak eskuratu, zuzendu edo ezabatu ditzakezu, haien tratamenduari aurka egin, mugatu, eramangarritasuna eskatu eta zure baimena edozein unetan kendu, aurretik tratatutakoari eragin gabe. Idatzi iezaguzu <a href="https://www.joseba-bakartxo.com/baztango">joseba-bakartxo.com/baztango</a> bidez zein eskubide erabili nahi duzun adieraziz; zure nortasuna egiaztatzeko eska diezazukegu.</p>
     <p>Zure datuak ondo tratatu ez ditugula uste baduzu, erreklamazioa aurkez dezakezu Datuak Babesteko Espainiako Agentzian (<a href="https://www.aepd.es" target="_blank" rel="noopener">aepd.es</a>) edo zure herrialdeko datuak babesteko agintaritzan.</p>
   </section>
-  <p class="upd">Azken eguneratzea: 2026ko abendua.</p>
-</main>
+    <p class="upd">Azken eguneratzea: 2026ko abendua.</p>
+  </main>
+</div>
 <footer>Baztango · Escuela de Baile J&amp;B · <a href="https://www.joseba-bakartxo.com/baztango" target="_top">Joan Baztangora</a></footer>
 </article>
 <article class="lang-block" lang="en" data-lang="en" data-title="Privacy policy" hidden>
-<header class="hero">
-  <div class="mk">20</div>
-  <div class="date">Baztango · Escuela de Baile J&amp;B</div>
+<header class="hero pv-hero">
+  <img class="wordmark" src="assets/wordmark.webp" alt="Baztango 20" width="900" height="145">
   <h1>Privacy <em>policy.</em></h1>
   <p class="lead">How we handle your data when you register for Baztango, take part in the event or answer our survey.</p>
 </header>
-<main class="card doc">
-  <nav class="toc" aria-label="Contents"><a href="#responsable-en">Controller</a><a href="#datos-en">What data</a><a href="#finalidades-en">Why</a><a href="#encuesta-en">Survey</a><a href="#imagenes-en">Photos & video</a><a href="#destinatarios-en">Recipients</a><a href="#conservacion-en">Retention</a><a href="#derechos-en">Your rights</a></nav>
-  <section id="responsable-en">
+<div class="pv-layout">
+  <nav class="pv-toc" aria-label="Contents"><span class="eb">Contents</span><a href="#responsable-en" data-spy="responsable-en"><b>01</b>Controller</a><a href="#datos-en" data-spy="datos-en"><b>02</b>What data</a><a href="#finalidades-en" data-spy="finalidades-en"><b>03</b>Why</a><a href="#encuesta-en" data-spy="encuesta-en"><b>04</b>Survey</a><a href="#imagenes-en" data-spy="imagenes-en"><b>05</b>Photos & video</a><a href="#destinatarios-en" data-spy="destinatarios-en"><b>06</b>Recipients</a><a href="#conservacion-en" data-spy="conservacion-en"><b>07</b>Retention</a><a href="#derechos-en" data-spy="derechos-en"><b>08</b>Your rights</a></nav>
+  <main class="card doc">
+  <section id="responsable-en" class="pv-sec" data-reveal>
     <span class="eb">1 · Controller</span>
     <h2>Who handles <em>your data</em></h2>
     <p>The data controller is <strong>Escuela de Baile J&amp;B</strong> (Andoain, Gipuzkoa, Spain), which organises Baztango, its annual tango gathering. You can contact us through <a href="https://www.joseba-bakartxo.com/baztango">joseba-bakartxo.com/baztango</a>.</p>
     <p>This policy covers the data we collect for the event: registrations and bookings, communications, the event itself and the satisfaction survey.</p>
   </section>
-  <section id="datos-en">
+  <section id="datos-en" class="pv-sec" data-reveal>
     <span class="eb">2 · What data</span>
     <h2>What data <em>we process</em></h2>
     <ul>
@@ -236,7 +271,7 @@
     </ul>
     <p>We don't ask for special categories of data (such as health data). If you voluntarily tell us about a need, for example an allergy for the meals in your package, we will use it only to meet that need.</p>
   </section>
-  <section id="finalidades-en">
+  <section id="finalidades-en" class="pv-sec" data-reveal>
     <span class="eb">3 · Why</span>
     <h2>Purposes and <em>legal basis</em></h2>
     <div class="tbl"><table>
@@ -252,7 +287,7 @@
     </table></div>
     <p>We don't make automated decisions or build profiles with your data.</p>
   </section>
-  <section id="encuesta-en">
+  <section id="encuesta-en" class="pv-sec" data-reveal>
     <span class="eb">4 · Survey</span>
     <h2>The satisfaction <em>survey</em></h2>
     <ul>
@@ -262,12 +297,12 @@
       <li>Please don't include personal data about yourself or others in your comments.</li>
     </ul>
   </section>
-  <section id="imagenes-en">
+  <section id="imagenes-en" class="pv-sec" data-reveal>
     <span class="eb">5 · Photos and video</span>
     <h2>Your image <em>at the event</em></h2>
     <p>Photos and videos are taken during Baztango, and we may publish them on our website and social media to promote the event. If you don't want to appear, tell the team during the event or write to us afterwards through the website, and we will remove images in which you can be identified.</p>
   </section>
-  <section id="destinatarios-en">
+  <section id="destinatarios-en" class="pv-sec" data-reveal>
     <span class="eb">6 · Recipients</span>
     <h2>Who <em>we share it with</em></h2>
     <p>We don't sell or hand over your data. Only those we need to organise the event have access to it:</p>
@@ -277,7 +312,7 @@
       <li><strong>Public authorities</strong>, when required by law (for example, the Spanish Tax Agency).</li>
     </ul>
   </section>
-  <section id="conservacion-en">
+  <section id="conservacion-en" class="pv-sec" data-reveal>
     <span class="eb">7 · Retention</span>
     <h2>How long <em>we keep it</em></h2>
     <ul>
@@ -287,32 +322,33 @@
       <li><strong>Photos and videos:</strong> while they remain published, unless you object.</li>
     </ul>
   </section>
-  <section id="derechos-en">
+  <section id="derechos-en" class="pv-sec" data-reveal>
     <span class="eb">8 · Your rights</span>
     <h2>What <em>you can ask us</em></h2>
     <p>You can access, rectify or erase your data, object to or restrict its processing, request its portability and withdraw your consent at any time, without affecting processing carried out before. Write to us through <a href="https://www.joseba-bakartxo.com/baztango">joseba-bakartxo.com/baztango</a> stating which right you wish to exercise; we may ask you to verify your identity.</p>
     <p>If you think we haven't handled your data properly, you can lodge a complaint with the Spanish Data Protection Agency (<a href="https://www.aepd.es" target="_blank" rel="noopener">aepd.es</a>) or with the data protection authority of your own country.</p>
   </section>
-  <p class="upd">Last updated: December 2026.</p>
-</main>
+    <p class="upd">Last updated: December 2026.</p>
+  </main>
+</div>
 <footer>Baztango · Escuela de Baile J&amp;B · <a href="https://www.joseba-bakartxo.com/baztango" target="_top">Go to Baztango</a></footer>
 </article>
 <article class="lang-block" lang="fr" data-lang="fr" data-title="Politique de confidentialité" hidden>
-<header class="hero">
-  <div class="mk">20</div>
-  <div class="date">Baztango · Escuela de Baile J&amp;B</div>
+<header class="hero pv-hero">
+  <img class="wordmark" src="assets/wordmark.webp" alt="Baztango 20" width="900" height="145">
   <h1>Politique de <em>confidentialité.</em></h1>
   <p class="lead">Comment nous traitons vos données lorsque vous vous inscrivez à Baztango, participez à la rencontre ou répondez à notre questionnaire.</p>
 </header>
-<main class="card doc">
-  <nav class="toc" aria-label="Sommaire"><a href="#responsable-fr">Responsable</a><a href="#datos-fr">Données</a><a href="#finalidades-fr">Pourquoi</a><a href="#encuesta-fr">Questionnaire</a><a href="#imagenes-fr">Photos et vidéo</a><a href="#destinatarios-fr">Destinataires</a><a href="#conservacion-fr">Conservation</a><a href="#derechos-fr">Vos droits</a></nav>
-  <section id="responsable-fr">
+<div class="pv-layout">
+  <nav class="pv-toc" aria-label="Sommaire"><span class="eb">Sommaire</span><a href="#responsable-fr" data-spy="responsable-fr"><b>01</b>Responsable</a><a href="#datos-fr" data-spy="datos-fr"><b>02</b>Données</a><a href="#finalidades-fr" data-spy="finalidades-fr"><b>03</b>Pourquoi</a><a href="#encuesta-fr" data-spy="encuesta-fr"><b>04</b>Questionnaire</a><a href="#imagenes-fr" data-spy="imagenes-fr"><b>05</b>Photos et vidéo</a><a href="#destinatarios-fr" data-spy="destinatarios-fr"><b>06</b>Destinataires</a><a href="#conservacion-fr" data-spy="conservacion-fr"><b>07</b>Conservation</a><a href="#derechos-fr" data-spy="derechos-fr"><b>08</b>Vos droits</a></nav>
+  <main class="card doc">
+  <section id="responsable-fr" class="pv-sec" data-reveal>
     <span class="eb">1 · Responsable</span>
     <h2>Qui traite <em>vos données</em></h2>
     <p>Le responsable du traitement est l'<strong>Escuela de Baile J&amp;B</strong> (Andoain, Gipuzkoa, Espagne), qui organise Baztango, sa rencontre annuelle de tango. Vous pouvez nous contacter via <a href="https://www.joseba-bakartxo.com/baztango">joseba-bakartxo.com/baztango</a>.</p>
     <p>Cette politique s'applique aux données que nous recueillons pour la rencontre : inscriptions et réservations, communications, déroulement de l'événement et questionnaire de satisfaction.</p>
   </section>
-  <section id="datos-fr">
+  <section id="datos-fr" class="pv-sec" data-reveal>
     <span class="eb">2 · Quelles données</span>
     <h2>Quelles données <em>nous traitons</em></h2>
     <ul>
@@ -324,7 +360,7 @@
     </ul>
     <p>Nous ne vous demandons pas de données sensibles (comme des données de santé). Si vous nous signalez volontairement un besoin, par exemple une allergie pour les repas du forfait, nous l'utiliserons uniquement pour y répondre.</p>
   </section>
-  <section id="finalidades-fr">
+  <section id="finalidades-fr" class="pv-sec" data-reveal>
     <span class="eb">3 · Pourquoi</span>
     <h2>Finalités et <em>base juridique</em></h2>
     <div class="tbl"><table>
@@ -340,7 +376,7 @@
     </table></div>
     <p>Nous ne prenons aucune décision automatisée et n'établissons aucun profil à partir de vos données.</p>
   </section>
-  <section id="encuesta-fr">
+  <section id="encuesta-fr" class="pv-sec" data-reveal>
     <span class="eb">4 · Questionnaire</span>
     <h2>Le questionnaire <em>de satisfaction</em></h2>
     <ul>
@@ -350,12 +386,12 @@
       <li>Merci de ne pas inclure dans vos commentaires de données personnelles vous concernant ou concernant d'autres personnes.</li>
     </ul>
   </section>
-  <section id="imagenes-fr">
+  <section id="imagenes-fr" class="pv-sec" data-reveal>
     <span class="eb">5 · Photos et vidéo</span>
     <h2>Votre image <em>pendant la rencontre</em></h2>
     <p>Des photos et des vidéos sont prises pendant Baztango ; nous pouvons les publier sur notre site et nos réseaux sociaux pour faire connaître la rencontre. Si vous ne souhaitez pas y apparaître, dites-le à l'équipe pendant l'événement ou écrivez-nous ensuite via le site, et nous retirerons les images sur lesquelles vous êtes identifiable.</p>
   </section>
-  <section id="destinatarios-fr">
+  <section id="destinatarios-fr" class="pv-sec" data-reveal>
     <span class="eb">6 · Destinataires</span>
     <h2>Avec qui <em>nous les partageons</em></h2>
     <p>Nous ne vendons ni ne cédons vos données. Seuls y ont accès ceux dont nous avons besoin pour organiser la rencontre :</p>
@@ -365,7 +401,7 @@
       <li><strong>Administrations publiques</strong>, lorsque la loi l'exige (par exemple, l'administration fiscale espagnole).</li>
     </ul>
   </section>
-  <section id="conservacion-fr">
+  <section id="conservacion-fr" class="pv-sec" data-reveal>
     <span class="eb">7 · Conservation</span>
     <h2>Combien de temps <em>nous les gardons</em></h2>
     <ul>
@@ -375,32 +411,33 @@
       <li><strong>Photos et vidéos :</strong> tant qu'elles restent publiées, sauf opposition de votre part.</li>
     </ul>
   </section>
-  <section id="derechos-fr">
+  <section id="derechos-fr" class="pv-sec" data-reveal>
     <span class="eb">8 · Vos droits</span>
     <h2>Ce que <em>vous pouvez demander</em></h2>
     <p>Vous pouvez accéder à vos données, les rectifier ou les effacer, vous opposer à leur traitement, le limiter, demander leur portabilité et retirer votre consentement à tout moment, sans que cela affecte le traitement effectué auparavant. Écrivez-nous via <a href="https://www.joseba-bakartxo.com/baztango">joseba-bakartxo.com/baztango</a> en indiquant le droit que vous souhaitez exercer ; nous pouvons vous demander de justifier de votre identité.</p>
     <p>Si vous estimez que nous n'avons pas bien traité vos données, vous pouvez introduire une réclamation auprès de l'Agence espagnole de protection des données (<a href="https://www.aepd.es" target="_blank" rel="noopener">aepd.es</a>) ou de l'autorité de protection des données de votre pays (en France, la CNIL).</p>
   </section>
-  <p class="upd">Dernière mise à jour : décembre 2026.</p>
-</main>
+    <p class="upd">Dernière mise à jour : décembre 2026.</p>
+  </main>
+</div>
 <footer>Baztango · Escuela de Baile J&amp;B · <a href="https://www.joseba-bakartxo.com/baztango" target="_top">Aller à Baztango</a></footer>
 </article>
 <article class="lang-block" lang="de" data-lang="de" data-title="Datenschutzerklärung" hidden>
-<header class="hero">
-  <div class="mk">20</div>
-  <div class="date">Baztango · Escuela de Baile J&amp;B</div>
+<header class="hero pv-hero">
+  <img class="wordmark" src="assets/wordmark.webp" alt="Baztango 20" width="900" height="145">
   <h1>Daten<em>schutz.</em></h1>
   <p class="lead">Wie wir mit deinen Daten umgehen, wenn du dich für Baztango anmeldest, am Treffen teilnimmst oder unsere Umfrage beantwortest.</p>
 </header>
-<main class="card doc">
-  <nav class="toc" aria-label="Inhalt"><a href="#responsable-de">Verantwortlicher</a><a href="#datos-de">Daten</a><a href="#finalidades-de">Zweck</a><a href="#encuesta-de">Umfrage</a><a href="#imagenes-de">Fotos & Video</a><a href="#destinatarios-de">Empfänger</a><a href="#conservacion-de">Speicherdauer</a><a href="#derechos-de">Rechte</a></nav>
-  <section id="responsable-de">
+<div class="pv-layout">
+  <nav class="pv-toc" aria-label="Inhalt"><span class="eb">Inhalt</span><a href="#responsable-de" data-spy="responsable-de"><b>01</b>Verantwortlicher</a><a href="#datos-de" data-spy="datos-de"><b>02</b>Daten</a><a href="#finalidades-de" data-spy="finalidades-de"><b>03</b>Zweck</a><a href="#encuesta-de" data-spy="encuesta-de"><b>04</b>Umfrage</a><a href="#imagenes-de" data-spy="imagenes-de"><b>05</b>Fotos & Video</a><a href="#destinatarios-de" data-spy="destinatarios-de"><b>06</b>Empfänger</a><a href="#conservacion-de" data-spy="conservacion-de"><b>07</b>Speicherdauer</a><a href="#derechos-de" data-spy="derechos-de"><b>08</b>Rechte</a></nav>
+  <main class="card doc">
+  <section id="responsable-de" class="pv-sec" data-reveal>
     <span class="eb">1 · Verantwortlicher</span>
     <h2>Wer <em>deine Daten</em> verarbeitet</h2>
     <p>Verantwortlich für die Verarbeitung ist die <strong>Escuela de Baile J&amp;B</strong> (Andoain, Gipuzkoa, Spanien), die Baztango, ihr jährliches Tangotreffen, veranstaltet. Du erreichst uns über <a href="https://www.joseba-bakartxo.com/baztango">joseba-bakartxo.com/baztango</a>.</p>
     <p>Diese Erklärung gilt für die Daten, die wir für das Treffen erheben: Anmeldungen und Buchungen, Kommunikation, die Veranstaltung selbst und die Zufriedenheitsumfrage.</p>
   </section>
-  <section id="datos-de">
+  <section id="datos-de" class="pv-sec" data-reveal>
     <span class="eb">2 · Welche Daten</span>
     <h2>Welche Daten <em>wir verarbeiten</em></h2>
     <ul>
@@ -412,7 +449,7 @@
     </ul>
     <p>Wir fragen keine besonders geschützten Daten ab (etwa Gesundheitsdaten). Wenn du uns freiwillig ein Bedürfnis mitteilst, zum Beispiel eine Allergie für die Mahlzeiten deines Pakets, nutzen wir diese Angabe nur, um darauf einzugehen.</p>
   </section>
-  <section id="finalidades-de">
+  <section id="finalidades-de" class="pv-sec" data-reveal>
     <span class="eb">3 · Wozu</span>
     <h2>Zwecke und <em>Rechtsgrundlage</em></h2>
     <div class="tbl"><table>
@@ -428,7 +465,7 @@
     </table></div>
     <p>Wir treffen keine automatisierten Entscheidungen und erstellen keine Profile mit deinen Daten.</p>
   </section>
-  <section id="encuesta-de">
+  <section id="encuesta-de" class="pv-sec" data-reveal>
     <span class="eb">4 · Umfrage</span>
     <h2>Die <em>Zufriedenheitsumfrage</em></h2>
     <ul>
@@ -438,12 +475,12 @@
       <li>Bitte gib in deinen Kommentaren keine personenbezogenen Daten über dich oder andere an.</li>
     </ul>
   </section>
-  <section id="imagenes-de">
+  <section id="imagenes-de" class="pv-sec" data-reveal>
     <span class="eb">5 · Fotos und Video</span>
     <h2>Dein Bild <em>beim Treffen</em></h2>
     <p>Während Baztango werden Fotos und Videos aufgenommen, die wir auf unserer Website und in sozialen Netzwerken veröffentlichen können, um das Treffen bekannt zu machen. Wenn du nicht zu sehen sein möchtest, sag es dem Team während der Veranstaltung oder schreib uns danach über die Website, und wir entfernen die Bilder, auf denen du erkennbar bist.</p>
   </section>
-  <section id="destinatarios-de">
+  <section id="destinatarios-de" class="pv-sec" data-reveal>
     <span class="eb">6 · Empfänger</span>
     <h2>Mit wem <em>wir sie teilen</em></h2>
     <p>Wir verkaufen deine Daten nicht und geben sie nicht weiter. Zugriff haben nur diejenigen, die wir für die Organisation des Treffens brauchen:</p>
@@ -453,7 +490,7 @@
       <li><strong>Behörden</strong>, wenn das Gesetz es verlangt (zum Beispiel die spanische Steuerbehörde).</li>
     </ul>
   </section>
-  <section id="conservacion-de">
+  <section id="conservacion-de" class="pv-sec" data-reveal>
     <span class="eb">7 · Speicherdauer</span>
     <h2>Wie lange <em>wir sie aufbewahren</em></h2>
     <ul>
@@ -463,32 +500,52 @@
       <li><strong>Fotos und Videos:</strong> solange sie veröffentlicht sind, es sei denn, du widersprichst.</li>
     </ul>
   </section>
-  <section id="derechos-de">
+  <section id="derechos-de" class="pv-sec" data-reveal>
     <span class="eb">8 · Deine Rechte</span>
     <h2>Was <em>du verlangen kannst</em></h2>
     <p>Du kannst Auskunft über deine Daten verlangen, sie berichtigen oder löschen lassen, der Verarbeitung widersprechen, sie einschränken, ihre Übertragbarkeit verlangen und deine Einwilligung jederzeit widerrufen, ohne dass die zuvor erfolgte Verarbeitung berührt wird. Schreib uns über <a href="https://www.joseba-bakartxo.com/baztango">joseba-bakartxo.com/baztango</a> und nenne das Recht, das du ausüben möchtest; wir können dich bitten, deine Identität nachzuweisen.</p>
     <p>Wenn du meinst, dass wir deine Daten nicht korrekt verarbeitet haben, kannst du dich bei der spanischen Datenschutzbehörde (<a href="https://www.aepd.es" target="_blank" rel="noopener">aepd.es</a>) oder bei der Datenschutzaufsichtsbehörde deines Landes beschweren.</p>
   </section>
-  <p class="upd">Letzte Aktualisierung: Dezember 2026.</p>
-</main>
+    <p class="upd">Letzte Aktualisierung: Dezember 2026.</p>
+  </main>
+</div>
 <footer>Baztango · Escuela de Baile J&amp;B · <a href="https://www.joseba-bakartxo.com/baztango" target="_top">Zu Baztango</a></footer>
 </article>
 </div>
+<button type="button" class="totop" aria-label="↑">↑</button>
 <script>
 (function () {
   var LANGS = ["es", "eu", "en", "fr", "de"];
   var q = new URLSearchParams(location.search).get("lang");
   var nav = (navigator.language || "").toLowerCase();
   var lang = LANGS.indexOf(q) >= 0 ? q : (LANGS.filter(function (l) { return nav.indexOf(l) === 0; })[0] || "es");
+  var spy = "IntersectionObserver" in window ? new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      document.querySelectorAll(".pv-toc a").forEach(function (a) { a.classList.toggle("on", a.dataset.spy === e.target.id); });
+    });
+  }, { rootMargin: "-35% 0px -55% 0px" }) : null;
   function show(l) {
     lang = l;
     document.documentElement.lang = l;
-    document.querySelectorAll(".lang-block").forEach(function (a) { a.hidden = a.dataset.lang !== l; if (!a.hidden) document.title = "Baztango · " + a.dataset.title; });
+    document.querySelectorAll(".lang-block").forEach(function (a) {
+      a.hidden = a.dataset.lang !== l;
+      if (!a.hidden) { document.title = "Baztango · " + a.dataset.title; if (spy) a.querySelectorAll(".pv-sec").forEach(function (s) { spy.observe(s); }); }
+    });
     document.querySelectorAll("[data-set]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.set === l)); });
     try { var u = new URL(location.href); u.searchParams.set("lang", l); history.replaceState(null, "", u); } catch (e) {}
+    if (window.BZFX) { BZFX.reveal(); BZFX.tilt(); }
   }
   document.querySelectorAll("[data-set]").forEach(function (b) { b.addEventListener("click", function () { show(b.dataset.set); }); });
-  show(lang);
+  var bar = document.querySelector(".readbar"), top = document.querySelector(".totop");
+  function onScroll() {
+    var h = document.documentElement.scrollHeight - innerHeight;
+    bar.style.setProperty("--read", h > 0 ? Math.min(1, scrollY / h).toFixed(4) : 0);
+    top.classList.toggle("show", scrollY > 600);
+  }
+  addEventListener("scroll", onScroll, { passive: true });
+  top.addEventListener("click", function () { scrollTo({ top: 0, behavior: "smooth" }); });
+  document.addEventListener("DOMContentLoaded", function () { show(lang); onScroll(); });
 })();
 </script>
 </body>
