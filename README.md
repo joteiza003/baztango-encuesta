@@ -65,4 +65,4 @@ La política vive en `privacidad.html` (GitHub Pages) y se muestra a pantalla co
 
 1. Código del sitio → `public/custom-elements/bz-privacidad.js` con el contenido de `wix/bz-privacidad.js`.
 2. Página `/privacidad`: añadir *Custom Element* → origen: ese archivo, etiqueta `bz-privacidad`. Visible en móvil.
-3. Publicar. La encuesta enlaza a `https://www.joseba-bakartxo.com/privacidad`.
+3. Publicar. La encuesta enlaza a `https://www.joseba-bakartxo.com/privacidad?lang=<idioma>` y el elemento pasa ese idioma a la política (ES/EU/EN/FR/DE).

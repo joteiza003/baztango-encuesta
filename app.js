@@ -108,7 +108,7 @@ function render() {
       <label class="q"><span class="qh">${t.qSugerencia}</span><input class="fld" type="text" name="sugerencias" maxlength="500" value="${esc(answers.sugerencias || "")}"></label>
       ${choice("volver", t.qVolver, t.volver)}
       <label class="q"><span class="qh">${t.qEmail} <small class="muted">${t.emailS}</small></span><input class="fld" type="email" name="email" maxlength="200" placeholder="tu@email.com" value="${esc(answers.email || "")}"></label>
-      <label class="consent"><input type="checkbox" name="consentimiento"${answers.consentimiento ? " checked" : ""}><span>${esc(t.consent)} <a href="${PRIVACY_URL}" target="_blank" rel="noopener">${t.privacy}</a></span></label>
+      <label class="consent"><input type="checkbox" name="consentimiento"${answers.consentimiento ? " checked" : ""}><span>${esc(t.consent)} <a href="${PRIVACY_URL}?lang=${lang}" target="_blank" rel="noopener">${t.privacy}</a></span></label>
     </section>`;
 
   if (step === 6) body = `

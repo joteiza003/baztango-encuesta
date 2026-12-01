@@ -24,7 +24,9 @@
           "</style>" +
           '<iframe title="Baztango · Política de privacidad"></iframe>';
         this.frame = this.shadowRoot.querySelector("iframe");
-        this.frame.src = URL_PRIVACIDAD + (location.hash || "");
+        // Pasa el idioma de la URL de Wix (?lang=eu) a la política
+        var lang = new URLSearchParams(location.search).get("lang");
+        this.frame.src = URL_PRIVACIDAD + (lang ? "?lang=" + encodeURIComponent(lang) : "") + (location.hash || "");
       }
 
       // Quita la barra de desplazamiento de la página de Wix: el scroll lo hace la política
