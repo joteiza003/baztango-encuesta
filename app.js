@@ -1,4 +1,4 @@
-import { LANGS, PACKS, T } from "./i18n.js?v=20261201l";
+import { LANGS, PACKS, T } from "./i18n.js?v=20261201m";
 
 // ---------------------------------------------------------------------------
 // Configuración
@@ -160,6 +160,7 @@ function render() {
     </header>` : `
     <header class="topbar"><img class="wordmark" src="assets/wordmark.webp" alt="Baztango 20" width="900" height="145">${langs}</header>`;
 
+  app.classList.toggle("intro", step === 0);
   app.innerHTML = `
     ${header}
     ${progress}
