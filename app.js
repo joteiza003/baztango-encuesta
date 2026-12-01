@@ -1,4 +1,4 @@
-import { LANGS, PACKS, T } from "./i18n.js?v=20261201i";
+import { LANGS, PACKS, T } from "./i18n.js?v=20261201j";
 
 // ---------------------------------------------------------------------------
 // Configuración
@@ -120,7 +120,6 @@ function render() {
 
   if (step === 6) body = `
     <section class="stack">${eb(t.futEb)}<h2>${t.futH}</h2>
-      ${choice("ritmo", t.qRitmo, t.ritmo)}
       ${text("momento", t.qMomento, t.phMomento)}
       ${text("mejoras", t.qMejora)}
       <label class="q"><span class="qh">${t.qSugerencia}</span><input class="fld" type="text" name="sugerencias" maxlength="500" value="${esc(answers.sugerencias || "")}"></label>
@@ -253,7 +252,6 @@ function payload() {
     nps: num("nps"),
     repetirHotel: isHotel ? opt("repetirHotel", t.repetir) : null,
     notaHotel: isHotel ? str("notaHotel") : null,
-    ritmo: opt("ritmo", t.ritmo),
     momento: str("momento"),
     mejoras: str("mejoras"),
     sugerencias: str("sugerencias", 500),
