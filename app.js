@@ -1,4 +1,4 @@
-import { LANGS, PACKS, T } from "./i18n.js?v=20261201m";
+import { LANGS, PACKS, T } from "./i18n.js?v=20261201q";
 
 // ---------------------------------------------------------------------------
 // Configuración
@@ -67,9 +67,9 @@ function text(key, label, placeholder = "", rows = 3) {
 }
 function groupBlock([q, rows], t) {
   return `<fieldset class="group" data-tilt="3"><legend class="qh">${q}</legend>${rows.map(([key, label, sub, sug]) => `
-    <div class="row"><div class="rl"><b>${esc(label)}</b><small>${esc(sub)}</small></div>${rating(key, t)}${sug ? `
+    <div class="row"><div class="rl"><b>${esc(label)}</b><small>${esc(sub)}</small>${sug ? `
       <details class="sug"${answers[sug] ? " open" : ""}><summary>${esc(t.sugAdd)}</summary>
-        <input class="fld" type="text" name="${sug}" maxlength="500" placeholder="${esc(t.phSug)}" aria-label="${esc(label)} · ${esc(t.sugAdd.replace(/^\+\s*/, ""))}" value="${esc(answers[sug] || "")}"></details>` : ""}</div>`).join("")}</fieldset>`;
+        <input class="fld" type="text" name="${sug}" maxlength="500" placeholder="${esc(t.phSug)}" aria-label="${esc(label)} · ${esc(t.sugAdd.replace(/^\+\s*/, ""))}" value="${esc(answers[sug] || "")}"></details>` : ""}</div>${rating(key, t)}</div>`).join("")}</fieldset>`;
 }
 function djBlock(t) {
   return `<fieldset class="q"><legend class="qh">${t.qDjNuevos}</legend><div class="djs-new">${[1, 2, 3].map((n) => `
@@ -115,14 +115,14 @@ function render() {
     if (step === 2) body += text("tanda", t.qTanda, t.phTanda, 2);
     if (step === 4) body += `<fieldset class="group gold" data-tilt="3"><legend class="qh">${t.qNps}</legend><p class="muted">${t.npsS}</p>
       <div class="scroll">${scale("nps", Array.from({ length: 11 }, (_, i) => [i, String(i)]), "nps")}</div></fieldset>`;
-    if (step === 5 && isHotel) body += choice("repetirHotel", t.qRepetir, t.repetir) + text("notaHotel", t.qHotelNota, t.phHotel);
+    if (step === 5 && isHotel) body += choice("repetirHotel", t.qRepetir, t.repetir) + text("notaHotel", t.qHotelNota, t.phHotel, 2);
     body += `</section>`;
   }
 
   if (step === 6) body = `
     <section class="stack">${eb(t.futEb)}<h2>${t.futH}</h2>
-      ${text("momento", t.qMomento, t.phMomento)}
-      ${text("mejoras", t.qMejora)}
+      ${text("momento", t.qMomento, t.phMomento, 2)}
+      ${text("mejoras", t.qMejora, "", 2)}
       ${choice("volver", t.qVolver, t.volver)}
       <label class="q"><span class="qh">${t.qEmail} <small class="muted">${t.emailS}</small></span><input class="fld" type="email" name="email" maxlength="200" placeholder="tu@email.com" value="${esc(answers.email || "")}"></label>
       <label class="consent"><input type="checkbox" name="consentimiento"${answers.consentimiento ? " checked" : ""}><span>${esc(t.consent)} <a href="${PRIVACY_URL}?lang=${lang}" target="_blank" rel="noopener">${t.privacy}</a></span></label>
@@ -158,12 +158,11 @@ function render() {
       <div class="date">${t.date}</div>
       <p class="lead">${t.lead}</p>
     </header>` : `
-    <header class="topbar"><img class="wordmark" src="assets/wordmark.webp" alt="Baztango 20" width="900" height="145">${langs}</header>`;
+    <header class="topbar"><img class="wordmark" src="assets/wordmark.webp" alt="Baztango 20" width="900" height="145">${progress}${langs}</header>`;
 
   app.classList.toggle("intro", step === 0);
   app.innerHTML = `
     ${header}
-    ${progress}
     <main class="card${enterClass ? " " + enterClass : ""}">${body}${nav}</main>
     <footer>${esc(t.footer)}</footer>`;
   enterClass = "";
