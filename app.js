@@ -1,4 +1,4 @@
-import { LANGS, PACKS, T } from "./i18n.js?v=20261201h";
+import { LANGS, PACKS, T } from "./i18n.js?v=20261201i";
 
 // ---------------------------------------------------------------------------
 // Configuración
@@ -132,13 +132,16 @@ function render() {
   if (step === 7) body = `
     <section class="stack center done"><img class="art-sm" src="assets/bruja.webp" alt="">${eb(t.doneEb)}<h2>${t.doneH}</h2><p class="muted big">${t.doneP}</p><p class="sign">Joseba &amp; Bakartxo</p></section>`;
 
-  const names = [t.steps[1], t.steps[2], t.steps[3], t.stepOrg, isHotel ? t.steps[4] : t.steps[5], t.steps[6]];
+  // Pasos visibles: "Tu estancia" (5) solo para Estado Puro + Hotel
+  const flow = visibleSteps();
+  const names = { 1: t.steps[1], 2: t.steps[2], 3: t.steps[3], 4: t.stepOrg, 5: t.steps[4], 6: t.steps[6] };
+  const pos = flow.indexOf(step);
   const progress = step > 0 && step < 7 ? `
-    <nav class="constellation" aria-label="${esc(stepName)} · ${step} / 6" style="--p:${((step - 1) / 5) * 100}%">
-      <div class="track"><i></i></div>
-      <ol>${names.map((n, i) => {
-        const s = i + 1, st = s < step ? "done" : s === step ? "now" : "";
-        return `<li class="${st}"><button type="button" ${s < step ? `data-goto="${s}"` : "tabindex=\"-1\""} aria-label="${esc(n)}"${s === step ? ' aria-current="step"' : ""}>${s}</button><small>${esc(n)}</small></li>`;
+    <nav class="constellation" aria-label="${esc(stepName)} · ${pos + 1} / ${flow.length}" style="--p:${(pos / (flow.length - 1)) * 100}%">
+      <div class="track" style="left:${50 / flow.length}%;right:${50 / flow.length}%"><i></i></div>
+      <ol>${flow.map((s, i) => {
+        const st = s < step ? "done" : s === step ? "now" : "";
+        return `<li class="${st}"><button type="button" ${s < step ? `data-goto="${s}"` : "tabindex=\"-1\""} aria-label="${esc(names[s])}"${s === step ? ' aria-current="step"' : ""}>${i + 1}</button><small>${esc(names[s])}</small></li>`;
       }).join("")}</ol>
     </nav>` : "";
 
@@ -190,11 +193,20 @@ app.addEventListener("click", (e) => {
   if (!b) return;
   if (b.dataset.lang) { lang = b.dataset.lang; render(); return; }
   if (b.dataset.goto) { go(Number(b.dataset.goto)); return; }
-  if (b.dataset.act === "back") go(step - 1);
+  if (b.dataset.act === "back") go(neighbour(-1));
   if (b.dataset.act === "next") next();
 });
 
 function warn(msg) { const w = document.getElementById("warn"); if (w) w.textContent = msg; }
+function visibleSteps() {
+  return answers.pack === "ep" ? [1, 2, 3, 4, 5, 6] : [1, 2, 3, 4, 6];
+}
+function neighbour(dir) {
+  if (step === 0) return 1;
+  const f = visibleSteps(), i = f.indexOf(step);
+  if (dir > 0) return i < 0 || i === f.length - 1 ? 7 : f[i + 1];
+  return i <= 0 ? 0 : f[i - 1];
+}
 let enterClass = "", moving = false;
 function go(s) {
   s = Math.max(0, Math.min(7, s));
@@ -219,7 +231,7 @@ function next() {
     if ((answers.email || "").trim() && !answers.consentimiento) return warn(t.needConsent);
     return submit();
   }
-  go(step + 1);
+  go(neighbour(1));
 }
 
 // ---------------------------------------------------------------------------
@@ -262,7 +274,7 @@ function payload() {
     email: answers.consentimiento ? str("email", 200) : null,
     consentimiento: !!answers.consentimiento && !!str("email", 200)
   };
-  for (const s of [2, 3, 4, 5]) for (const [, rows] of groups(t, s)) for (const [key] of rows) out[key] = num(key);
+  for (const s of visibleSteps().filter((n) => n >= 2 && n <= 5)) for (const [, rows] of groups(t, s)) for (const [key] of rows) out[key] = num(key);
   if (answers.tomoClases !== "0") { out.claseA = null; out.claseB = null; }
   return out;
 }
