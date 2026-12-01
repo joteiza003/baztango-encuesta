@@ -1,4 +1,4 @@
-import { LANGS, PACKS, T } from "./i18n.js?v=20261201j";
+import { LANGS, PACKS, T } from "./i18n.js?v=20261201k";
 
 // ---------------------------------------------------------------------------
 // Configuración
@@ -109,7 +109,7 @@ function render() {
     const G = groups(t, step).map((g) => groupBlock(g, t));
     body = `<section class="stack">${head}<p class="muted">${t.scale}</p>`;
     if (step === 2) body += G.join("") + choice("prefVespertina", t.qVesp, t.oVesp) + djBlock(t);
-    else if (step === 3) body += choice("tomoClases", t.qTomoClases, t.oTomoClases) + `<div class="reveal-box" data-show-when="tomoClases"${answers.tomoClases === "0" ? "" : " hidden"}>${G[0]}</div>` + formatoBlock(t) + G[1] + choice("prefCubano", t.qCubano, t.oCubano) + G[2];
+    else if (step === 3) body += choice("tomoClases", t.qTomoClases, t.oTomoClases) + `<div class="reveal-box" data-show-when="tomoClases"${answers.tomoClases === "0" ? "" : " hidden"}>${G[0]}</div>` + formatoBlock(t) + `<label class="q"><span class="qh">${t.qSugerencia}</span><input class="fld" type="text" name="sugerencias" maxlength="500" value="${esc(answers.sugerencias || "")}"></label>` + G[1] + choice("prefCubano", t.qCubano, t.oCubano) + G[2];
     else body += G.join("");
     if (step === 2) body += text("tanda", t.qTanda, t.phTanda, 2);
     if (step === 4) body += `<fieldset class="group gold" data-tilt="3"><legend class="qh">${t.qNps}</legend><p class="muted">${t.npsS}</p>
@@ -122,7 +122,6 @@ function render() {
     <section class="stack">${eb(t.futEb)}<h2>${t.futH}</h2>
       ${text("momento", t.qMomento, t.phMomento)}
       ${text("mejoras", t.qMejora)}
-      <label class="q"><span class="qh">${t.qSugerencia}</span><input class="fld" type="text" name="sugerencias" maxlength="500" value="${esc(answers.sugerencias || "")}"></label>
       ${choice("volver", t.qVolver, t.volver)}
       <label class="q"><span class="qh">${t.qEmail} <small class="muted">${t.emailS}</small></span><input class="fld" type="email" name="email" maxlength="200" placeholder="tu@email.com" value="${esc(answers.email || "")}"></label>
       <label class="consent"><input type="checkbox" name="consentimiento"${answers.consentimiento ? " checked" : ""}><span>${esc(t.consent)} <a href="${PRIVACY_URL}?lang=${lang}" target="_blank" rel="noopener">${t.privacy}</a></span></label>
