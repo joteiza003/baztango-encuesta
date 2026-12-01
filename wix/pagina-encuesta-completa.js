@@ -50,6 +50,7 @@ function limpiar(p) {
     if (applicable(k) && typeof n === "number" && Number.isInteger(n) && n >= (k === "nps" ? 0 : 1) && n <= (k === "nps" ? 10 : 5)) out[k] = n;
   }
   out.alojadoHotel = rights.has("hotel");
+  out.pack = profile.p;
   out.tomoClases = classes ? "Sí" : "No";
   if (!out.consentimiento) delete out.email;
   return out;
