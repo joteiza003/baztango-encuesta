@@ -1,3 +1,9 @@
+## Encuesta personalizada por reserva (1 de diciembre de 2026)
+
+La nueva versión vive en [`personalizada/`](personalizada/) y requiere un enlace completo con `lang` y `p`. El código raíz se conserva para la transición. Consulta **[la guía de producción de Wix](wix/PRODUCCION.md)** para actualizar la colección y el componente de la página. Solo la versión personalizada elimina N/A y sustituye las comidas y cenas por una valoración conjunta. El aviso es de confidencialidad, y el correo final es voluntario para avisar de la apertura de reservas de la siguiente edición.
+
+---
+
 # Baztango 20 · Cuestionario de satisfacción
 
 Encuesta posterior al festival **Baztango 20** (26–29 noviembre 2026, Hotel Luze El Toro, Berrioplano), con la estética de la landing (`joteiza003/baztango-landing`) y en 5 idiomas (ES / EU / EN / FR / DE).
