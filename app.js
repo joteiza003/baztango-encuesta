@@ -1,4 +1,4 @@
-import { LANGS, PACKS, T } from "./i18n.js?v=20261201v";
+import { LANGS, PACKS, T } from "./i18n.js?v=20261201w";
 
 // ---------------------------------------------------------------------------
 // Configuración
@@ -236,7 +236,11 @@ function applyPage(entries) {
 }
 function paginate(keepEl) {
   const items = stackItems();
-  if (step === 0 || step === 8 || !items.length) { pages = [items.map((el) => ({ el }))]; page = 0; updatePager(); return; }
+  // En móvil (pantallas estrechas) no se pagina: se permite el scroll
+  if (step === 0 || step === 8 || !items.length || window.innerWidth < 900) {
+    pages = [items.map((el) => ({ el }))]; page = 0; keepPage = null; landOnLast = false;
+    applyPage(pages[0]); updatePager(); return;
+  }
   app.classList.add("measuring");
   pages = [];
   let cur = [];
