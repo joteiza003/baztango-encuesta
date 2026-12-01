@@ -4,7 +4,7 @@
   if (customElements.get("bz-encuesta")) return;
 
   var ORIGIN = "https://joteiza003.github.io";
-  var URL_ENCUESTA = ORIGIN + "/baztango-encuesta/";
+  var URL_ENCUESTA = ORIGIN + "/baztango-encuesta/personalizada/";
   var ROOT = "data-bz-encuesta";
 
   class BZEncuesta extends HTMLElement {
@@ -33,7 +33,12 @@
         // Castellano por defecto; "t" evita que el navegador muestre una versión antigua guardada
         var lang = String(new URLSearchParams(window.location.search).get("lang") || "").toLowerCase();
         if (["es", "eu", "en", "fr", "de"].indexOf(lang) < 0) lang = "es";
-        this.frame.src = URL_ENCUESTA + "?lang=" + lang + "&t=" + Date.now();
+        var profile = new URLSearchParams(window.location.search).get("p");
+        var target = new URL(URL_ENCUESTA);
+        target.searchParams.set("lang", lang);
+        target.searchParams.set("t", "personalizada1");
+        if (profile !== null) target.searchParams.set("p", profile.length <= 1800 ? profile : "invalid");
+        this.frame.src = target.href;
       }
       window.addEventListener("message", this.onMessage);
 
@@ -73,3 +78,4 @@
 
   customElements.define("bz-encuesta", BZEncuesta);
 })();
+
