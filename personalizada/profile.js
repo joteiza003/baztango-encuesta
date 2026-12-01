@@ -68,7 +68,8 @@ export function applyResponseProfile(out, p) {
   for (const key of Object.keys(result)) if (!questionApplies(p,key)) delete result[key];
   result.clientId=p.id;
   result.pack=p.p;
-  result.surveyVersion='personalizada-v1';
+  result.surveyVersion='personalizada-v2';
+  for (const key of ['formatoClases','clasesNiveles','sugerencias']) delete result[key];
   const {id,...analysis}=p;
   result.surveyProfile=JSON.stringify(analysis);
   result.alojadoHotel=hasActivity(p,'hotel');
