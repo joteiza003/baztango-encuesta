@@ -13,8 +13,12 @@
   var frame = document.getElementById("encuesta");
 
   var lang = new URLSearchParams(location.search).get("lang");
-  var surveyUrl = new URL("https://joteiza003.github.io/baztango-encuesta/");
+  var surveyUrl = new URL("https://joteiza003.github.io/baztango-encuesta/personalizada/");
   if (["es", "eu", "en", "fr", "de"].includes(lang)) surveyUrl.searchParams.set("lang", lang);
+
+  var profile = new URLSearchParams(location.search).get("p");
+  if (profile !== null) surveyUrl.searchParams.set("p", profile.length <= 1800 ? profile : "invalid");
+  surveyUrl.searchParams.set("t", "personalizada1");
 
   // 1) Saludo: la encuesta aprende a quién debe responder
   frame.addEventListener("load", function () {
@@ -38,3 +42,4 @@
 </script>
 </body>
 </html>
+
