@@ -48,6 +48,14 @@ La encuesta solo muestra "Gracias" cuando Wix confirma que la respuesta se ha gu
 4. **Pegar el código de página** `wix/pagina-encuesta.js` en el panel de código de esa página.
 5. Publicar y hacer una respuesta de prueba; comprobar que aparece en el CMS y borrarla.
 
+## Opción a pantalla completa (sin margen ni doble barra)
+
+El bloque HTML tiene altura fija. Como alternativa, un Custom Element ocupa toda la ventana y hace de puente:
+
+1. En el código del sitio, crear `public/custom-elements/bz-encuesta.js` con el contenido de `wix/bz-encuesta.js`.
+2. En la página, añadir un *Custom Element*: origen = ese archivo, nombre de etiqueta `bz-encuesta`, ID `encuestaFull`. Visible también en móvil.
+3. Sustituir el código de la página por `wix/pagina-encuesta-completa.js` y eliminar el bloque HTML.
+
 ## Pendiente
 
 - URL real de la política de privacidad (`PRIVACY_URL` en `app.js`).
