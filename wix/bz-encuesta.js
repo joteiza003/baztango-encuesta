@@ -30,8 +30,10 @@
         // Saludo: la encuesta aprende a quién debe responder
         this.frame.addEventListener("load", () => this.frame.contentWindow.postMessage({ type: "bz-hello" }, ORIGIN));
         // Idioma del enlace (?lang=eu) -> encuesta
+        // Castellano por defecto; "t" evita que el navegador muestre una versión antigua guardada
         var lang = String(new URLSearchParams(window.location.search).get("lang") || "").toLowerCase();
-        this.frame.src = ["es", "eu", "en", "fr", "de"].indexOf(lang) >= 0 ? URL_ENCUESTA + "?lang=" + lang : URL_ENCUESTA;
+        if (["es", "eu", "en", "fr", "de"].indexOf(lang) < 0) lang = "es";
+        this.frame.src = URL_ENCUESTA + "?lang=" + lang + "&t=" + Date.now();
       }
       window.addEventListener("message", this.onMessage);
 
