@@ -21,7 +21,7 @@ const NUMERO = [
 function limpiar(p) {
   const out = {};
   if (typeof p.clientId !== "string" || !/^[A-Za-z0-9_+.-]{1,100}$/.test(p.clientId)) throw new Error("Falta el código de entrada");
-  if (p.surveyVersion !== "personalizada-v1") throw new Error("Versión de encuesta no válida");
+  if (!["personalizada-v1", "personalizada-v2"].includes(p.surveyVersion)) throw new Error("Versión de encuesta no válida");
   const profile = JSON.parse(p.surveyProfile || "null");
   const allowed = new Set(["mJue","mVie","mSab","mBienvenida","mVespertina","mAtardecer","coctel","sidra","txakoli","claseA","claseB","hotel","breakfast","dJue","lVie","dVie","lSab","dSab","lDom","dExtra"]);
   if (!profile || Object.keys(profile).sort().join(",") !== "i,p,v,x,y" || profile.v !== 1 ||
@@ -42,7 +42,7 @@ function limpiar(p) {
     return true;
   };
   out.clientId = p.clientId;
-  out.surveyVersion = "personalizada-v1";
+  out.surveyVersion = p.surveyVersion;
   out.surveyProfile = JSON.stringify(profile);
   for (const k of TEXTO) if (applicable(k) && typeof p[k] === "string" && p[k].trim()) out[k] = p[k].trim().slice(0, 1500);
   for (const k of SI_NO) out[k] = p[k] === true;
@@ -52,6 +52,9 @@ function limpiar(p) {
   }
   out.alojadoHotel = rights.has("hotel");
   out.pack = profile.p;
+  if (out.surveyVersion === "personalizada-v2") {
+    for (const key of ["formatoClases", "clasesNiveles", "sugerencias"]) delete out[key];
+  }
   out.tomoClases = classes ? "Sí" : "No";
   if (!out.consentimiento) delete out.email;
   return out;
