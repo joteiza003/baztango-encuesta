@@ -1,4 +1,4 @@
-import { LANGS, PACKS, T } from "./i18n.js?v=20261201x";
+import { LANGS, PACKS, T } from "./i18n.js?v=20261201y";
 
 // ---------------------------------------------------------------------------
 // Configuración
@@ -113,7 +113,7 @@ function render() {
     body = `<section class="stack">${head}<p class="muted">${t.scale}</p>`;
     if (step === 2) body += G[0] + G[1] + G[2] + djBlock(t);
     else if (step === 3) body += choice("tomoClases", t.qTomoClases, t.oTomoClases) + `<div class="reveal-box" data-show-when="tomoClases"${answers.tomoClases === "0" ? "" : " hidden"}>${G[0]}</div>` + formatoBlock(t) + `<label class="q"><span class="qh">${t.qSugerencia}</span><input class="fld" type="text" name="sugerencias" maxlength="500" value="${esc(answers.sugerencias || "")}"></label>`;
-    else if (step === 4) body += G[0] + choice("prefCubano", t.qCubano, t.oCubano);
+    else if (step === 4) body += G[0];
     else body += G.join("");
     if (step === 2) body += text("tanda", t.qTanda, t.phTanda, 2);
     if (step === 5) body += `<fieldset class="group gold" data-tilt="3"><legend class="qh">${t.qNps}</legend><p class="muted">${t.npsS}</p>
@@ -350,7 +350,6 @@ function payload() {
     momento: str("momento"),
     mejoras: str("mejoras"),
     sugerencias: str("sugerencias", 500),
-    prefCubano: opt("prefCubano", t.oCubano),
     tomoClases: opt("tomoClases", t.oTomoClases),
     formatoClases: opt("formatoClases", t.oClases),
     clasesNiveles: answers.clasesNiveles ? "Sí" : null,
