@@ -1,4 +1,4 @@
-import { LANGS, PACKS, T } from "./i18n.js?v=20261201k";
+import { LANGS, PACKS, T } from "./i18n.js?v=20261201l";
 
 // ---------------------------------------------------------------------------
 // Configuración
@@ -10,7 +10,8 @@ const ACK_TIMEOUT_MS = 12000;
 // Estado
 // ---------------------------------------------------------------------------
 const params = new URLSearchParams(location.search);
-let lang = LANGS.includes(params.get("lang")) ? params.get("lang") : (LANGS.find((l) => (navigator.language || "").toLowerCase().startsWith(l)) || "es");
+// Castellano por defecto; el enlace del email fija el idioma con ?lang=eu|en|fr|de
+let lang = LANGS.includes((params.get("lang") || "").toLowerCase()) ? params.get("lang").toLowerCase() : "es";
 let step = 0;            // 0 intro · 1 tu baztango · 2 milongas · 3 clases/encuentros · 4 organización · 5 alojamiento · 6 futuro · 7 gracias
 let sending = false;
 let parentOrigin = null; // se fija con el saludo del puente de Wix

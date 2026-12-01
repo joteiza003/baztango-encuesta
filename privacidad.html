@@ -517,9 +517,8 @@
 <script>
 (function () {
   var LANGS = ["es", "eu", "en", "fr", "de"];
-  var q = new URLSearchParams(location.search).get("lang");
-  var nav = (navigator.language || "").toLowerCase();
-  var lang = LANGS.indexOf(q) >= 0 ? q : (LANGS.filter(function (l) { return nav.indexOf(l) === 0; })[0] || "es");
+  var q = (new URLSearchParams(location.search).get("lang") || "").toLowerCase();
+  var lang = LANGS.indexOf(q) >= 0 ? q : "es"; // castellano por defecto
   var spy = "IntersectionObserver" in window ? new IntersectionObserver(function (es) {
     es.forEach(function (e) {
       if (!e.isIntersecting) return;
