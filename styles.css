@@ -222,3 +222,6 @@ footer a{color:var(--muted)}
 .djn{display:flex;flex-direction:column;gap:6px}
 .djn span{font:400 14px var(--slab);color:var(--red-2);letter-spacing:.04em}
 .opt input[type=checkbox]:checked+span::before{content:"✓";margin-right:8px;font-weight:800}
+
+.reveal-box:not([hidden]){animation:item .6s var(--ease) both}
+.reveal-box[hidden]{display:none}

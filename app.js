@@ -1,4 +1,4 @@
-import { LANGS, PACKS, T } from "./i18n.js?v=20261201e";
+import { LANGS, PACKS, T } from "./i18n.js?v=20261201f";
 
 // ---------------------------------------------------------------------------
 // Configuración
@@ -100,7 +100,7 @@ function render() {
     const G = groups(t, step).map((g) => groupBlock(g, t));
     body = `<section class="stack">${head}<p class="muted">${t.scale}</p>`;
     if (step === 2) body += G.join("") + choice("prefVespertina", t.qVesp, t.oVesp) + djBlock(t);
-    else if (step === 3) body += G[0] + choice("formatoClases", t.qClasesFmt, t.oClases) + G[1] + choice("prefCubano", t.qCubano, t.oCubano) + G[2] + G[3];
+    else if (step === 3) body += choice("tomoClases", t.qTomoClases, t.oTomoClases) + `<div class="reveal-box" data-show-when="tomoClases"${answers.tomoClases === "0" ? "" : " hidden"}>${G[0]}</div>` + choice("formatoClases", t.qClasesFmt, t.oClases) + G[1] + choice("prefCubano", t.qCubano, t.oCubano) + G[2] + G[3];
     else body += G.join("");
     if (step === 2) body += text("tanda", t.qTanda, t.phTanda, 2);
     if (step === 3) body += `<fieldset class="group gold" data-tilt="3"><legend class="qh">${t.qNps}</legend><p class="muted">${t.npsS}</p>
@@ -167,6 +167,10 @@ app.addEventListener("change", (e) => {
   if (el.type === "checkbox") answers[el.name] = el.checked;
   else answers[el.name] = el.value;
   if (el.name === "pack") warn("");
+  if (el.name === "tomoClases") {
+    const box = app.querySelector('[data-show-when="tomoClases"]');
+    if (box) box.hidden = el.value !== "0";
+  }
 });
 app.addEventListener("input", (e) => {
   const el = e.target;
@@ -234,6 +238,7 @@ function payload() {
     sugerencias: str("sugerencias", 500),
     prefVespertina: opt("prefVespertina", t.oVesp),
     prefCubano: opt("prefCubano", t.oCubano),
+    tomoClases: opt("tomoClases", t.oTomoClases),
     formatoClases: opt("formatoClases", t.oClases),
     djPropuesto1: str("djPropuesto1", 120),
     djPropuesto2: str("djPropuesto2", 120),
@@ -248,6 +253,7 @@ function payload() {
     consentimiento: !!answers.consentimiento && !!str("email", 200)
   };
   for (const s of [2, 3, 4]) for (const [, rows] of groups(t, s)) for (const [key] of rows) out[key] = num(key);
+  if (answers.tomoClases !== "0") { out.claseA = null; out.claseB = null; }
   return out;
 }
 
