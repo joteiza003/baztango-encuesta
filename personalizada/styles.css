@@ -443,3 +443,13 @@ textarea.fld{min-height:64px}
 .intro.personalized .card{max-height:none;overflow:visible}
 .wrap.intro.personalized{height:auto;justify-content:flex-start}
 @media(max-width:600px){.booking-columns{grid-template-columns:1fr;gap:6px}}
+
+/* Recomendación completa, con once opciones visibles y sin desplazamiento lateral. */
+.nps-options{width:100%;min-width:0;padding:6px 0}
+.nps-options .scale.nps{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:4px;width:100%;max-width:640px}
+.nps-options .scale.nps .seg{min-width:0}
+.nps-options .scale.nps .seg span{width:100%;min-width:0;height:44px;font-size:16px;box-sizing:border-box}
+@media(max-width:560px){
+  .nps-options .scale.nps{grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+  .nps-options .scale.nps .seg span{height:44px;font-size:17px}
+}
