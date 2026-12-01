@@ -7,15 +7,21 @@
 <style>html,body{margin:0;height:100%;background:#05060a}iframe{border:0;width:100%;height:100%;display:block}</style>
 </head>
 <body>
-<iframe id="encuesta" title="Baztango 20 · Cuestionario de satisfacción" src="https://joteiza003.github.io/baztango-encuesta/"></iframe>
+<iframe id="encuesta" title="Baztango 20 · Cuestionario de satisfacción" src="about:blank"></iframe>
 <script>
   var ORIGIN = "https://joteiza003.github.io";
   var frame = document.getElementById("encuesta");
+
+  var lang = new URLSearchParams(location.search).get("lang");
+  var surveyUrl = new URL("https://joteiza003.github.io/baztango-encuesta/");
+  if (["es", "eu", "en", "fr", "de"].includes(lang)) surveyUrl.searchParams.set("lang", lang);
 
   // 1) Saludo: la encuesta aprende a quién debe responder
   frame.addEventListener("load", function () {
     frame.contentWindow.postMessage({ type: "bz-hello" }, ORIGIN);
   });
+
+  frame.src = surveyUrl.href;
 
   window.addEventListener("message", function (e) {
     var d = e.data;
