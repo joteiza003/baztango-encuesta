@@ -2,6 +2,7 @@
 // Requisitos: el bloque HTML se llama #encuesta y existe la colección CMS "EncuestaBaztango20"
 // con permiso "Cualquiera puede añadir contenido" (formulario).
 import wixData from "wix-data";
+import wixLocation from "wix-location";
 
 const COLECCION = "EncuestaBaztango20";
 
@@ -30,6 +31,10 @@ function limpiar(p) {
 }
 
 $w.onReady(function () {
+  const lang = String(wixLocation.query.lang || "").toLowerCase();
+  if (["es", "eu", "en", "fr", "de"].includes(lang)) {
+    $w("#encuesta").src = "https://joteiza003.github.io/baztango-encuesta/wix/bloque-html.html?lang=" + lang;
+  }
   $w("#encuesta").onMessage(async (event) => {
     const d = event.data;
     if (!d || d.type !== "bz-submit" || !d.payload) return;
