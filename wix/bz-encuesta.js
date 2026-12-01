@@ -8,7 +8,7 @@
   var ROOT = "data-bz-encuesta";
 
   class BZEncuesta extends HTMLElement {
-    static get observedAttributes() { return ["ack"]; }
+    static get observedAttributes() { return ["ack", "survey-context"]; }
 
     constructor() {
       super();
@@ -31,14 +31,7 @@
         this.frame.addEventListener("load", () => this.frame.contentWindow.postMessage({ type: "bz-hello" }, ORIGIN));
         // Idioma del enlace (?lang=eu) -> encuesta
         // Castellano por defecto; "t" evita que el navegador muestre una versión antigua guardada
-        var lang = String(new URLSearchParams(window.location.search).get("lang") || "").toLowerCase();
-        if (["es", "eu", "en", "fr", "de"].indexOf(lang) < 0) lang = "es";
-        var profile = new URLSearchParams(window.location.search).get("p");
-        var target = new URL(URL_ENCUESTA);
-        target.searchParams.set("lang", lang);
-        target.searchParams.set("t", "personalizada1");
-        if (profile !== null) target.searchParams.set("p", profile.length <= 1800 ? profile : "invalid");
-        this.frame.src = target.href;
+        this.updateSurveyUrl();
       }
       window.addEventListener("message", this.onMessage);
 
@@ -59,6 +52,25 @@
       if (this.pageStyle) this.pageStyle.remove();
     }
 
+    updateSurveyUrl() {
+      if (!this.frame) return;
+      // Velo conoce la URL real del sitio; el Custom Element puede estar aislado.
+      var context = null;
+      var value = this.getAttribute("survey-context");
+      if (value !== null) {
+        try { context = JSON.parse(value); } catch (_) { context = {}; }
+      }
+      var query = new URLSearchParams(window.location.search);
+      var lang = String(context ? context.lang || "" : query.get("lang") || "").toLowerCase();
+      if (["es", "eu", "en", "fr", "de"].indexOf(lang) < 0) lang = "es";
+      var profile = context ? context.p : query.get("p");
+      var target = new URL(URL_ENCUESTA);
+      target.searchParams.set("lang", lang);
+      target.searchParams.set("t", "personalizada2");
+      if (typeof profile === "string") target.searchParams.set("p", profile.length <= 1800 ? profile : "invalid");
+      if (this.frame.src !== target.href) this.frame.src = target.href;
+    }
+
     // Respuesta de la encuesta -> código de la página (Velo)
     onMessage(e) {
       var d = e.data;
@@ -69,6 +81,10 @@
 
     // Confirmación de Velo (atributo "ack") -> encuesta
     attributeChangedCallback(name, previous, value) {
+      if (name === "survey-context") {
+        this.updateSurveyUrl();
+        return;
+      }
       if (name !== "ack" || !value || !this.frame) return;
       var d;
       try { d = JSON.parse(value); } catch (_) { return; }
