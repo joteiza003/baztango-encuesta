@@ -1,4 +1,4 @@
-import { LANGS, PACKS, T } from "./i18n.js?v=20261201r";
+import { LANGS, PACKS, T } from "./i18n.js?v=20261201s";
 
 // ---------------------------------------------------------------------------
 // Configuración
@@ -25,14 +25,14 @@ function groups(t, s) {
   const isHotel = answers.pack === "ep";
   if (s === 2) return [
     [t.gAmanecer, [["mJue", t.jue, "DJ Joseba Pagola · 23:00 – 07:00"], ["mVie", t.vie, "DJ Ignacio Cavalieri · 23:00 – 07:00"], ["mSab", t.sab, "DJ Manuel Rosales · 23:00 – 07:00"]]],
-    [t.gTarde, [["mBienvenida", t.bienvenida, `${t.juev} · DJ Gustavo Dicri`], ["mVespertina", t.vespertina, `${t.vier} · DJ Gustavo Dicri`], ["mAtardecer", t.atardecer, `${t.domi} · DJ Joseba Pagola`]]]
+    [t.gTarde, [["mBienvenida", t.bienvenida, `${t.juev} · DJ Gustavo Dicri`], ["mVespertina", t.vespertina, `${t.vier} · DJ Gustavo Dicri`], ["mAtardecer", t.atardecer, `${t.domi} · DJ Joseba Pagola`]]],
+    [t.gPista, [["pista", t.pista, t.pistaS], ["sonido", t.sonido, t.sonidoS], ["ambiente", t.ambiente, t.ambienteS]]]
   ];
   if (s === 3) return [
     [t.gClases, [["claseA", t.claseA, `${t.vier} · ${t.ambos}`], ["claseB", t.claseB, `${t.saba} · ${t.ambos}`]]]
   ];
   if (s === 4) return [
-    [t.gEncuentro, [["coctel", t.coctel, t.juev, "sugCoctel"], ["sidra", t.sidra, t.saba], ["txakoli", t.txakoli, t.domi, "sugTxakoli"], ["comida", t.comida, t.domi, "sugComida"]]],
-    [t.gPista, [["pista", t.pista, t.pistaS], ["sonido", t.sonido, t.sonidoS], ["ambiente", t.ambiente, t.ambienteS]]]
+    [t.gEncuentro, [["coctel", t.coctel, t.juev, "sugCoctel"], ["sidra", t.sidra, t.saba], ["txakoli", t.txakoli, t.domi, "sugTxakoli"], ["comida", t.comida, t.domi, "sugComida"]]]
   ];
   if (s === 5) return [
     [t.gOrg, [["informacion", t.info, t.infoS], ["reserva", t.reserva, t.reservaS], ["calidadPrecio", t.precio, t.precioS]]]
@@ -111,9 +111,9 @@ function render() {
       : eb(stepName);
     const G = groups(t, step).map((g) => groupBlock(g, t));
     body = `<section class="stack">${head}<p class="muted">${t.scale}</p>`;
-    if (step === 2) body += G.join("") + choice("prefVespertina", t.qVesp, t.oVesp) + djBlock(t);
+    if (step === 2) body += G[0] + G[1] + choice("prefVespertina", t.qVesp, t.oVesp) + G[2] + djBlock(t);
     else if (step === 3) body += choice("tomoClases", t.qTomoClases, t.oTomoClases) + `<div class="reveal-box" data-show-when="tomoClases"${answers.tomoClases === "0" ? "" : " hidden"}>${G[0]}</div>` + formatoBlock(t) + `<label class="q"><span class="qh">${t.qSugerencia}</span><input class="fld" type="text" name="sugerencias" maxlength="500" value="${esc(answers.sugerencias || "")}"></label>`;
-    else if (step === 4) body += G[0] + choice("prefCubano", t.qCubano, t.oCubano) + G[1];
+    else if (step === 4) body += G[0] + choice("prefCubano", t.qCubano, t.oCubano);
     else body += G.join("");
     if (step === 2) body += text("tanda", t.qTanda, t.phTanda, 2);
     if (step === 5) body += `<fieldset class="group gold" data-tilt="3"><legend class="qh">${t.qNps}</legend><p class="muted">${t.npsS}</p>
