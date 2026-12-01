@@ -3,7 +3,7 @@ import { LANGS, PACKS, T } from "./i18n.js";
 // ---------------------------------------------------------------------------
 // Configuración
 // ---------------------------------------------------------------------------
-const PRIVACY_URL = "https://joteiza003.github.io/baztango-encuesta/privacidad.html";
+const PRIVACY_URL = "https://www.joseba-bakartxo.com/privacidad";
 const ACK_TIMEOUT_MS = 12000;
 
 // ---------------------------------------------------------------------------

@@ -58,3 +58,11 @@ El bloque HTML tiene altura fija. Como alternativa, un Custom Element ocupa toda
 
 ## Pendiente
 
+
+## Página de privacidad en Wix (joseba-bakartxo.com/privacidad)
+
+La política vive en `privacidad.html` (GitHub Pages) y se muestra a pantalla completa en Wix con un Custom Element, sin código de página:
+
+1. Código del sitio → `public/custom-elements/bz-privacidad.js` con el contenido de `wix/bz-privacidad.js`.
+2. Página `/privacidad`: añadir *Custom Element* → origen: ese archivo, etiqueta `bz-privacidad`. Visible en móvil.
+3. Publicar. La encuesta enlaza a `https://www.joseba-bakartxo.com/privacidad`.
