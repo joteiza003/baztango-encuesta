@@ -1,4 +1,4 @@
-import { LANGS, PACKS, T } from "./i18n.js?v=20261201d";
+import { LANGS, PACKS, T } from "./i18n.js?v=20261201e";
 
 // ---------------------------------------------------------------------------
 // Configuración
@@ -68,12 +68,8 @@ function groupBlock([q, rows], t) {
       <details class="sug"${answers[sug] ? " open" : ""}><summary>${esc(t.sugAdd)}</summary>
         <input class="fld" type="text" name="${sug}" maxlength="500" placeholder="${esc(t.phSug)}" aria-label="${esc(label)} · ${esc(t.sugAdd.replace(/^\+\s*/, ""))}" value="${esc(answers[sug] || "")}"></details>` : ""}</div>`).join("")}</fieldset>`;
 }
-const DJS = ["Joseba Pagola", "Ignacio Cavalieri", "Manuel Rosales", "Gustavo Dicri"];
 function djBlock(t) {
-  const picked = answers.djsRepetir || [];
-  return `<fieldset class="q"><legend class="qh">${t.qDjs} <small class="muted">${t.djsHint}</small></legend><div class="opts">${DJS.map((d) => `
-    <label class="opt"><input type="checkbox" name="djsRepetir" value="${esc(d)}"${picked.includes(d) ? " checked" : ""}><span>${esc(d)}</span></label>`).join("")}</div></fieldset>
-    <fieldset class="q"><legend class="qh">${t.qDjNuevos}</legend><div class="djs-new">${[1, 2, 3].map((n) => `
+  return `<fieldset class="q"><legend class="qh">${t.qDjNuevos}</legend><div class="djs-new">${[1, 2, 3].map((n) => `
       <label class="djn"><span>DJ ${n}</span><input class="fld" type="text" name="djPropuesto${n}" maxlength="120" placeholder="${esc(t.phDj)}" value="${esc(answers["djPropuesto" + n] || "")}"></label>`).join("")}</div></fieldset>`;
 }
 const eb = (s) => `<span class="eb">${s}</span>`;
@@ -168,11 +164,7 @@ function render() {
 app.addEventListener("change", (e) => {
   const el = e.target;
   if (!el.name) return;
-  if (el.name === "djsRepetir") {
-    const set = new Set(answers.djsRepetir || []);
-    el.checked ? set.add(el.value) : set.delete(el.value);
-    answers.djsRepetir = DJS.filter((d) => set.has(d));
-  } else if (el.type === "checkbox") answers[el.name] = el.checked;
+  if (el.type === "checkbox") answers[el.name] = el.checked;
   else answers[el.name] = el.value;
   if (el.name === "pack") warn("");
 });
@@ -243,7 +235,6 @@ function payload() {
     prefVespertina: opt("prefVespertina", t.oVesp),
     prefCubano: opt("prefCubano", t.oCubano),
     formatoClases: opt("formatoClases", t.oClases),
-    djsRepetir: (answers.djsRepetir || []).join(", ") || null,
     djPropuesto1: str("djPropuesto1", 120),
     djPropuesto2: str("djPropuesto2", 120),
     djPropuesto3: str("djPropuesto3", 120),
