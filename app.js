@@ -1,4 +1,4 @@
-import { LANGS, PACKS, T } from "./i18n.js?v=20261201s";
+import { LANGS, PACKS, T } from "./i18n.js?v=20261201v";
 
 // ---------------------------------------------------------------------------
 // Configuración
@@ -149,7 +149,7 @@ function render() {
 
   const nav = step < 8 ? `
     <nav class="nav">${step > 0 ? `<button type="button" class="btn ghost" data-act="back">${t.back}</button>` : ""}<span class="sp"></span>
-      <span class="warn" id="warn" role="alert"></span>
+      <span class="warn" id="warn" role="alert"></span><span class="pager" id="pager" aria-live="polite"></span>
       <button type="button" class="btn primary" data-act="next"${sending ? " disabled" : ""}>${sending ? t.sending : step === 0 ? t.start : step === 7 ? t.send : t.next}</button></nav>` : "";
 
   const langs = `<div class="langs" role="group" aria-label="Idioma">${LANGS.map((l) => `<button type="button" data-lang="${l}" aria-pressed="${l === lang}">${l.toUpperCase()}</button>`).join("")}</div>`;
@@ -169,6 +169,7 @@ function render() {
     <main class="card${enterClass ? " " + enterClass : ""}">${body}${nav}</main>
     <footer>${esc(t.footer)}</footer>`;
   enterClass = "";
+  paginate();
   if (window.BZFX) { window.BZFX.tilt(app); if (step === 8) setTimeout(() => window.BZFX.burst(), 350); }
 }
 
@@ -184,6 +185,7 @@ app.addEventListener("change", (e) => {
   if (el.name === "tomoClases") {
     const box = app.querySelector('[data-show-when="tomoClases"]');
     if (box) box.hidden = el.value !== "0";
+    repaginate(el);
   }
 });
 app.addEventListener("input", (e) => {
@@ -193,9 +195,9 @@ app.addEventListener("input", (e) => {
 app.addEventListener("click", (e) => {
   const b = e.target.closest("button");
   if (!b) return;
-  if (b.dataset.lang) { lang = b.dataset.lang; render(); return; }
+  if (b.dataset.lang) { lang = b.dataset.lang; keepPage = page; render(); return; }
   if (b.dataset.goto) { go(Number(b.dataset.goto)); return; }
-  if (b.dataset.act === "back") go(neighbour(-1));
+  if (b.dataset.act === "back") { if (page > 0) return showPage(page - 1, "back"); landOnLast = true; go(neighbour(-1)); }
   if (b.dataset.act === "next") next();
 });
 
@@ -209,6 +211,90 @@ function neighbour(dir) {
   if (dir > 0) return i < 0 || i === f.length - 1 ? 8 : f[i + 1];
   return i <= 0 ? 0 : f[i - 1];
 }
+// ---------------------------------------------------------------------------
+// Paginación dentro de cada paso: si las preguntas no caben en el alto de la
+// pantalla, el paso se reparte en varias páginas para que nunca haya scroll.
+// ---------------------------------------------------------------------------
+let page = 0, pages = [], landOnLast = false, keepPage = null;
+const fits = () => document.documentElement.scrollHeight <= window.innerHeight + 1;
+function stackItems() {
+  const st = app.querySelector(".card .stack");
+  return st ? [...st.children].filter((el) => !el.matches(".eb, p.muted")) : [];
+}
+function groupOf(el) {
+  return el.matches(".group") ? el : el.querySelector(":scope > .group");
+}
+function applyPage(entries) {
+  const items = stackItems();
+  items.forEach((el) => el.classList.add("pg-off"));
+  items.forEach((el) => { const g = groupOf(el); if (g) g.querySelectorAll(".row").forEach((r) => r.classList.remove("pg-off")); });
+  for (const { el, from, to } of entries) {
+    el.classList.remove("pg-off");
+    const g = groupOf(el);
+    if (g && from != null) g.querySelectorAll(".row").forEach((r, i) => r.classList.toggle("pg-off", i < from || i >= to));
+  }
+}
+function paginate(keepEl) {
+  const items = stackItems();
+  if (step === 0 || step === 8 || !items.length) { pages = [items.map((el) => ({ el }))]; page = 0; updatePager(); return; }
+  app.classList.add("measuring");
+  pages = [];
+  let cur = [];
+  const show = (entries) => applyPage(entries);
+  for (const el of items) {
+    show(cur.concat({ el }));
+    if (fits()) { cur.push({ el }); continue; }
+    if (cur.length) { pages.push(cur); cur = []; show([{ el }]); if (fits()) { cur.push({ el }); continue; } }
+    // El bloque solo no cabe: si es un grupo de filas, se reparte por filas
+    const g = groupOf(el), n = g ? g.querySelectorAll(".row").length : 0;
+    if (!g || n < 2) { cur.push({ el }); continue; }
+    let from = 0;
+    while (from < n) {
+      let to = from + 1;
+      while (to < n) { show([{ el, from, to: to + 1 }]); if (!fits()) break; to++; }
+      const part = { el, from, to };
+      if (to >= n) { cur = [part]; } else { pages.push([part]); }
+      from = to;
+    }
+  }
+  if (cur.length) pages.push(cur);
+  let target = keepPage != null ? keepPage : landOnLast ? pages.length - 1 : 0;
+  if (keepEl) {
+    const top = keepEl.closest(".card .stack > *");
+    const i = pages.findIndex((p) => p.some((x) => x.el === top));
+    if (i >= 0) target = i;
+  }
+  keepPage = null; landOnLast = false;
+  page = Math.max(0, Math.min(pages.length - 1, target));
+  applyPage(pages[page]);
+  app.classList.remove("measuring");
+  updatePager();
+}
+function showPage(p, dir) {
+  page = Math.max(0, Math.min(pages.length - 1, p));
+  const st = app.querySelector(".card .stack");
+  applyPage(pages[page]);
+  if (st) { st.classList.remove("pg-next", "pg-back"); void st.offsetWidth; st.classList.add("pg-" + dir); }
+  warn("");
+  updatePager();
+  window.scrollTo({ top: 0 });
+}
+function updatePager() {
+  const t = T[lang], el = document.getElementById("pager"), btn = app.querySelector('[data-act="next"]');
+  if (el) el.textContent = pages.length > 1 ? `${page + 1} / ${pages.length}` : "";
+  if (btn && !sending && step > 0) btn.textContent = step === 7 && page === pages.length - 1 ? t.send : t.next;
+}
+function repaginate(el) {
+  requestAnimationFrame(() => paginate(el));
+}
+let resizeTimer;
+window.addEventListener("resize", () => {
+  clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(() => { const first = ((pages[page] || [])[0] || {}).el; paginate(first); }, 180);
+});
+app.addEventListener("toggle", (e) => { if (e.target.matches && e.target.matches("details.sug")) repaginate(e.target); }, true);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => paginate(((pages[page] || [])[0] || {}).el));
+
 let enterClass = "", moving = false;
 function go(s) {
   s = Math.max(0, Math.min(8, s));
@@ -217,7 +303,7 @@ function go(s) {
   const card = app.querySelector(".card");
   const reduce = window.BZFX && window.BZFX.reduce;
   const swap = () => {
-    step = s; enterClass = "enter-" + dir; moving = false; render();
+    step = s; page = 0; enterClass = "enter-" + dir; moving = false; render();
     window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
   };
   if (!card || reduce) return swap();
@@ -228,6 +314,8 @@ function go(s) {
 
 function next() {
   const t = T[lang];
+  if (step === 1 && !answers.pack && (pages[page] || []).some((x) => x.el.querySelector(".packs"))) return warn(t.needPack);
+  if (page < pages.length - 1) return showPage(page + 1, "next");
   if (step === 1 && !answers.pack) return warn(t.needPack);
   if (step === 7) {
     if ((answers.email || "").trim() && !answers.consentimiento) return warn(t.needConsent);
@@ -284,9 +372,9 @@ const pending = new Map();
 function submit() {
   const t = T[lang];
   if (window.parent === window) { warn(t.error); return; }
-  sending = true; render();
+  sending = true; keepPage = page; render();
   const id = Math.random().toString(36).slice(2);
-  const timer = setTimeout(() => { pending.delete(id); sending = false; render(); warn(t.error); }, ACK_TIMEOUT_MS);
+  const timer = setTimeout(() => { pending.delete(id); sending = false; keepPage = page; render(); warn(t.error); }, ACK_TIMEOUT_MS);
   pending.set(id, timer);
   // Con el puente de Wix conocemos su origen; si la encuesta está incrustada directamente, se envía a la página padre.
   window.parent.postMessage({ type: "bz-submit", id, payload: payload() }, parentOrigin || "*");
@@ -298,7 +386,7 @@ window.addEventListener("message", (e) => {
   if (d.type === "bz-hello") { parentOrigin = e.origin; return; }
   if (d.type === "bz-ack" && (!parentOrigin || e.origin === parentOrigin) && pending.has(d.id)) {
     clearTimeout(pending.get(d.id)); pending.delete(d.id); sending = false;
-    if (d.ok) go(8); else { render(); warn(T[lang].error); }
+    if (d.ok) go(8); else { keepPage = page; render(); warn(T[lang].error); }
   }
 });
 
