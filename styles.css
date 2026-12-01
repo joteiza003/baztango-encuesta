@@ -68,10 +68,10 @@ h2 em{font-weight:500}
 
 /* ---------- constelación de progreso ---------- */
 .constellation{position:relative;padding:6px 6px 0}
-.constellation .track{position:absolute;left:10%;right:10%;top:25px;height:2px;background:rgba(246,236,217,.1);border-radius:2px;overflow:hidden}
+.constellation .track{position:absolute;left:8.333%;right:8.333%;top:25px;height:2px;background:rgba(246,236,217,.1);border-radius:2px;overflow:hidden}
 .constellation .track i{position:absolute;inset:0 auto 0 0;width:var(--p);background:linear-gradient(90deg,var(--green-deep),var(--green),var(--red));box-shadow:0 0 14px var(--green);transition:width .9s var(--ease)}
 .constellation ol{position:relative;display:flex;justify-content:space-between;list-style:none;margin:0;padding:0}
-.constellation li{display:flex;flex-direction:column;align-items:center;gap:8px;width:20%}
+.constellation li{display:flex;flex-direction:column;align-items:center;gap:8px;flex:1;min-width:0}
 .constellation button{width:38px;height:38px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line);background:rgba(7,5,10,.85);color:var(--faint);font:800 12px var(--sans);cursor:default;transition:all .5s var(--spring)}
 .constellation .done button{border-color:var(--line-green);color:var(--green-2);cursor:pointer}
 .constellation .done button:hover{transform:scale(1.12);background:rgba(146,195,65,.15)}

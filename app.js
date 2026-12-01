@@ -1,4 +1,4 @@
-import { LANGS, PACKS, T } from "./i18n.js?v=20261201g";
+import { LANGS, PACKS, T } from "./i18n.js?v=20261201h";
 
 // ---------------------------------------------------------------------------
 // Configuración
@@ -11,7 +11,7 @@ const ACK_TIMEOUT_MS = 12000;
 // ---------------------------------------------------------------------------
 const params = new URLSearchParams(location.search);
 let lang = LANGS.includes(params.get("lang")) ? params.get("lang") : (LANGS.find((l) => (navigator.language || "").toLowerCase().startsWith(l)) || "es");
-let step = 0;            // 0 intro · 1 tu baztango · 2 milongas · 3 clases/encuentros · 4 alojamiento · 5 futuro · 6 gracias
+let step = 0;            // 0 intro · 1 tu baztango · 2 milongas · 3 clases/encuentros · 4 organización · 5 alojamiento · 6 futuro · 7 gracias
 let sending = false;
 let parentOrigin = null; // se fija con el saludo del puente de Wix
 const answers = {};
@@ -29,15 +29,17 @@ function groups(t, s) {
   if (s === 3) return [
     [t.gClases, [["claseA", t.claseA, `${t.vier} · ${t.ambos}`], ["claseB", t.claseB, `${t.saba} · ${t.ambos}`]]],
     [t.gEncuentro, [["coctel", t.coctel, t.juev, "sugCoctel"], ["sidra", t.sidra, t.saba], ["txakoli", t.txakoli, t.domi, "sugTxakoli"], ["comida", t.comida, t.domi, "sugComida"]]],
-    [t.gPista, [["pista", t.pista, t.pistaS], ["sonido", t.sonido, t.sonidoS], ["ambiente", t.ambiente, t.ambienteS]]],
+    [t.gPista, [["pista", t.pista, t.pistaS], ["sonido", t.sonido, t.sonidoS], ["ambiente", t.ambiente, t.ambienteS]]]
+  ];
+  if (s === 4) return [
     [t.gOrg, [["informacion", t.info, t.infoS], ["reserva", t.reserva, t.reservaS], ["calidadPrecio", t.precio, t.precioS]]]
   ];
-  if (s === 4 && isHotel) return [
+  if (s === 5 && isHotel) return [
     [t.gEstancia, [["hHabitacion", t.habitacion, t.habitacionS], ["hLimpieza", t.limpieza, t.limpiezaS], ["hPersonal", t.personal, t.personalS], ["hParking", t.parking, t.parkingS]]],
     [t.gComida, [["hDesayuno", t.desayuno, t.desayunoS, "sugDesayuno"], ["hPension", t.pension, t.pensionS, "sugPension"]]],
     [t.gTecho, [["hMismoTecho", t.techo, t.techoS]]]
   ];
-  if (s === 4) return [
+  if (s === 5) return [
     [t.gCada, [["xLlegada", t.llegada, t.llegadaS], ["xParking", t.parking, t.parkingS], ["xInformacion", t.infoExt, t.infoExtS], ["xParte", t.parte, t.parteS]]]
   ];
   return [];
@@ -88,7 +90,7 @@ function render() {
   const t = T[lang];
   document.documentElement.lang = lang;
   const isHotel = answers.pack === "ep";
-  const stepName = step === 4 ? (isHotel ? t.steps[4] : t.steps[5]) : step === 5 ? t.steps[6] : t.steps[step];
+  const stepName = step === 4 ? t.stepOrg : step === 5 ? (isHotel ? t.steps[4] : t.steps[5]) : step === 6 ? t.steps[6] : t.steps[step];
   let body = "";
 
   if (step === 0) body = `
@@ -100,23 +102,23 @@ function render() {
         <label class="pack"><input type="radio" name="pack" value="${id}"${answers.pack === id ? " checked" : ""}><span>${esc(name || t.packExt)}</span></label>`).join("")}</div></fieldset>
       ${choice("ediciones", t.qEd, t.ed)}</section>`;
 
-  if (step >= 2 && step <= 4) {
-    const head = step === 4
+  if (step >= 2 && step <= 5) {
+    const head = step === 4 ? `${eb(t.stepOrg)}<h2>${t.orgH}</h2>` : step === 5
       ? `${eb(isHotel ? t.hotelEb : t.extEb)}<h2>${isHotel ? t.hotelH : t.extH}</h2>`
       : eb(stepName);
     const G = groups(t, step).map((g) => groupBlock(g, t));
     body = `<section class="stack">${head}<p class="muted">${t.scale}</p>`;
     if (step === 2) body += G.join("") + choice("prefVespertina", t.qVesp, t.oVesp) + djBlock(t);
-    else if (step === 3) body += choice("tomoClases", t.qTomoClases, t.oTomoClases) + `<div class="reveal-box" data-show-when="tomoClases"${answers.tomoClases === "0" ? "" : " hidden"}>${G[0]}</div>` + formatoBlock(t) + G[1] + choice("prefCubano", t.qCubano, t.oCubano) + G[2] + G[3];
+    else if (step === 3) body += choice("tomoClases", t.qTomoClases, t.oTomoClases) + `<div class="reveal-box" data-show-when="tomoClases"${answers.tomoClases === "0" ? "" : " hidden"}>${G[0]}</div>` + formatoBlock(t) + G[1] + choice("prefCubano", t.qCubano, t.oCubano) + G[2];
     else body += G.join("");
     if (step === 2) body += text("tanda", t.qTanda, t.phTanda, 2);
-    if (step === 3) body += `<fieldset class="group gold" data-tilt="3"><legend class="qh">${t.qNps}</legend><p class="muted">${t.npsS}</p>
+    if (step === 4) body += `<fieldset class="group gold" data-tilt="3"><legend class="qh">${t.qNps}</legend><p class="muted">${t.npsS}</p>
       <div class="scroll">${scale("nps", Array.from({ length: 11 }, (_, i) => [i, String(i)]), "nps")}</div></fieldset>`;
-    if (step === 4 && isHotel) body += choice("repetirHotel", t.qRepetir, t.repetir) + text("notaHotel", t.qHotelNota, t.phHotel);
+    if (step === 5 && isHotel) body += choice("repetirHotel", t.qRepetir, t.repetir) + text("notaHotel", t.qHotelNota, t.phHotel);
     body += `</section>`;
   }
 
-  if (step === 5) body = `
+  if (step === 6) body = `
     <section class="stack">${eb(t.futEb)}<h2>${t.futH}</h2>
       ${choice("ritmo", t.qRitmo, t.ritmo)}
       ${text("momento", t.qMomento, t.phMomento)}
@@ -127,12 +129,12 @@ function render() {
       <label class="consent"><input type="checkbox" name="consentimiento"${answers.consentimiento ? " checked" : ""}><span>${esc(t.consent)} <a href="${PRIVACY_URL}?lang=${lang}" target="_blank" rel="noopener">${t.privacy}</a></span></label>
     </section>`;
 
-  if (step === 6) body = `
+  if (step === 7) body = `
     <section class="stack center done"><img class="art-sm" src="assets/bruja.webp" alt="">${eb(t.doneEb)}<h2>${t.doneH}</h2><p class="muted big">${t.doneP}</p><p class="sign">Joseba &amp; Bakartxo</p></section>`;
 
-  const names = [t.steps[1], t.steps[2], t.steps[3], isHotel ? t.steps[4] : t.steps[5], t.steps[6]];
-  const progress = step > 0 && step < 6 ? `
-    <nav class="constellation" aria-label="${esc(stepName)} · ${step} / 5" style="--p:${((step - 1) / 4) * 100}%">
+  const names = [t.steps[1], t.steps[2], t.steps[3], t.stepOrg, isHotel ? t.steps[4] : t.steps[5], t.steps[6]];
+  const progress = step > 0 && step < 7 ? `
+    <nav class="constellation" aria-label="${esc(stepName)} · ${step} / 6" style="--p:${((step - 1) / 5) * 100}%">
       <div class="track"><i></i></div>
       <ol>${names.map((n, i) => {
         const s = i + 1, st = s < step ? "done" : s === step ? "now" : "";
@@ -140,10 +142,10 @@ function render() {
       }).join("")}</ol>
     </nav>` : "";
 
-  const nav = step < 6 ? `
+  const nav = step < 7 ? `
     <nav class="nav">${step > 0 ? `<button type="button" class="btn ghost" data-act="back">${t.back}</button>` : ""}<span class="sp"></span>
       <span class="warn" id="warn" role="alert"></span>
-      <button type="button" class="btn primary" data-act="next"${sending ? " disabled" : ""}>${sending ? t.sending : step === 0 ? t.start : step === 5 ? t.send : t.next}</button></nav>` : "";
+      <button type="button" class="btn primary" data-act="next"${sending ? " disabled" : ""}>${sending ? t.sending : step === 0 ? t.start : step === 6 ? t.send : t.next}</button></nav>` : "";
 
   const langs = `<div class="langs" role="group" aria-label="Idioma">${LANGS.map((l) => `<button type="button" data-lang="${l}" aria-pressed="${l === lang}">${l.toUpperCase()}</button>`).join("")}</div>`;
   const header = step === 0 ? `
@@ -162,7 +164,7 @@ function render() {
     <main class="card${enterClass ? " " + enterClass : ""}">${body}${nav}</main>
     <footer>${esc(t.footer)}</footer>`;
   enterClass = "";
-  if (window.BZFX) { window.BZFX.tilt(app); if (step === 6) setTimeout(() => window.BZFX.burst(), 350); }
+  if (window.BZFX) { window.BZFX.tilt(app); if (step === 7) setTimeout(() => window.BZFX.burst(), 350); }
 }
 
 // ---------------------------------------------------------------------------
@@ -195,7 +197,7 @@ app.addEventListener("click", (e) => {
 function warn(msg) { const w = document.getElementById("warn"); if (w) w.textContent = msg; }
 let enterClass = "", moving = false;
 function go(s) {
-  s = Math.max(0, Math.min(6, s));
+  s = Math.max(0, Math.min(7, s));
   if (moving || s === step) return;
   const dir = s > step ? "next" : "back";
   const card = app.querySelector(".card");
@@ -213,7 +215,7 @@ function go(s) {
 function next() {
   const t = T[lang];
   if (step === 1 && !answers.pack) return warn(t.needPack);
-  if (step === 5) {
+  if (step === 6) {
     if ((answers.email || "").trim() && !answers.consentimiento) return warn(t.needConsent);
     return submit();
   }
@@ -260,7 +262,7 @@ function payload() {
     email: answers.consentimiento ? str("email", 200) : null,
     consentimiento: !!answers.consentimiento && !!str("email", 200)
   };
-  for (const s of [2, 3, 4]) for (const [, rows] of groups(t, s)) for (const [key] of rows) out[key] = num(key);
+  for (const s of [2, 3, 4, 5]) for (const [, rows] of groups(t, s)) for (const [key] of rows) out[key] = num(key);
   if (answers.tomoClases !== "0") { out.claseA = null; out.claseB = null; }
   return out;
 }
@@ -283,7 +285,7 @@ window.addEventListener("message", (e) => {
   if (d.type === "bz-hello") { parentOrigin = e.origin; return; }
   if (d.type === "bz-ack" && (!parentOrigin || e.origin === parentOrigin) && pending.has(d.id)) {
     clearTimeout(pending.get(d.id)); pending.delete(d.id); sending = false;
-    if (d.ok) go(6); else { render(); warn(T[lang].error); }
+    if (d.ok) go(7); else { render(); warn(T[lang].error); }
   }
 });
 
