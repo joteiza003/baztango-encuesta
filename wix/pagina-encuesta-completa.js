@@ -19,12 +19,38 @@ const NUMERO = [
 
 function limpiar(p) {
   const out = {};
-  for (const k of TEXTO) if (typeof p[k] === "string" && p[k].trim()) out[k] = p[k].trim().slice(0, 1500);
+  if (typeof p.clientId !== "string" || !/^[A-Za-z0-9_+.-]{1,100}$/.test(p.clientId)) throw new Error("Falta el código de entrada");
+  if (p.surveyVersion !== "personalizada-v1") throw new Error("Versión de encuesta no válida");
+  const profile = JSON.parse(p.surveyProfile || "null");
+  const allowed = new Set(["mJue","mVie","mSab","mBienvenida","mVespertina","mAtardecer","coctel","sidra","txakoli","claseA","claseB","hotel","breakfast","dJue","lVie","dVie","lSab","dSab","lDom","dExtra"]);
+  if (!profile || Object.keys(profile).sort().join(",") !== "i,p,v,x,y" || profile.v !== 1 ||
+      !/^20\d{2}$/.test(profile.y) || typeof profile.p !== "string" || !profile.p.trim() || profile.p.length > 100) throw new Error("Perfil inválido");
+  for (const key of ["i","x"]) if (!Array.isArray(profile[key]) || profile[key].length > allowed.size ||
+      profile[key].some(c => !allowed.has(c)) || new Set(profile[key]).size !== profile[key].length) throw new Error("Actividades inválidas");
+  if (profile.i.some(c => profile.x.includes(c))) throw new Error("Actividades duplicadas");
+  const rights = new Set([...profile.i, ...profile.x]);
+  const meals = ["dJue","lVie","dVie","lSab","dSab","lDom","dExtra"].some(c=>rights.has(c));
+  const classes = rights.has("claseA") || rights.has("claseB");
+  const applicable = key => {
+    if (allowed.has(key)) return rights.has(key);
+    if (key === "comida") return false;
+    if (key === "hPension") return meals;
+    if (key === "hDesayuno") return rights.has("breakfast");
+    if (key.startsWith("h") || key === "notaHotel" || key === "repetirHotel") return rights.has("hotel");
+    if (["formatoClases","clasesNiveles","sugerencias"].includes(key)) return classes;
+    return true;
+  };
+  out.clientId = p.clientId;
+  out.surveyVersion = "personalizada-v1";
+  out.surveyProfile = JSON.stringify(profile);
+  for (const k of TEXTO) if (applicable(k) && typeof p[k] === "string" && p[k].trim()) out[k] = p[k].trim().slice(0, 1500);
   for (const k of SI_NO) out[k] = p[k] === true;
   for (const k of NUMERO) {
-    const n = Number(p[k]);
-    if (p[k] !== null && p[k] !== undefined && Number.isFinite(n) && n >= 0 && n <= 10) out[k] = n;
+    const n = p[k];
+    if (applicable(k) && typeof n === "number" && Number.isInteger(n) && n >= (k === "nps" ? 0 : 1) && n <= (k === "nps" ? 10 : 5)) out[k] = n;
   }
+  out.alojadoHotel = rights.has("hotel");
+  out.tomoClases = classes ? "Sí" : "No";
   if (!out.consentimiento) delete out.email;
   return out;
 }
@@ -45,3 +71,4 @@ $w.onReady(function () {
     }
   });
 });
+
