@@ -21,6 +21,8 @@ Comprueba los permisos: visitantes pueden añadir; lectura, actualización y bor
 
 ## 2. Sustituir el archivo del componente
 
+Actualización del 1 de diciembre por la noche: sustituye tanto el componente como el código de página de los pasos 2 y 3. La página entrega ahora `lang` y `p` mediante el atributo `survey-context`, evitando depender de la dirección interna del componente de Wix. El formulario muestra NPS completo en dos filas en móvil y solo las valoraciones de las clases, sin preguntas de formato, niveles o temas. Los enlaces de los correos siguen siendo válidos.
+
 En Velo / código del sitio abre **public/custom-elements/bz-encuesta.js**. Sustituye todo su contenido por el archivo local **integrations/encuesta_web/wix/bz-encuesta.js** de este proyecto.
 
 También puedes copiarlo desde: https://github.com/joteiza003/baztango-encuesta/blob/main/wix/bz-encuesta.js (botón Raw / copiar contenido).
@@ -47,7 +49,7 @@ Estos enlaces contienen reservas ficticias y permiten comprobar las ramas:
 
 Verifica que la portada muestra el código, pack, actividades incluidas y extras; que no aparecen clases u otras actividades ausentes; que hay una sola valoración de comidas y cenas cuando corresponda; y que el idioma coincide con el enlace.
 
-Completa una prueba y envíala. El mensaje de gracias solo aparece después de que Wix confirme el guardado. En CMS / Live comprueba `clientId = BZT_TEST_1` (o 2/3), `surveyVersion = personalizada-v1`, `surveyProfile` con los datos del pack y valoraciones correctas, incluido un NPS de 0 si se eligió. No debe guardarse ningún nombre. Si no se escribe un email voluntario con consentimiento, no debe aparecer email. Marca esos registros como prueba en el dashboard para excluirlos de los resultados.
+Completa una prueba y envíala. El mensaje de gracias solo aparece después de que Wix confirme el guardado. En CMS / Live comprueba `clientId = BZT_TEST_1` (o 2/3), `surveyVersion = personalizada-v2`, `surveyProfile` con los datos del pack y valoraciones correctas, incluido un NPS de 0 si se eligió. No debe guardarse ningún nombre. Si no se escribe un email voluntario con consentimiento, no debe aparecer email. Marca esos registros como prueba en el dashboard para excluirlos de los resultados.
 
 Una visita sin el parámetro `p` debe mostrar que falta el enlace completo y no permitir responder.
 
