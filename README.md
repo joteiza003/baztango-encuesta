@@ -58,4 +58,4 @@ El bloque HTML tiene altura fija. Como alternativa, un Custom Element ocupa toda
 
 ## Pendiente
 
-- URL real de la política de privacidad (`PRIVACY_URL` en `app.js`).
+- Completar en `privacidad.html` los datos del responsable: [NOMBRE O RAZÓN SOCIAL], [NIF], [DIRECCIÓN POSTAL] y [EMAIL DE CONTACTO].
