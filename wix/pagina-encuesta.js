@@ -7,7 +7,7 @@ import wixLocation from "wix-location";
 const COLECCION = "EncuestaBaztango20";
 
 // Solo se guardan estos campos (lo demás se ignora)
-const TEXTO = ["idioma", "pack", "ediciones", "tanda", "repetirHotel", "notaHotel", "ritmo", "momento", "mejoras", "sugerencias", "tomoClases", "prefVespertina", "prefCubano", "formatoClases", "djsRepetir", "djPropuesto1", "djPropuesto2", "djPropuesto3", "sugCoctel", "sugTxakoli", "sugComida", "sugDesayuno", "sugPension", "volver", "email"];
+const TEXTO = ["idioma", "pack", "ediciones", "tanda", "repetirHotel", "notaHotel", "ritmo", "momento", "mejoras", "sugerencias", "tomoClases", "clasesNiveles", "prefVespertina", "prefCubano", "formatoClases", "djsRepetir", "djPropuesto1", "djPropuesto2", "djPropuesto3", "sugCoctel", "sugTxakoli", "sugComida", "sugDesayuno", "sugPension", "volver", "email"];
 const SI_NO = ["alojadoHotel", "consentimiento"];
 const NUMERO = [
   "nps",

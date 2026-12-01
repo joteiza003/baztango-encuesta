@@ -225,3 +225,4 @@ footer a{color:var(--muted)}
 
 .reveal-box:not([hidden]){animation:item .6s var(--ease) both}
 .reveal-box[hidden]{display:none}
+.opts-sep{align-self:center;font:400 18px var(--slab);color:var(--faint);padding:0 4px}

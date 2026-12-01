@@ -1,4 +1,4 @@
-import { LANGS, PACKS, T } from "./i18n.js?v=20261201f";
+import { LANGS, PACKS, T } from "./i18n.js?v=20261201g";
 
 // ---------------------------------------------------------------------------
 // Configuración
@@ -72,6 +72,13 @@ function djBlock(t) {
   return `<fieldset class="q"><legend class="qh">${t.qDjNuevos}</legend><div class="djs-new">${[1, 2, 3].map((n) => `
       <label class="djn"><span>DJ ${n}</span><input class="fld" type="text" name="djPropuesto${n}" maxlength="120" placeholder="${esc(t.phDj)}" value="${esc(answers["djPropuesto" + n] || "")}"></label>`).join("")}</div></fieldset>`;
 }
+function formatoBlock(t) {
+  const radios = t.oClases.slice(0, 2).map((o, i) => `
+    <label class="opt"><input type="radio" name="formatoClases" value="${i}"${String(answers.formatoClases) === String(i) ? " checked" : ""}><span>${esc(o)}</span></label>`).join("");
+  return `<fieldset class="q"><legend class="qh">${t.qClasesFmt}</legend><div class="opts">${radios}
+    <span class="opts-sep" aria-hidden="true">+</span>
+    <label class="opt"><input type="checkbox" name="clasesNiveles"${answers.clasesNiveles ? " checked" : ""}><span>${esc(t.oClases[2])}</span></label></div></fieldset>`;
+}
 const eb = (s) => `<span class="eb">${s}</span>`;
 
 // ---------------------------------------------------------------------------
@@ -100,7 +107,7 @@ function render() {
     const G = groups(t, step).map((g) => groupBlock(g, t));
     body = `<section class="stack">${head}<p class="muted">${t.scale}</p>`;
     if (step === 2) body += G.join("") + choice("prefVespertina", t.qVesp, t.oVesp) + djBlock(t);
-    else if (step === 3) body += choice("tomoClases", t.qTomoClases, t.oTomoClases) + `<div class="reveal-box" data-show-when="tomoClases"${answers.tomoClases === "0" ? "" : " hidden"}>${G[0]}</div>` + choice("formatoClases", t.qClasesFmt, t.oClases) + G[1] + choice("prefCubano", t.qCubano, t.oCubano) + G[2] + G[3];
+    else if (step === 3) body += choice("tomoClases", t.qTomoClases, t.oTomoClases) + `<div class="reveal-box" data-show-when="tomoClases"${answers.tomoClases === "0" ? "" : " hidden"}>${G[0]}</div>` + formatoBlock(t) + G[1] + choice("prefCubano", t.qCubano, t.oCubano) + G[2] + G[3];
     else body += G.join("");
     if (step === 2) body += text("tanda", t.qTanda, t.phTanda, 2);
     if (step === 3) body += `<fieldset class="group gold" data-tilt="3"><legend class="qh">${t.qNps}</legend><p class="muted">${t.npsS}</p>
@@ -240,6 +247,7 @@ function payload() {
     prefCubano: opt("prefCubano", t.oCubano),
     tomoClases: opt("tomoClases", t.oTomoClases),
     formatoClases: opt("formatoClases", t.oClases),
+    clasesNiveles: answers.clasesNiveles ? "Sí" : null,
     djPropuesto1: str("djPropuesto1", 120),
     djPropuesto2: str("djPropuesto2", 120),
     djPropuesto3: str("djPropuesto3", 120),
