@@ -1,4 +1,4 @@
-import { LANGS, PACKS, T } from "./i18n.js?v=20261201c";
+import { LANGS, PACKS, T } from "./i18n.js?v=20261201d";
 
 // ---------------------------------------------------------------------------
 // Configuración
@@ -23,7 +23,7 @@ const app = document.getElementById("app");
 function groups(t, s) {
   const isHotel = answers.pack === "ep";
   if (s === 2) return [
-    [t.gAmanecer, [["mJue", t.jue, "DJ Joseba Pagola · 23:00 – 07:00"], ["mVie", t.vie, "DJ Ignacio Cavalieri · 23:00 – 07:00"], ["mSab", t.sab, "DJ Carlos Cabral · 23:00 – 07:00"]]],
+    [t.gAmanecer, [["mJue", t.jue, "DJ Joseba Pagola · 23:00 – 07:00"], ["mVie", t.vie, "DJ Ignacio Cavalieri · 23:00 – 07:00"], ["mSab", t.sab, "DJ Manuel Rosales · 23:00 – 07:00"]]],
     [t.gTarde, [["mBienvenida", t.bienvenida, `${t.juev} · DJ Gustavo Dicri`], ["mVespertina", t.vespertina, `${t.vier} · DJ Gustavo Dicri`], ["mAtardecer", t.atardecer, `${t.domi} · DJ Joseba Pagola`]]]
   ];
   if (s === 3) return [
@@ -68,7 +68,7 @@ function groupBlock([q, rows], t) {
       <details class="sug"${answers[sug] ? " open" : ""}><summary>${esc(t.sugAdd)}</summary>
         <input class="fld" type="text" name="${sug}" maxlength="500" placeholder="${esc(t.phSug)}" aria-label="${esc(label)} · ${esc(t.sugAdd.replace(/^\+\s*/, ""))}" value="${esc(answers[sug] || "")}"></details>` : ""}</div>`).join("")}</fieldset>`;
 }
-const DJS = ["Joseba Pagola", "Ignacio Cavalieri", "Carlos Cabral", "Gustavo Dicri"];
+const DJS = ["Joseba Pagola", "Ignacio Cavalieri", "Manuel Rosales", "Gustavo Dicri"];
 function djBlock(t) {
   const picked = answers.djsRepetir || [];
   return `<fieldset class="q"><legend class="qh">${t.qDjs} <small class="muted">${t.djsHint}</small></legend><div class="opts">${DJS.map((d) => `
