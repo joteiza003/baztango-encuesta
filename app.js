@@ -1,4 +1,4 @@
-import { LANGS, PACKS, T } from "./i18n.js";
+import { LANGS, PACKS, T } from "./i18n.js?v=20261201b";
 
 // ---------------------------------------------------------------------------
 // Configuración
