@@ -41,14 +41,15 @@ export const T = {
     futEb: "Hacia Baztango 21", futH: "La próxima, <em>contigo.</em>",
     qRitmo: "El ritmo de los cuatro días te pareció…", ritmo: ["Demasiado intenso", "Justo", "Me supo a poco"],
     qMomento: "Tu momento Baztango 20", phMomento: "Un abrazo, la sidra al son cubano, el amanecer del sábado…",
-    qMejora: "¿Qué cambiarías o mejorarías?", qSugerencia: "DJs, temas de clase o actividades que te gustaría ver",
+    qMejora: "¿Qué cambiarías o mejorarías?", qSugerencia: "Temas de clase o actividades que te gustaría ver",
     qVolver: "¿Vendrás a Baztango 21?", volver: ["Sí, cuenta conmigo", "Probablemente", "No lo sé", "No"],
     qEmail: "Email", emailS: "Opcional, para avisarte cuando abran las reservas",
     consent: "Acepto que Escuela de Baile J&B use mi email para informarme sobre Baztango.", privacy: "Política de privacidad",
     needConsent: "Marca la casilla para que podamos usar tu email, o déjalo vacío.",
     doneEb: "Respuestas enviadas", doneH: "Gracias por <em>el abrazo.</em>", doneP: "Leemos cada respuesta. Nos vemos en la pista de madera en Baztango 21.",
     error: "No hemos podido enviar tus respuestas. Inténtalo de nuevo en un momento.",
-    footer: "Baztango · Escuela de Baile J&B · Hotel Luze El Toro, Berrioplano"
+    footer: "Baztango · Escuela de Baile J&B · Hotel Luze El Toro, Berrioplano",
+    sugAdd: "+ Añadir sugerencia", phSug: "Tu sugerencia…", qVesp: "En la Milonga Vespertina del viernes, ¿te gusta la sangría o prefieres chocolate caliente?", oVesp: ["Sangría", "Chocolate caliente", "Me da igual"], qCubano: "En la fiesta al Son Cubano, ¿te quedas con la sidra o volverías al vino?", oCubano: ["Sidra", "Vino", "Me da igual"], qClasesFmt: "¿Cómo te gustarían las clases en próximas ediciones?", oClases: ["Dos clases, como ahora", "Más clases", "Clases por niveles"], qDjs: "¿A qué DJs de este año te gustaría volver a escuchar?", djsHint: "Puedes marcar varios", qDjNuevos: "¿Qué DJs te gustaría escuchar en próximas ediciones?", phDj: "Nombre del DJ (y ciudad, si quieres)"
   },
   eu: {
     date: "2026ko azaroaren 26 – 29 · Berriobeiti",
@@ -81,14 +82,15 @@ export const T = {
     futEb: "Baztango 21erantz", futH: "Hurrengoa, <em>zurekin.</em>",
     qRitmo: "Lau egunetako erritmoa iruditu zitzaizun…", ritmo: ["Biziegia", "Egokia", "Gutxi iruditu zitzaidan"],
     qMomento: "Zure Baztango 20 unea", phMomento: "Besarkada bat, sagardoa doinu kubatarrekin, larunbateko egunsentia…",
-    qMejora: "Zer aldatuko edo hobetuko zenuke?", qSugerencia: "Ikusi nahiko zenituzkeen DJak, klase gaiak edo jarduerak",
+    qMejora: "Zer aldatuko edo hobetuko zenuke?", qSugerencia: "Ikusi nahiko zenituzkeen klase gaiak edo jarduerak",
     qVolver: "Etorriko zara Baztango 21era?", volver: ["Bai, zenbatu nirekin", "Seguruenik", "Ez dakit", "Ez"],
     qEmail: "Emaila", emailS: "Aukerakoa, erreserbak irekitzean abisatzeko",
     consent: "Onartzen dut J&B Dantza Eskolak nire emaila erabiltzea Baztangori buruz informatzeko.", privacy: "Pribatutasun politika",
     needConsent: "Markatu laukia zure emaila erabil dezagun, edo utzi hutsik.",
     doneEb: "Erantzunak bidalita", doneH: "Eskerrik asko <em>besarkadagatik.</em>", doneP: "Erantzun guztiak irakurtzen ditugu. Egurrezko pistan ikusiko gara Baztango 21ean.",
     error: "Ezin izan ditugu zure erantzunak bidali. Saiatu berriro une batean.",
-    footer: "Baztango · J&B Dantza Eskola · Luze El Toro hotela, Berriobeiti"
+    footer: "Baztango · J&B Dantza Eskola · Luze El Toro hotela, Berriobeiti",
+    sugAdd: "+ Iradokizuna gehitu", phSug: "Zure iradokizuna…", qVesp: "Ostiraleko Arratsaldeko milongan, sangria gustatzen zaizu ala nahiago duzu txokolate beroa?", oVesp: ["Sangria", "Txokolate beroa", "Berdin zait"], qCubano: "Doinu kubatarreko festan, sagardoarekin geratzen zara ala ardora itzuliko zinateke?", oCubano: ["Sagardoa", "Ardoa", "Berdin zait"], qClasesFmt: "Nola nahiko zenituzke klaseak hurrengo edizioetan?", oClases: ["Bi klase, orain bezala", "Klase gehiago", "Mailakako klaseak"], qDjs: "Aurtengo zein DJ entzun nahiko zenituzke berriro?", djsHint: "Hainbat marka ditzakezu", qDjNuevos: "Zein DJ entzun nahiko zenituzke hurrengo edizioetan?", phDj: "DJaren izena (eta hiria, nahi baduzu)"
   },
   en: {
     date: "26 – 29 November 2026 · Berrioplano",
@@ -121,14 +123,15 @@ export const T = {
     futEb: "Towards Baztango 21", futH: "Next time, <em>with you.</em>",
     qRitmo: "The pace of the four days felt…", ritmo: ["Too intense", "Just right", "Left me wanting more"],
     qMomento: "Your Baztango 20 moment", phMomento: "An embrace, the cider with Cuban music, Saturday's dawn…",
-    qMejora: "What would you change or improve?", qSugerencia: "DJs, class topics or activities you'd like to see",
+    qMejora: "What would you change or improve?", qSugerencia: "Class topics or activities you'd like to see",
     qVolver: "Will you come to Baztango 21?", volver: ["Yes, count me in", "Probably", "Not sure", "No"],
     qEmail: "Email", emailS: "Optional, so we can tell you when bookings open",
     consent: "I agree that Escuela de Baile J&B may use my email to send me news about Baztango.", privacy: "Privacy policy",
     needConsent: "Tick the box so we can use your email, or leave it empty.",
     doneEb: "Answers sent", doneH: "Thank you for <em>the embrace.</em>", doneP: "We read every answer. See you on the wooden floor at Baztango 21.",
     error: "We couldn't send your answers. Please try again in a moment.",
-    footer: "Baztango · Escuela de Baile J&B · Hotel Luze El Toro, Berrioplano"
+    footer: "Baztango · Escuela de Baile J&B · Hotel Luze El Toro, Berrioplano",
+    sugAdd: "+ Add a suggestion", phSug: "Your suggestion…", qVesp: "At Friday's afternoon milonga, do you like the sangria or would you prefer hot chocolate?", oVesp: ["Sangria", "Hot chocolate", "No preference"], qCubano: "At the Cuban music party, do you stick with cider or would you go back to wine?", oCubano: ["Cider", "Wine", "No preference"], qClasesFmt: "How would you like the classes in future editions?", oClases: ["Two classes, as now", "More classes", "Classes by level"], qDjs: "Which of this year's DJs would you like to hear again?", djsHint: "You can pick several", qDjNuevos: "Which DJs would you like to hear in future editions?", phDj: "DJ's name (and city, if you like)"
   },
   fr: {
     date: "26 – 29 novembre 2026 · Berrioplano",
@@ -161,14 +164,15 @@ export const T = {
     futEb: "Vers Baztango 21", futH: "La prochaine, <em>avec vous.</em>",
     qRitmo: "Le rythme des quatre jours vous a semblé…", ritmo: ["Trop intense", "Juste", "Trop court"],
     qMomento: "Votre moment Baztango 20", phMomento: "Un abrazo, le cidre au son cubain, l'aube du samedi…",
-    qMejora: "Que changeriez-vous ou amélioreriez-vous ?", qSugerencia: "DJs, thèmes de cours ou activités que vous aimeriez voir",
+    qMejora: "Que changeriez-vous ou amélioreriez-vous ?", qSugerencia: "Thèmes de cours ou activités que vous aimeriez voir",
     qVolver: "Viendrez-vous à Baztango 21 ?", volver: ["Oui, comptez sur moi", "Probablement", "Je ne sais pas", "Non"],
     qEmail: "E-mail", emailS: "Facultatif, pour vous prévenir de l'ouverture des réservations",
     consent: "J'accepte qu'Escuela de Baile J&B utilise mon e-mail pour m'informer sur Baztango.", privacy: "Politique de confidentialité",
     needConsent: "Cochez la case pour que nous puissions utiliser votre e-mail, ou laissez-le vide.",
     doneEb: "Réponses envoyées", doneH: "Merci pour <em>l'abrazo.</em>", doneP: "Nous lisons chaque réponse. Rendez-vous sur le parquet à Baztango 21.",
     error: "Nous n'avons pas pu envoyer vos réponses. Réessayez dans un instant.",
-    footer: "Baztango · Escuela de Baile J&B · Hôtel Luze El Toro, Berrioplano"
+    footer: "Baztango · Escuela de Baile J&B · Hôtel Luze El Toro, Berrioplano",
+    sugAdd: "+ Ajouter une suggestion", phSug: "Votre suggestion…", qVesp: "Pour la milonga de l'après-midi du vendredi, vous aimez la sangria ou vous préférez le chocolat chaud ?", oVesp: ["Sangria", "Chocolat chaud", "Peu importe"], qCubano: "Pour la fête au son cubain, vous gardez le cidre ou vous reviendriez au vin ?", oCubano: ["Cidre", "Vin", "Peu importe"], qClasesFmt: "Comment aimeriez-vous les cours lors des prochaines éditions ?", oClases: ["Deux cours, comme maintenant", "Plus de cours", "Cours par niveaux"], qDjs: "Quels DJs de cette année aimeriez-vous réécouter ?", djsHint: "Vous pouvez en choisir plusieurs", qDjNuevos: "Quels DJs aimeriez-vous écouter lors des prochaines éditions ?", phDj: "Nom du DJ (et ville, si vous voulez)"
   },
   de: {
     date: "26. – 29. November 2026 · Berrioplano",
@@ -201,13 +205,14 @@ export const T = {
     futEb: "Auf zu Baztango 21", futH: "Das nächste Mal, <em>mit dir.</em>",
     qRitmo: "Das Tempo der vier Tage war…", ritmo: ["Zu intensiv", "Genau richtig", "Zu wenig"],
     qMomento: "Dein Baztango-20-Moment", phMomento: "Eine Umarmung, der Cider mit kubanischer Musik, das Morgengrauen am Samstag…",
-    qMejora: "Was würdest du ändern oder verbessern?", qSugerencia: "DJs, Kursthemen oder Aktivitäten, die du gern sehen würdest",
+    qMejora: "Was würdest du ändern oder verbessern?", qSugerencia: "Kursthemen oder Aktivitäten, die du gern sehen würdest",
     qVolver: "Kommst du zu Baztango 21?", volver: ["Ja, ich bin dabei", "Wahrscheinlich", "Weiß nicht", "Nein"],
     qEmail: "E-Mail", emailS: "Freiwillig, damit wir dich informieren, wenn die Buchung öffnet",
     consent: "Ich bin einverstanden, dass die Escuela de Baile J&B meine E-Mail nutzt, um mich über Baztango zu informieren.", privacy: "Datenschutzerklärung",
     needConsent: "Setze das Häkchen, damit wir deine E-Mail nutzen dürfen, oder lass das Feld leer.",
     doneEb: "Antworten gesendet", doneH: "Danke für <em>die Umarmung.</em>", doneP: "Wir lesen jede Antwort. Wir sehen uns auf dem Holzboden bei Baztango 21.",
     error: "Wir konnten deine Antworten nicht senden. Bitte versuch es gleich noch einmal.",
-    footer: "Baztango · Escuela de Baile J&B · Hotel Luze El Toro, Berrioplano"
+    footer: "Baztango · Escuela de Baile J&B · Hotel Luze El Toro, Berrioplano",
+    sugAdd: "+ Vorschlag hinzufügen", phSug: "Dein Vorschlag…", qVesp: "Bei der Nachmittagsmilonga am Freitag: Magst du die Sangria oder lieber heiße Schokolade?", oVesp: ["Sangria", "Heiße Schokolade", "Egal"], qCubano: "Bei der Party mit kubanischer Musik: Bleibst du beim Cider oder lieber wieder Wein?", oCubano: ["Cider", "Wein", "Egal"], qClasesFmt: "Wie wünschst du dir die Kurse bei den nächsten Ausgaben?", oClases: ["Zwei Kurse, wie jetzt", "Mehr Kurse", "Kurse nach Niveau"], qDjs: "Welche DJs von diesem Jahr möchtest du wieder hören?", djsHint: "Mehrfachauswahl möglich", qDjNuevos: "Welche DJs möchtest du bei den nächsten Ausgaben hören?", phDj: "Name des DJs (und Stadt, wenn du magst)"
   }
 };

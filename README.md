@@ -37,7 +37,8 @@ La encuesta solo muestra "Gracias" cuando Wix confirma que la respuesta se ha gu
    | Tipo | Campos |
    |---|---|
    | Texto | `idioma`, `pack`, `ediciones`, `tanda`, `repetirHotel`, `notaHotel`, `ritmo`, `momento`, `mejoras`, `sugerencias`, `volver`, `email` |
-   | Booleano | `alojadoHotel`, `consentimiento` |
+   | Texto (preferencias) | `prefVespertina`, `prefCubano`, `formatoClases`, `djsRepetir`, `djPropuesto1`, `djPropuesto2`, `djPropuesto3`, `sugCoctel`, `sugTxakoli`, `sugComida`, `sugDesayuno`, `sugPension` |
+| Booleano | `alojadoHotel`, `consentimiento` |
    | Número | `nps`, `mJue`, `mVie`, `mSab`, `mBienvenida`, `mVespertina`, `mAtardecer`, `claseA`, `claseB`, `coctel`, `sidra`, `txakoli`, `comida`, `pista`, `sonido`, `ambiente`, `informacion`, `reserva`, `calidadPrecio`, `hHabitacion`, `hLimpieza`, `hPersonal`, `hParking`, `hDesayuno`, `hPension`, `hMismoTecho`, `xLlegada`, `xParking`, `xInformacion`, `xParte` |
 
    Las valoraciones van de 1 a 5 (vacío = N/A o sin responder); `nps` de 0 a 10. Las respuestas de opción se guardan siempre en castellano para poder comparar, y `idioma` indica en qué idioma se respondió.

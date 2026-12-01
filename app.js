@@ -1,4 +1,4 @@
-import { LANGS, PACKS, T } from "./i18n.js?v=20261201b";
+import { LANGS, PACKS, T } from "./i18n.js?v=20261201c";
 
 // ---------------------------------------------------------------------------
 // Configuración
@@ -28,13 +28,13 @@ function groups(t, s) {
   ];
   if (s === 3) return [
     [t.gClases, [["claseA", t.claseA, `${t.vier} · ${t.ambos}`], ["claseB", t.claseB, `${t.saba} · ${t.ambos}`]]],
-    [t.gEncuentro, [["coctel", t.coctel, t.juev], ["sidra", t.sidra, t.saba], ["txakoli", t.txakoli, t.domi], ["comida", t.comida, t.domi]]],
+    [t.gEncuentro, [["coctel", t.coctel, t.juev, "sugCoctel"], ["sidra", t.sidra, t.saba], ["txakoli", t.txakoli, t.domi, "sugTxakoli"], ["comida", t.comida, t.domi, "sugComida"]]],
     [t.gPista, [["pista", t.pista, t.pistaS], ["sonido", t.sonido, t.sonidoS], ["ambiente", t.ambiente, t.ambienteS]]],
     [t.gOrg, [["informacion", t.info, t.infoS], ["reserva", t.reserva, t.reservaS], ["calidadPrecio", t.precio, t.precioS]]]
   ];
   if (s === 4 && isHotel) return [
     [t.gEstancia, [["hHabitacion", t.habitacion, t.habitacionS], ["hLimpieza", t.limpieza, t.limpiezaS], ["hPersonal", t.personal, t.personalS], ["hParking", t.parking, t.parkingS]]],
-    [t.gComida, [["hDesayuno", t.desayuno, t.desayunoS], ["hPension", t.pension, t.pensionS]]],
+    [t.gComida, [["hDesayuno", t.desayuno, t.desayunoS, "sugDesayuno"], ["hPension", t.pension, t.pensionS, "sugPension"]]],
     [t.gTecho, [["hMismoTecho", t.techo, t.techoS]]]
   ];
   if (s === 4) return [
@@ -63,8 +63,18 @@ function text(key, label, placeholder = "", rows = 3) {
   return `<label class="q"><span class="qh">${label}</span><textarea class="fld" name="${key}" rows="${rows}" maxlength="1500" placeholder="${esc(placeholder)}">${esc(answers[key] || "")}</textarea></label>`;
 }
 function groupBlock([q, rows], t) {
-  return `<fieldset class="group" data-tilt="3"><legend class="qh">${q}</legend>${rows.map(([key, label, sub]) => `
-    <div class="row"><div class="rl"><b>${esc(label)}</b><small>${esc(sub)}</small></div>${rating(key, t)}</div>`).join("")}</fieldset>`;
+  return `<fieldset class="group" data-tilt="3"><legend class="qh">${q}</legend>${rows.map(([key, label, sub, sug]) => `
+    <div class="row"><div class="rl"><b>${esc(label)}</b><small>${esc(sub)}</small></div>${rating(key, t)}${sug ? `
+      <details class="sug"${answers[sug] ? " open" : ""}><summary>${esc(t.sugAdd)}</summary>
+        <input class="fld" type="text" name="${sug}" maxlength="500" placeholder="${esc(t.phSug)}" aria-label="${esc(label)} · ${esc(t.sugAdd.replace(/^\+\s*/, ""))}" value="${esc(answers[sug] || "")}"></details>` : ""}</div>`).join("")}</fieldset>`;
+}
+const DJS = ["Joseba Pagola", "Ignacio Cavalieri", "Carlos Cabral", "Gustavo Dicri"];
+function djBlock(t) {
+  const picked = answers.djsRepetir || [];
+  return `<fieldset class="q"><legend class="qh">${t.qDjs} <small class="muted">${t.djsHint}</small></legend><div class="opts">${DJS.map((d) => `
+    <label class="opt"><input type="checkbox" name="djsRepetir" value="${esc(d)}"${picked.includes(d) ? " checked" : ""}><span>${esc(d)}</span></label>`).join("")}</div></fieldset>
+    <fieldset class="q"><legend class="qh">${t.qDjNuevos}</legend><div class="djs-new">${[1, 2, 3].map((n) => `
+      <label class="djn"><span>DJ ${n}</span><input class="fld" type="text" name="djPropuesto${n}" maxlength="120" placeholder="${esc(t.phDj)}" value="${esc(answers["djPropuesto" + n] || "")}"></label>`).join("")}</div></fieldset>`;
 }
 const eb = (s) => `<span class="eb">${s}</span>`;
 
@@ -79,8 +89,7 @@ function render() {
   let body = "";
 
   if (step === 0) body = `
-    <section class="stack">${eb(t.introEb)}<h2>${t.introH}</h2><p class="muted big">${t.introP}</p>
-      <div class="facts"><div data-tilt="10"><b>${t.f1v}</b><small>${t.f1l}</small></div><div data-tilt="10"><b>${t.f2v}</b><small>${t.f2l}</small></div><div data-tilt="10"><b>${t.f3v}</b><small>${t.f3l}</small></div></div></section>`;
+    <section class="stack">${eb(t.introEb)}<h2>${t.introH}</h2><p class="muted big">${t.introP}</p></section>`;
 
   if (step === 1) body = `
     <section class="stack">${eb(t.steps[1])}
@@ -92,7 +101,11 @@ function render() {
     const head = step === 4
       ? `${eb(isHotel ? t.hotelEb : t.extEb)}<h2>${isHotel ? t.hotelH : t.extH}</h2>`
       : eb(stepName);
-    body = `<section class="stack">${head}<p class="muted">${t.scale}</p>${groups(t, step).map((g) => groupBlock(g, t)).join("")}`;
+    const G = groups(t, step).map((g) => groupBlock(g, t));
+    body = `<section class="stack">${head}<p class="muted">${t.scale}</p>`;
+    if (step === 2) body += G.join("") + choice("prefVespertina", t.qVesp, t.oVesp) + djBlock(t);
+    else if (step === 3) body += G[0] + choice("formatoClases", t.qClasesFmt, t.oClases) + G[1] + choice("prefCubano", t.qCubano, t.oCubano) + G[2] + G[3];
+    else body += G.join("");
     if (step === 2) body += text("tanda", t.qTanda, t.phTanda, 2);
     if (step === 3) body += `<fieldset class="group gold" data-tilt="3"><legend class="qh">${t.qNps}</legend><p class="muted">${t.npsS}</p>
       <div class="scroll">${scale("nps", Array.from({ length: 11 }, (_, i) => [i, String(i)]), "nps")}</div></fieldset>`;
@@ -155,7 +168,11 @@ function render() {
 app.addEventListener("change", (e) => {
   const el = e.target;
   if (!el.name) return;
-  if (el.type === "checkbox") answers[el.name] = el.checked;
+  if (el.name === "djsRepetir") {
+    const set = new Set(answers.djsRepetir || []);
+    el.checked ? set.add(el.value) : set.delete(el.value);
+    answers.djsRepetir = DJS.filter((d) => set.has(d));
+  } else if (el.type === "checkbox") answers[el.name] = el.checked;
   else answers[el.name] = el.value;
   if (el.name === "pack") warn("");
 });
@@ -223,6 +240,18 @@ function payload() {
     momento: str("momento"),
     mejoras: str("mejoras"),
     sugerencias: str("sugerencias", 500),
+    prefVespertina: opt("prefVespertina", t.oVesp),
+    prefCubano: opt("prefCubano", t.oCubano),
+    formatoClases: opt("formatoClases", t.oClases),
+    djsRepetir: (answers.djsRepetir || []).join(", ") || null,
+    djPropuesto1: str("djPropuesto1", 120),
+    djPropuesto2: str("djPropuesto2", 120),
+    djPropuesto3: str("djPropuesto3", 120),
+    sugCoctel: str("sugCoctel", 500),
+    sugTxakoli: str("sugTxakoli", 500),
+    sugComida: str("sugComida", 500),
+    sugDesayuno: isHotel ? str("sugDesayuno", 500) : null,
+    sugPension: isHotel ? str("sugPension", 500) : null,
     volver: opt("volver", t.volver),
     email: answers.consentimiento ? str("email", 200) : null,
     consentimiento: !!answers.consentimiento && !!str("email", 200)
