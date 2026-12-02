@@ -140,7 +140,6 @@ function render() {
   const flow = visibleSteps();
   const names = { 1: t.steps[1], 2: t.stepMilongasEncuentros, 3: t.stepClases, 5: organizationName, 7: t.steps[6] };
   const pos = flow.indexOf(step);
-  if (step === 0 && profile) body += summaryHtml(profile, lang);
   if (profileError) body = `<section class="stack"><h2>${esc(profileText().invalid)}</h2></section>`;
   const progress = step > 0 && step < 8 ? `
     <nav class="constellation" aria-label="${esc(stepName)} · ${pos + 1} / ${flow.length}" style="--p:${(pos / (flow.length - 1)) * 100}%">
