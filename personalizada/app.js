@@ -1,6 +1,6 @@
 import { LANGS, PACKS, T } from "./i18n.js?v=nps-sin-tango1";
-import { decodeProfile, hasActivity, hasMeals, hasClasses, packKey, questionApplies, stepsFor, summaryHtml, applyResponseProfile } from './profile.js?v=organizacion-antes-durante1';
-import { PROFILE_TEXT } from './profile-labels.js?v=organizacion-antes-durante1';
+import { decodeProfile, hasActivity, hasMeals, hasClasses, packKey, questionApplies, stepsFor, summaryHtml, applyResponseProfile } from './profile.js?v=actividades1';
+import { PROFILE_TEXT } from './profile-labels.js?v=actividades1';
 
 // ---------------------------------------------------------------------------
 // Configuración

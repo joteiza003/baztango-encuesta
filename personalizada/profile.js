@@ -1,4 +1,4 @@
-import { PROFILE_TEXT, SUMMARY_LAYOUT, LUNCHES, DINNERS } from './profile-labels.js?v=recorrido-unificado2';
+import { PROFILE_TEXT, SUMMARY_LAYOUT, LUNCHES, DINNERS } from './profile-labels.js?v=actividades1';
 
 export const MEALS = ['dJue','lVie','dVie','lSab','dSab','lDom','dExtra'];
 const CODES = new Set(['mJue','mVie','mSab','mBienvenida','mVespertina','mAtardecer',
