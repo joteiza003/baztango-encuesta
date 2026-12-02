@@ -1,4 +1,4 @@
-import { PROFILE_TEXT, SUMMARY_LAYOUT, LUNCHES, DINNERS } from './profile-labels.js?v=resumen-entrada4';
+import { PROFILE_TEXT, SUMMARY_LAYOUT, LUNCHES, DINNERS } from './profile-labels.js?v=recorrido-unificado2';
 
 export const MEALS = ['dJue','lVie','dVie','lSab','dSab','lDom','dExtra'];
 const CODES = new Set(['mJue','mVie','mSab','mBienvenida','mVespertina','mAtardecer',
@@ -44,12 +44,10 @@ export function questionApplies(p, key) {
 }
 
 export function stepsFor(p, legacyHotel) {
-  if (!p) return legacyHotel ? [1,2,3,4,5,6,7] : [1,2,3,4,5,7];
+  if (!p) return [1,2,3,5,7];
   const steps=[1,2];
   if (hasClasses(p)) steps.push(3);
-  if (hasMeals(p) || ['coctel','sidra','txakoli'].some(c=>hasActivity(p,c))) steps.push(4);
   steps.push(5);
-  if (hasActivity(p,'hotel')) steps.push(6);
   steps.push(7);
   return steps;
 }
