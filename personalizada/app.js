@@ -118,14 +118,14 @@ function render() {
     body = `<section class="stack">${head}<p class="muted">${profileText().scale}</p>`;
     body += G.join("");
     if (step === 2) body += djBlock(t);
-    if (step === 5) body += `<fieldset class="group gold" data-tilt="3"><legend class="qh">${t.qNps}</legend><p class="muted">${t.npsS}</p>
-      <div class="nps-options">${scale("nps", Array.from({ length: 11 }, (_, i) => [i, String(i)]), "nps")}</div></fieldset>`;
     if (step === 5 && isHotel) body += choice("repetirHotel", t.qRepetir, t.repetir) + text("notaHotel", t.qHotelNota, t.phHotel, 2);
     body += `</section>`;
   }
 
   if (step === 7) body = `
     <section class="stack">${eb(t.futEb)}<h2>${t.futH}</h2>
+      <fieldset class="group gold" data-tilt="3"><legend class="qh">${t.qNps}</legend><p class="muted">${t.npsS}</p>
+        <div class="nps-options">${scale("nps", Array.from({ length: 11 }, (_, i) => [i, String(i)]), "nps")}</div></fieldset>
       ${text("momento", t.qMomento, t.phMomento, 2)}
       ${text("mejoras", t.qMejora, "", 2)}
       ${choice("volver", t.qVolver, t.volver)}
