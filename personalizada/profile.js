@@ -78,6 +78,10 @@ export function summarySections(p, language) {
   }).filter(group=>group.items.length);
 }
 
+export function displayPackName(pack) {
+  return pack.trim().replace(/\s+/g,' ').toUpperCase().startsWith('ESTADO PURO') ? 'Estado Puro' : pack;
+}
+
 export function summaryHtml(p, language) {
   if (!p) return '';
   const t=PROFILE_TEXT[language] || PROFILE_TEXT.es;
@@ -87,7 +91,7 @@ export function summaryHtml(p, language) {
     return `<li><span>${escape(item.text)}</span>${badge ? ` <small class="booking-extra">${escape(badge)}</small>` : ''}</li>`;
   }).join('')}</ul></div>`).join('');
   const hotel=hasActivity(p,'hotel') ? `<br><span>${escape(t.hotel)}</span>` : '';
-  return `<section class="booking-summary"><h2>${escape(t.title)}</h2><p><strong class="booking-pack">${escape(t.summary.pack)}: ${escape(p.p)}</strong><br><span>${escape(t.code)}: ${escape(p.id)}</span>${hotel}</p><div class="booking-columns">${sections}</div></section>`;
+  return `<section class="booking-summary"><h2>${escape(t.title)}</h2><p><strong class="booking-pack">${escape(t.summary.pack)}: ${escape(displayPackName(p.p))}</strong><br><span>${escape(t.code)}: ${escape(p.id)}</span>${hotel}</p><div class="booking-columns">${sections}</div></section>`;
 }
 
 export function applyResponseProfile(out, p) {
