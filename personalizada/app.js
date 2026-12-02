@@ -130,7 +130,6 @@ function render() {
     else if (step === 3) body += G.join("");
     else if (step === 4) body += G.join("");
     else body += G.join("");
-    if (step === 2) body += text("tanda", t.qTanda, t.phTanda, 2);
     if (step === 5) body += `<fieldset class="group gold" data-tilt="3"><legend class="qh">${t.qNps}</legend><p class="muted">${t.npsS}</p>
       <div class="nps-options">${scale("nps", Array.from({ length: 11 }, (_, i) => [i, String(i)]), "nps")}</div></fieldset>`;
     if (step === 6 && isHotel) body += choice("repetirHotel", t.qRepetir, t.repetir) + text("notaHotel", t.qHotelNota, t.phHotel, 2);
@@ -362,7 +361,6 @@ function payload() {
     pack: (PACKS.find(([id]) => id === answers.pack) || [])[1] || t.packExt,
     alojadoHotel: isHotel,
     ediciones: opt("ediciones", t.ed),
-    tanda: str("tanda"),
     nps: num("nps"),
     repetirHotel: isHotel ? opt("repetirHotel", t.repetir) : null,
     notaHotel: isHotel ? str("notaHotel") : null,
