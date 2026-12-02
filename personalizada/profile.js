@@ -80,16 +80,30 @@ export function displayPackName(pack) {
   return pack.trim().replace(/\s+/g,' ').toUpperCase().startsWith('ESTADO PURO') ? 'Estado Puro' : pack;
 }
 
-export function summaryHtml(p, language) {
+const SUMMARY_TOGGLE = {
+  es: ['Ver lo incluido', 'Ocultar'],
+  eu: ['Ikusi zer dagoen barne', 'Ezkutatu'],
+  en: ['See what\'s included', 'Hide'],
+  fr: ['Voir le détail', 'Masquer'],
+  de: ['Details anzeigen', 'Ausblenden']
+};
+
+export function summaryHtml(p, language, open = false) {
   if (!p) return '';
   const t=PROFILE_TEXT[language] || PROFILE_TEXT.es;
+  const [more, less]=SUMMARY_TOGGLE[language] || SUMMARY_TOGGLE.es;
   const escape=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const sections=summarySections(p,language).map(group=>`<div class="booking-group" data-booking-group="${group.key}"><h3>${escape(group.title)}</h3><ul>${group.items.map(item=>{
     const badge=item.extra ? t.summary.extra : item.mixed ? t.summary.mixedExtra : '';
     return `<li><span>${escape(item.text)}</span>${badge ? ` <small class="booking-extra">${escape(badge)}</small>` : ''}</li>`;
   }).join('')}</ul></div>`).join('');
-  const hotel=hasActivity(p,'hotel') ? `<br><span>${escape(t.hotel)}</span>` : '';
-  return `<section class="booking-summary"><h2>${escape(t.title)}</h2><p><strong class="booking-pack">${escape(t.summary.pack)}: ${escape(displayPackName(p.p))}</strong>${hotel}</p><div class="booking-columns">${sections}</div></section>`;
+  const hotel=hasActivity(p,'hotel') ? `<span class="booking-hotel">${escape(t.hotel)}</span>` : '';
+  // Plegado por defecto: solo título y pack; el desglose se abre con el botón.
+  return `<section class="booking-summary"><details class="booking-details"${open ? ' open' : ''}><summary>` +
+    `<span class="booking-head"><span class="booking-title" role="heading" aria-level="2">${escape(t.title)}</span>` +
+    `<strong class="booking-pack">${escape(t.summary.pack)}: ${escape(displayPackName(p.p))}</strong>${hotel}</span>` +
+    `<span class="booking-toggle" data-more="${escape(more)}" data-less="${escape(less)}" aria-hidden="true"></span></summary>` +
+    `<div class="booking-columns">${sections}</div></details></section>`;
 }
 
 export function applyResponseProfile(out, p) {

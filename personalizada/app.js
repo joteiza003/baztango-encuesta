@@ -1,5 +1,5 @@
 import { LANGS, PACKS, T } from "./i18n.js?v=nps-sin-tango1";
-import { decodeProfile, hasActivity, hasMeals, hasClasses, packKey, questionApplies, stepsFor, summaryHtml, applyResponseProfile } from './profile.js?v=anonimo1';
+import { decodeProfile, hasActivity, hasMeals, hasClasses, packKey, questionApplies, stepsFor, summaryHtml, applyResponseProfile } from './profile.js?v=plegado1';
 import { PROFILE_TEXT } from './profile-labels.js?v=anonimo1';
 
 // ---------------------------------------------------------------------------
@@ -109,7 +109,7 @@ function render() {
         <label class="pack"><input type="radio" name="pack" value="${id}"${answers.pack === id ? " checked" : ""}><span>${esc(name || t.packExt)}</span></label>`).join("")}</div></fieldset>
       ${choice("ediciones", t.qEd, t.ed)}</section>`;
 
-  if (step === 1 && profile) body = `<section class="stack">${summaryHtml(profile, lang)}${choice("ediciones", t.qEd, t.ed)}</section>`;
+  if (step === 1 && profile) body = `<section class="stack">${summaryHtml(profile, lang, summaryOpen)}${choice("ediciones", t.qEd, t.ed)}</section>`;
 
   if ([2, 3, 5].includes(step)) {
     const head = step === 5 ? `${eb(organizationName)}<h2>${organizationName === t.stepOrgStay ? t.orgStayH : t.orgH}</h2>`
@@ -192,6 +192,11 @@ app.addEventListener("change", (e) => {
     repaginate(el);
   }
 });
+// Recuerda si el desglose de la reserva está desplegado al volver a pintar el paso 1
+let summaryOpen = false;
+app.addEventListener("toggle", (e) => {
+  if (e.target.classList && e.target.classList.contains("booking-details")) summaryOpen = e.target.open;
+}, true);
 app.addEventListener("input", (e) => {
   const el = e.target;
   if (el.name && (el.tagName === "TEXTAREA" || el.type === "text" || el.type === "email")) answers[el.name] = el.value;

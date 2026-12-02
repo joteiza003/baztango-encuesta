@@ -458,3 +458,20 @@ textarea.fld{min-height:64px}
   .nps-options .scale.nps{grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
   .nps-options .scale.nps .seg span{height:44px;font-size:17px}
 }
+
+/* Desglose de la reserva plegable (paso 1) */
+.booking-summary{padding:14px 18px}
+.booking-details > summary{display:flex;align-items:center;justify-content:space-between;gap:14px;cursor:pointer;list-style:none}
+.booking-details > summary::-webkit-details-marker{display:none}
+.booking-details > summary:focus-visible{outline:2px solid var(--green-2);outline-offset:4px;border-radius:10px}
+.booking-head{display:flex;flex-direction:column;gap:2px;min-width:0}
+.booking-title{font-family:var(--slab);font-weight:400;font-size:clamp(20px,2.6vw,26px);line-height:1.1;color:var(--ink)}
+.booking-hotel{font-size:13px;color:var(--faint)}
+.booking-toggle{flex:none;display:inline-flex;align-items:center;gap:6px;font:700 12px var(--sans);letter-spacing:.06em;color:var(--green-2);padding:6px 12px;border-radius:999px;border:1px dashed var(--line-green);transition:background .25s,transform .3s var(--spring)}
+.booking-toggle::before{content:attr(data-more)}
+.booking-toggle::after{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .3s var(--spring)}
+.booking-details[open] .booking-toggle::before{content:attr(data-less)}
+.booking-details[open] .booking-toggle::after{transform:translateY(2px) rotate(-135deg)}
+.booking-details > summary:hover .booking-toggle{background:rgba(146,195,65,.1);transform:translateY(-1px)}
+.booking-details[open] .booking-columns{margin-top:10px;animation:item .45s var(--ease) both}
+@media(max-width:600px){.booking-details > summary{flex-direction:column;align-items:flex-start;gap:8px}.booking-toggle{padding:5px 10px;font-size:11px}}
