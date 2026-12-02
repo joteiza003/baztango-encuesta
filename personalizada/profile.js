@@ -1,4 +1,4 @@
-import { PROFILE_TEXT } from './profile-labels.js';
+import { PROFILE_TEXT, SUMMARY_LAYOUT, LUNCHES, DINNERS } from './profile-labels.js?v=resumen-entrada1';
 
 export const MEALS = ['dJue','lVie','dVie','lSab','dSab','lDom','dExtra'];
 const CODES = new Set(['mJue','mVie','mSab','mBienvenida','mVespertina','mAtardecer',
@@ -54,12 +54,38 @@ export function stepsFor(p, legacyHotel) {
   return steps;
 }
 
+export function summarySections(p, language) {
+  if (!p) return [];
+  const t=PROFILE_TEXT[language] || PROFILE_TEXT.es;
+  const rights=new Set([...p.i,...p.x]), extras=new Set(p.x);
+  const aLaCarte=p.p.toUpperCase().replace(/ /g,'')==='CANARO+';
+  const item=(text,codes)=>{
+    const selected=codes.filter(c=>rights.has(c));
+    const extra=!aLaCarte && selected.some(c=>extras.has(c));
+    const all=selected.every(c=>extras.has(c));
+    return {text,extra:extra && all,mixed:extra && !all};
+  };
+  return SUMMARY_LAYOUT.map(group=>{
+    const items=group.codes.filter(code=>rights.has(code) && !LUNCHES.includes(code) && !DINNERS.includes(code) &&
+      !(code==='mBienvenida' && rights.has('coctel'))).map(code=>item(t.summaryActivities[code],[code]));
+    if(group.key==='meals'){
+      const lunch=LUNCHES.some(c=>rights.has(c)), dinner=DINNERS.some(c=>rights.has(c));
+      if(lunch || dinner) items.push(item(t.summary[lunch && dinner ? 'both' : lunch ? 'lunch' : 'dinner'],[...LUNCHES,...DINNERS]));
+    }
+    return {key:group.key,title:t.summary[group.key],items};
+  }).filter(group=>group.items.length);
+}
+
 export function summaryHtml(p, language) {
   if (!p) return '';
   const t=PROFILE_TEXT[language] || PROFILE_TEXT.es;
   const escape=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const list=(key,label)=>p[key].length ? `<div><h3>${escape(label)}</h3><ul>${p[key].map(c=>`<li>${escape(t.activities[c])}</li>`).join('')}</ul></div>` : '';
-  return `<section class="booking-summary"><h2>${escape(t.title)}</h2><p><strong>${escape(p.p)}</strong><br><span>${escape(t.code)}: ${escape(p.id)}</span></p><div class="booking-columns">${list('i',t.included)}${list('x',t.extras)}</div></section>`;
+  const sections=summarySections(p,language).map(group=>`<div class="booking-group" data-booking-group="${group.key}"><h3>${escape(group.title)}</h3><ul>${group.items.map(item=>{
+    const badge=item.extra ? t.summary.extra : item.mixed ? t.summary.mixedExtra : '';
+    return `<li><span>${escape(item.text)}</span>${badge ? ` <small class="booking-extra">${escape(badge)}</small>` : ''}</li>`;
+  }).join('')}</ul></div>`).join('');
+  const hotel=hasActivity(p,'hotel') ? `<br><span>${escape(t.hotel)}</span>` : '';
+  return `<section class="booking-summary"><h2>${escape(t.title)}</h2><p><strong>${escape(p.p)}</strong><br><span>${escape(t.code)}: ${escape(p.id)}</span>${hotel}</p><div class="booking-columns">${sections}</div></section>`;
 }
 
 export function applyResponseProfile(out, p) {
