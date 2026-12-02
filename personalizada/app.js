@@ -1,6 +1,6 @@
-import { LANGS, PACKS, T } from "./i18n.js?v=personalizada2-dj1";
-import { decodeProfile, hasActivity, hasMeals, hasClasses, packKey, questionApplies, stepsFor, summaryHtml, applyResponseProfile } from './profile.js?v=resumen-entrada4';
-import { PROFILE_TEXT } from './profile-labels.js?v=resumen-entrada4';
+import { LANGS, PACKS, T } from "./i18n.js?v=recorrido-unificado2";
+import { decodeProfile, hasActivity, hasMeals, hasClasses, packKey, questionApplies, stepsFor, summaryHtml, applyResponseProfile } from './profile.js?v=recorrido-unificado2';
+import { PROFILE_TEXT } from './profile-labels.js?v=recorrido-unificado2';
 
 // ---------------------------------------------------------------------------
 // Configuración
@@ -14,7 +14,7 @@ const ACK_TIMEOUT_MS = 12000;
 const params = new URLSearchParams(location.search);
 // Castellano por defecto; el enlace del email fija el idioma con ?lang=eu|en|fr|de
 let lang = LANGS.includes((params.get("lang") || "").toLowerCase()) ? params.get("lang").toLowerCase() : "es";
-let step = 0;            // 0 intro · 1 tu baztango · 2 milongas · 3 clases · 4 encuentros · 5 organización · 6 alojamiento · 7 futuro · 8 gracias
+let step = 0;            // 0 intro · 1 tu baztango · 2 milongas y encuentros · 3 clases · 5 organización y estancia · 7 futuro · 8 gracias
 let sending = false;
 let parentOrigin = null; // se fija con el saludo del puente de Wix
 const answers = {};
@@ -37,34 +37,24 @@ function rawGroups(t, s) {
   if (s === 2) return [
     [t.gAmanecer, [["mJue", t.jue, "DJ Joseba Pagola · 23:00 – 07:00"], ["mVie", t.vie, "DJ Ignacio Cavalieri · 23:00 – 07:00"], ["mSab", t.sab, "DJ Manuel Rosales · 23:00 – 07:00"]]],
     [t.gTarde, [["mBienvenida", t.bienvenida, `${t.juev} · DJ Gustavo Dicri`], ["mVespertina", t.vespertina, `${t.vier} · DJ Gustavo Dicri`], ["mAtardecer", t.atardecer, `${t.domi} · DJ Joseba Pagola`]]],
-    [t.gPista, [["pista", t.pista, t.pistaS], ["sonido", t.sonido, t.sonidoS], ["ambiente", t.ambiente, t.ambienteS]]]
+    [t.gPista, [["pista", t.pista, t.pistaS], ["sonido", t.sonido, t.sonidoS], ["ambiente", t.ambiente, t.ambienteS]]],
+    [t.gEncuentro, [["coctel", t.coctel, t.juev], ["sidra", t.sidra, t.saba], ["txakoli", t.txakoli, t.domi]]]
   ];
   if (s === 3) return [
     [t.gClases, [["claseA", t.claseA, `${t.vier} · ${t.ambos}`], ["claseB", t.claseB, `${t.saba} · ${t.ambos}`]]]
   ];
-  if (s === 4) return [
-    [t.gEncuentro, [["coctel", t.coctel, t.juev], ["sidra", t.sidra, t.saba], ["txakoli", t.txakoli, t.domi], ["comida", t.comida, t.domi]]]
-  ];
   if (s === 5) return [
-    [t.gOrg, [["informacion", t.info, t.infoS], ["reserva", t.reserva, t.reservaS], ["calidadPrecio", t.precio, t.precioS]]]
-  ];
-  if (s === 6 && isHotel) return [
-    [t.gEstancia, [["hHabitacion", t.habitacion, t.habitacionS], ["hLimpieza", t.limpieza, t.limpiezaS], ["hPersonal", t.personal, t.personalS], ["hParking", t.parking, t.parkingS]]],
-    [t.gComida, [["hDesayuno", t.desayuno, t.desayunoS], ["hPension", t.pension, t.pensionS]]],
-    [t.gTecho, [["hMismoTecho", t.techo, t.techoS]]]
-  ];
-  if (s === 6) return [
-    [t.gCada, [["xLlegada", t.llegada, t.llegadaS], ["xParking", t.parking, t.parkingS], ["xInformacion", t.infoExt, t.infoExtS], ["xParte", t.parte, t.parteS]]]
+    [t.gOrg, [["informacion", t.info, t.infoS]]],
+    ...(isHotel ? [[t.gEstancia, [["hHabitacion", t.habitacion, t.habitacionS], ["hLimpieza", t.limpieza, t.limpiezaS], ["hPersonal", t.personal, t.personalS], ["hParking", t.parking, t.parkingS]]]] : []),
+    [t.gComida, [["hDesayuno", t.desayuno, t.desayunoS], ["hPension", profileText().mealsQuestion, profileText().mealsHint]]],
+    ...(isHotel ? [[t.gTecho, [["hMismoTecho", t.techo, t.techoS]]]] : [])
   ];
   return [];
 }
 
 function groups(t, s) {
-  const groups = rawGroups(t, s).map(([label, rows]) => [label,
-    rows.filter(([key]) => key !== 'comida' && key !== 'hPension' && questionApplies(profile, key))]);
-  if (s === 4 && hasMeals(profile)) groups.push([profileText().meals,
-    [['hPension', profileText().mealsQuestion, profileText().mealsHint]]]);
-  return groups;
+  return rawGroups(t, s).map(([label, rows]) => [label,
+    rows.filter(([key]) => questionApplies(profile, key))]);
 }
 
 // ---------------------------------------------------------------------------
@@ -106,7 +96,8 @@ function render() {
   const t = T[lang];
   document.documentElement.lang = lang;
   const isHotel = profile ? hasActivity(profile, "hotel") : answers.pack === "ep";
-  const stepName = ({ 1: t.steps[1], 2: t.steps[2], 3: t.stepClases, 4: t.stepEncuentros, 5: t.stepOrg, 6: isHotel ? t.steps[4] : t.steps[5], 7: t.steps[6] })[step] || "";
+  const organizationName = (isHotel || hasMeals(profile) || hasActivity(profile, "breakfast")) ? t.stepOrgStay : t.stepOrg;
+  const stepName = ({ 1: t.steps[1], 2: t.stepMilongasEncuentros, 3: t.stepClases, 5: organizationName, 7: t.steps[6] })[step] || "";
   let body = "";
 
   if (step === 0) body = `
@@ -120,19 +111,16 @@ function render() {
 
   if (step === 1 && profile) body = `<section class="stack">${summaryHtml(profile, lang)}${choice("ediciones", t.qEd, t.ed)}</section>`;
 
-  if (step >= 2 && step <= 6) {
-    const head = step === 5 ? `${eb(t.stepOrg)}<h2>${t.orgH}</h2>` : step === 6
-      ? `${eb(isHotel ? t.hotelEb : t.extEb)}<h2>${isHotel ? t.hotelH : t.extH}</h2>`
+  if ([2, 3, 5].includes(step)) {
+    const head = step === 5 ? `${eb(organizationName)}<h2>${organizationName === t.stepOrgStay ? t.orgStayH : t.orgH}</h2>`
       : eb(stepName);
     const G = groups(t, step).map((g) => groupBlock(g, t));
     body = `<section class="stack">${head}<p class="muted">${profileText().scale}</p>`;
-    if (step === 2) body += G[0] + G[1] + G[2] + djBlock(t);
-    else if (step === 3) body += G.join("");
-    else if (step === 4) body += G.join("");
-    else body += G.join("");
+    body += G.join("");
+    if (step === 2) body += djBlock(t);
     if (step === 5) body += `<fieldset class="group gold" data-tilt="3"><legend class="qh">${t.qNps}</legend><p class="muted">${t.npsS}</p>
       <div class="nps-options">${scale("nps", Array.from({ length: 11 }, (_, i) => [i, String(i)]), "nps")}</div></fieldset>`;
-    if (step === 6 && isHotel) body += choice("repetirHotel", t.qRepetir, t.repetir) + text("notaHotel", t.qHotelNota, t.phHotel, 2);
+    if (step === 5 && isHotel) body += choice("repetirHotel", t.qRepetir, t.repetir) + text("notaHotel", t.qHotelNota, t.phHotel, 2);
     body += `</section>`;
   }
 
@@ -148,9 +136,9 @@ function render() {
   if (step === 8) body = `
     <section class="stack center done"><img class="art-sm" src="../assets/bruja.webp" alt="">${eb(t.doneEb)}<h2>${t.doneH}</h2><p class="muted big">${t.doneP}</p><p class="sign">Joseba &amp; Bakartxo</p></section>`;
 
-  // Pasos visibles: "Tu estancia" (5) solo para Estado Puro + Hotel
+  // Organización y estancia comparten el paso 5; el hotel solo aparece si corresponde.
   const flow = visibleSteps();
-  const names = { 1: t.steps[1], 2: t.steps[2], 3: t.stepClases, 4: t.stepEncuentros, 5: t.stepOrg, 6: t.steps[4], 7: t.steps[6] };
+  const names = { 1: t.steps[1], 2: t.stepMilongasEncuentros, 3: t.stepClases, 5: organizationName, 7: t.steps[6] };
   const pos = flow.indexOf(step);
   if (step === 0 && profile) body += summaryHtml(profile, lang);
   if (profileError) body = `<section class="stack"><h2>${esc(profileText().invalid)}</h2></section>`;
