@@ -1,6 +1,6 @@
 import { LANGS, PACKS, T } from "./i18n.js?v=personalizada2-dj1";
-import { decodeProfile, hasActivity, hasMeals, hasClasses, packKey, questionApplies, stepsFor, summaryHtml, applyResponseProfile } from './profile.js?v=resumen-entrada1';
-import { PROFILE_TEXT } from './profile-labels.js?v=resumen-entrada1';
+import { decodeProfile, hasActivity, hasMeals, hasClasses, packKey, questionApplies, stepsFor, summaryHtml, applyResponseProfile } from './profile.js?v=resumen-entrada2';
+import { PROFILE_TEXT } from './profile-labels.js?v=resumen-entrada2';
 
 // ---------------------------------------------------------------------------
 // Configuración
