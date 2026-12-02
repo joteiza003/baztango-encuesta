@@ -476,11 +476,9 @@ textarea.fld{min-height:64px}
 .booking-details[open] .booking-columns{margin-top:10px;animation:item .45s var(--ease) both}
 @media(max-width:600px){.booking-details > summary{flex-direction:column;align-items:flex-start;gap:8px}.booking-toggle{padding:5px 10px;font-size:11px}}
 
-/* Pregunta sin responder al intentar avanzar */
-.missing > .rl b,.missing > legend.qh,fieldset.missing > legend{color:var(--red-2)}
-.row.missing{border-top-color:rgba(255,90,60,.55)}
-.missing .seg span,.missing .opt span{border-color:rgba(255,90,60,.75);box-shadow:0 0 0 1px rgba(255,90,60,.25) inset}
-.missing{animation:shake .45s}
+/* Pregunta sin responder: solo el texto de la pregunta en rojo y un punto; sin sombras ni animaciones */
+.row.missing .rl b,fieldset.missing > legend{color:var(--red-2)}
+.row.missing .rl b::before,fieldset.q.missing > legend::before{content:"";display:inline-block;width:7px;height:7px;margin-right:7px;border-radius:50%;background:var(--red-2);vertical-align:.12em}
 
 /* Móvil y pantallas táctiles: mismos efectos visibles, mucho menos coste de pintado */
 @media (hover: none), (pointer: coarse), (max-width: 899px){
