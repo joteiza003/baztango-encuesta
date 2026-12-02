@@ -1,4 +1,4 @@
-import { PROFILE_TEXT, SUMMARY_LAYOUT, LUNCHES, DINNERS } from './profile-labels.js?v=resumen-entrada2';
+import { PROFILE_TEXT, SUMMARY_LAYOUT, LUNCHES, DINNERS } from './profile-labels.js?v=resumen-entrada4';
 
 export const MEALS = ['dJue','lVie','dVie','lSab','dSab','lDom','dExtra'];
 const CODES = new Set(['mJue','mVie','mSab','mBienvenida','mVespertina','mAtardecer',
@@ -91,7 +91,7 @@ export function summaryHtml(p, language) {
     return `<li><span>${escape(item.text)}</span>${badge ? ` <small class="booking-extra">${escape(badge)}</small>` : ''}</li>`;
   }).join('')}</ul></div>`).join('');
   const hotel=hasActivity(p,'hotel') ? `<br><span>${escape(t.hotel)}</span>` : '';
-  return `<section class="booking-summary"><h2>${escape(t.title)}</h2><p><strong class="booking-pack">${escape(t.summary.pack)}: ${escape(displayPackName(p.p))}</strong><br><span>${escape(t.code)}: ${escape(p.id)}</span>${hotel}</p><div class="booking-columns">${sections}</div></section>`;
+  return `<section class="booking-summary"><h2>${escape(t.title)}</h2><p><strong class="booking-pack">${escape(t.summary.pack)}: ${escape(displayPackName(p.p))}</strong>${hotel}</p><div class="booking-columns">${sections}</div></section>`;
 }
 
 export function applyResponseProfile(out, p) {
