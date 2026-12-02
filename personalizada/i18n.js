@@ -15,7 +15,7 @@ export const T = {
     lead: "Cuéntanos cómo fueron tus días y noches de <em>intenso color y sabor.</em>",
     introEb: "Cuestionario", introH: "Gracias por bailar <em>hasta el amanecer.</em>",
     introP: "Veinte ediciones después, cada abrazo nos sigue enseñando algo. Tu opinión nos ayuda a cuidar lo que funciona y a mejorar lo que no para Baztango 21.",
-    f1v: "4 min", f1l: "Lo que dura una tanda", f2v: "Confidencial", f2l: "El email es opcional", f3v: "A tu medida", f3l: "Según tu pack",
+    f1v: "4 min", f1l: "Lo que dura una tanda", f2v: "Anónima", f2l: "El email es opcional", f3v: "A tu medida", f3l: "Según tu pack",
     start: "Empezar", next: "Siguiente", back: "↩ Atrás", send: "Enviar respuestas", sending: "Enviando…",
     steps: ["", "Tu Baztango", "Milongas y DJs", "Clases y encuentros", "Tu estancia", "Tu llegada", "Baztango 21"],
     scale: "1 = mejorable · 5 = inolvidable · N/A si no lo viviste", na: "N/A",
@@ -52,6 +52,8 @@ export const T = {
     sugAdd: "+ Añadir sugerencia", phSug: "Tu sugerencia…", qVesp: "En la Milonga Vespertina del viernes, ¿te gusta la sangría o prefieres chocolate caliente?", oVesp: ["Sangría", "Chocolate caliente", "Me da igual"], qCubano: "En la fiesta al Son Cubano, ¿te quedas con la sidra o volverías al vino?", oCubano: ["Sidra", "Vino", "Me da igual"], qClasesFmt: "¿Cómo te gustarían las clases en próximas ediciones?", oClases: ["Dos clases, como ahora", "Más clases", "Clases por niveles"], qDjs: "¿A qué DJs de este año te gustaría volver a escuchar?", djsHint: "Puedes marcar varios", qDjNuevos: "¿Qué DJ te gustaría escuchar en próximas ediciones?", phDj: "Nombre del DJ (y ciudad, si quieres)",
     qTomoClases: "¿Asististe a alguna de las clases?", oTomoClases: ["Sí", "No"],
     stepOrg: "Organización", orgH: "La organización, <em>a examen.</em>",
+    stepOrgStay: "Organización y estancia", orgStayH: "La organización <em>y tu estancia.</em>",
+    stepMilongasEncuentros: "Milongas, DJs y encuentros",
     stepClases: "Clases", stepEncuentros: "Encuentros"
   },
   eu: {
@@ -59,7 +61,7 @@ export const T = {
     lead: "Kontaiguzu nolakoak izan ziren zure <em>kolore eta zapore biziko</em> egun eta gauak.",
     introEb: "Galdetegia", introH: "Eskerrik asko <em>egunsentira arte</em> dantzatzeagatik.",
     introP: "Hogei edizioren ondoren, besarkada bakoitzak zerbait irakasten digu oraindik. Zure iritziak lagunduko digu ondo dabilena zaintzen eta hobetu beharrekoa hobetzen Baztango 21erako.",
-    f1v: "4 min", f1l: "Tanda batek irauten duena", f2v: "Konfidentziala", f2l: "Emaila aukerakoa da", f3v: "Zure neurrira", f3l: "Zure paketearen arabera",
+    f1v: "4 min", f1l: "Tanda batek irauten duena", f2v: "Anonimoa", f2l: "Emaila aukerakoa da", f3v: "Zure neurrira", f3l: "Zure paketearen arabera",
     start: "Hasi", next: "Hurrengoa", back: "↩ Atzera", send: "Erantzunak bidali", sending: "Bidaltzen…",
     steps: ["", "Zure Baztango", "Milongak eta DJak", "Klaseak eta topaketak", "Zure egonaldia", "Zure etorrera", "Baztango 21"],
     scale: "1 = hobetzekoa · 5 = ahaztezina · N/A ez bazinen", na: "N/A",
@@ -96,6 +98,8 @@ export const T = {
     sugAdd: "+ Iradokizuna gehitu", phSug: "Zure iradokizuna…", qVesp: "Ostiraleko Arratsaldeko milongan, sangria gustatzen zaizu ala nahiago duzu txokolate beroa?", oVesp: ["Sangria", "Txokolate beroa", "Berdin zait"], qCubano: "Doinu kubatarreko festan, sagardoarekin geratzen zara ala ardora itzuliko zinateke?", oCubano: ["Sagardoa", "Ardoa", "Berdin zait"], qClasesFmt: "Nola nahiko zenituzke klaseak hurrengo edizioetan?", oClases: ["Bi klase, orain bezala", "Klase gehiago", "Mailakako klaseak"], qDjs: "Aurtengo zein DJ entzun nahiko zenituzke berriro?", djsHint: "Hainbat marka ditzakezu", qDjNuevos: "Zein DJ entzun nahiko zenituzke hurrengo edizioetan?", phDj: "DJaren izena (eta hiria, nahi baduzu)",
     qTomoClases: "Klaseren batera joan zinen?", oTomoClases: ["Bai", "Ez"],
     stepOrg: "Antolaketa", orgH: "Antolaketa, <em>azterketan.</em>",
+    stepOrgStay: "Antolaketa eta egonaldia", orgStayH: "Antolaketa <em>eta zure egonaldia.</em>",
+    stepMilongasEncuentros: "Milongak, DJak eta topaketak",
     stepClases: "Klaseak", stepEncuentros: "Topaketak"
   },
   en: {
@@ -103,7 +107,7 @@ export const T = {
     lead: "Tell us how your days and nights of <em>intense colour and flavour</em> went.",
     introEb: "Survey", introH: "Thank you for dancing <em>until dawn.</em>",
     introP: "Twenty editions on, every embrace still teaches us something. Your feedback helps us keep what works and improve what doesn't for Baztango 21.",
-    f1v: "4 min", f1l: "About one tanda", f2v: "Confidential", f2l: "Email is optional", f3v: "Tailored", f3l: "To your package",
+    f1v: "4 min", f1l: "About one tanda", f2v: "Anonymous", f2l: "Email is optional", f3v: "Tailored", f3l: "To your package",
     start: "Start", next: "Next", back: "↩ Back", send: "Send answers", sending: "Sending…",
     steps: ["", "Your Baztango", "Milongas & DJs", "Classes & gatherings", "Your stay", "Getting here", "Baztango 21"],
     scale: "1 = could be better · 5 = unforgettable · N/A if you weren't there", na: "N/A",
@@ -140,6 +144,8 @@ export const T = {
     sugAdd: "+ Add a suggestion", phSug: "Your suggestion…", qVesp: "At Friday's afternoon milonga, do you like the sangria or would you prefer hot chocolate?", oVesp: ["Sangria", "Hot chocolate", "No preference"], qCubano: "At the Cuban music party, do you stick with cider or would you go back to wine?", oCubano: ["Cider", "Wine", "No preference"], qClasesFmt: "How would you like the classes in future editions?", oClases: ["Two classes, as now", "More classes", "Classes by level"], qDjs: "Which of this year's DJs would you like to hear again?", djsHint: "You can pick several", qDjNuevos: "Which DJ would you like to hear in future editions?", phDj: "DJ's name (and city, if you like)",
     qTomoClases: "Did you attend any of the classes?", oTomoClases: ["Yes", "No"],
     stepOrg: "Organisation", orgH: "The organisation, <em>under review.</em>",
+    stepOrgStay: "Organisation and stay", orgStayH: "The organisation <em>and your stay.</em>",
+    stepMilongasEncuentros: "Milongas, DJs and gatherings",
     stepClases: "Classes", stepEncuentros: "Gatherings"
   },
   fr: {
@@ -147,7 +153,7 @@ export const T = {
     lead: "Racontez-nous vos jours et vos nuits <em>de couleur et de saveur intenses.</em>",
     introEb: "Questionnaire", introH: "Merci d'avoir dansé <em>jusqu'à l'aube.</em>",
     introP: "Vingt éditions plus tard, chaque abrazo nous apprend encore quelque chose. Votre avis nous aide à garder ce qui fonctionne et à améliorer le reste pour Baztango 21.",
-    f1v: "4 min", f1l: "Le temps d'une tanda", f2v: "Confidentiel", f2l: "L'e-mail est facultatif", f3v: "Sur mesure", f3l: "Selon votre forfait",
+    f1v: "4 min", f1l: "Le temps d'une tanda", f2v: "Anonyme", f2l: "L'e-mail est facultatif", f3v: "Sur mesure", f3l: "Selon votre forfait",
     start: "Commencer", next: "Suivant", back: "↩ Retour", send: "Envoyer mes réponses", sending: "Envoi…",
     steps: ["", "Votre Baztango", "Milongas et DJs", "Cours et rencontres", "Votre séjour", "Votre arrivée", "Baztango 21"],
     scale: "1 = à améliorer · 5 = inoubliable · N/A si vous n'y étiez pas", na: "N/A",
@@ -184,6 +190,8 @@ export const T = {
     sugAdd: "+ Ajouter une suggestion", phSug: "Votre suggestion…", qVesp: "Pour la milonga de l'après-midi du vendredi, vous aimez la sangria ou vous préférez le chocolat chaud ?", oVesp: ["Sangria", "Chocolat chaud", "Peu importe"], qCubano: "Pour la fête au son cubain, vous gardez le cidre ou vous reviendriez au vin ?", oCubano: ["Cidre", "Vin", "Peu importe"], qClasesFmt: "Comment aimeriez-vous les cours lors des prochaines éditions ?", oClases: ["Deux cours, comme maintenant", "Plus de cours", "Cours par niveaux"], qDjs: "Quels DJs de cette année aimeriez-vous réécouter ?", djsHint: "Vous pouvez en choisir plusieurs", qDjNuevos: "Quel DJ aimeriez-vous écouter lors des prochaines éditions ?", phDj: "Nom du DJ (et ville, si vous voulez)",
     qTomoClases: "Avez-vous suivi l'un des cours ?", oTomoClases: ["Oui", "Non"],
     stepOrg: "Organisation", orgH: "L'organisation, <em>à l'épreuve.</em>",
+    stepOrgStay: "Organisation et séjour", orgStayH: "L’organisation <em>et ton séjour.</em>",
+    stepMilongasEncuentros: "Milongas, DJs et rencontres",
     stepClases: "Cours", stepEncuentros: "Rencontres"
   },
   de: {
@@ -191,7 +199,7 @@ export const T = {
     lead: "Erzähl uns von deinen Tagen und Nächten voller <em>Farbe und Geschmack.</em>",
     introEb: "Umfrage", introH: "Danke, dass du <em>bis zum Morgengrauen</em> getanzt hast.",
     introP: "Nach zwanzig Ausgaben lehrt uns jede Umarmung noch etwas. Deine Meinung hilft uns, Gutes zu bewahren und Schwächen für Baztango 21 zu verbessern.",
-    f1v: "4 Min.", f1l: "So lang wie eine Tanda", f2v: "Vertraulich", f2l: "E-Mail ist freiwillig", f3v: "Passend", f3l: "Zu deinem Paket",
+    f1v: "4 Min.", f1l: "So lang wie eine Tanda", f2v: "Anonym", f2l: "E-Mail ist freiwillig", f3v: "Passend", f3l: "Zu deinem Paket",
     start: "Los geht's", next: "Weiter", back: "↩ Zurück", send: "Antworten senden", sending: "Wird gesendet…",
     steps: ["", "Dein Baztango", "Milongas & DJs", "Kurse & Begegnungen", "Dein Aufenthalt", "Deine Anreise", "Baztango 21"],
     scale: "1 = ausbaufähig · 5 = unvergesslich · N/A, wenn du nicht dabei warst", na: "N/A",
@@ -228,6 +236,8 @@ export const T = {
     sugAdd: "+ Vorschlag hinzufügen", phSug: "Dein Vorschlag…", qVesp: "Bei der Nachmittagsmilonga am Freitag: Magst du die Sangria oder lieber heiße Schokolade?", oVesp: ["Sangria", "Heiße Schokolade", "Egal"], qCubano: "Bei der Party mit kubanischer Musik: Bleibst du beim Cider oder lieber wieder Wein?", oCubano: ["Cider", "Wein", "Egal"], qClasesFmt: "Wie wünschst du dir die Kurse bei den nächsten Ausgaben?", oClases: ["Zwei Kurse, wie jetzt", "Mehr Kurse", "Kurse nach Niveau"], qDjs: "Welche DJs von diesem Jahr möchtest du wieder hören?", djsHint: "Mehrfachauswahl möglich", qDjNuevos: "Welchen DJ möchtest du bei den nächsten Ausgaben hören?", phDj: "Name des DJs (und Stadt, wenn du magst)",
     qTomoClases: "Hast du an einem der Kurse teilgenommen?", oTomoClases: ["Ja", "Nein"],
     stepOrg: "Organisation", orgH: "Die Organisation <em>auf dem Prüfstand.</em>",
+    stepOrgStay: "Organisation und Aufenthalt", orgStayH: "Die Organisation <em>und dein Aufenthalt.</em>",
+    stepMilongasEncuentros: "Milongas, DJs und Begegnungen",
     stepClases: "Kurse", stepEncuentros: "Begegnungen"
   }
 };
