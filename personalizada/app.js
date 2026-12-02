@@ -1,6 +1,6 @@
-import { LANGS, PACKS, T } from "./i18n.js?v=recorrido-unificado2";
-import { decodeProfile, hasActivity, hasMeals, hasClasses, packKey, questionApplies, stepsFor, summaryHtml, applyResponseProfile } from './profile.js?v=recorrido-unificado2';
-import { PROFILE_TEXT } from './profile-labels.js?v=recorrido-unificado2';
+import { LANGS, PACKS, T } from "./i18n.js?v=organizacion-antes-durante1";
+import { decodeProfile, hasActivity, hasMeals, hasClasses, packKey, questionApplies, stepsFor, summaryHtml, applyResponseProfile } from './profile.js?v=organizacion-antes-durante1';
+import { PROFILE_TEXT } from './profile-labels.js?v=organizacion-antes-durante1';
 
 // ---------------------------------------------------------------------------
 // Configuración
@@ -44,7 +44,7 @@ function rawGroups(t, s) {
     [t.gClases, [["claseA", t.claseA, `${t.vier} · ${t.ambos}`], ["claseB", t.claseB, `${t.saba} · ${t.ambos}`]]]
   ];
   if (s === 5) return [
-    [t.gOrg, [["informacion", t.info, t.infoS]]],
+    [t.gOrg, [["organizacionAntes", t.orgAntes, t.orgAntesS], ["organizacionDurante", t.orgDurante, t.orgDuranteS]]],
     ...(isHotel ? [[t.gEstancia, [["hHabitacion", t.habitacion, t.habitacionS], ["hLimpieza", t.limpieza, t.limpiezaS], ["hPersonal", t.personal, t.personalS], ["hParking", t.parking, t.parkingS]]]] : []),
     [t.gComida, [["hDesayuno", t.desayuno, t.desayunoS], ["hPension", profileText().mealsQuestion, profileText().mealsHint]]],
     ...(isHotel ? [[t.gTecho, [["hMismoTecho", t.techo, t.techoS]]]] : [])
