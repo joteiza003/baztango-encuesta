@@ -1,10 +1,10 @@
 // Código de la página de la encuesta en Wix (Velo). Pegar en el panel de código de esa página.
-// Requisitos: el bloque HTML se llama #encuesta y existe la colección CMS "EncuestaBaztango20"
+// Requisitos: el bloque HTML se llama #encuesta y existe la colección CMS "Import15" (Encuesta Baztango 20)
 // con permiso "Cualquiera puede añadir contenido" (formulario).
 import wixData from "wix-data";
 import wixLocation from "wix-location";
 
-const COLECCION = "EncuestaBaztango20";
+const COLECCION = "Import15"; // Encuesta Baztango 20: identificador confirmado en Wix
 
 // Solo se guardan estos campos (lo demás se ignora)
 const TEXTO = ["idioma", "pack", "ediciones", "tanda", "repetirHotel", "notaHotel", "ritmo", "momento", "mejoras", "sugerencias", "tomoClases", "clasesNiveles", "prefVespertina", "prefCubano", "formatoClases", "djsRepetir", "djPropuesto1", "djPropuesto2", "djPropuesto3", "sugCoctel", "sugTxakoli", "sugComida", "sugDesayuno", "sugPension", "volver", "email"];
@@ -13,7 +13,7 @@ const NUMERO = [
   "nps",
   "mJue", "mVie", "mSab", "mBienvenida", "mVespertina", "mAtardecer",
   "claseA", "claseB", "coctel", "sidra", "txakoli", "comida",
-  "pista", "sonido", "ambiente", "informacion", "reserva", "calidadPrecio",
+  "pista", "sonido", "ambiente", "organizacionAntes", "organizacionDurante", "informacion", "reserva", "calidadPrecio",
   "hHabitacion", "hLimpieza", "hPersonal", "hParking", "hDesayuno", "hPension", "hMismoTecho",
   "xLlegada", "xParking", "xInformacion", "xParte"
 ];
@@ -21,7 +21,7 @@ const NUMERO = [
 function limpiar(p) {
   const out = {};
   if (typeof p.clientId !== "string" || !/^[A-Za-z0-9_+.-]{1,100}$/.test(p.clientId)) throw new Error("Falta el código de entrada");
-  if (!["personalizada-v1", "personalizada-v2"].includes(p.surveyVersion)) throw new Error("Versión de encuesta no válida");
+  if (!["personalizada-v1", "personalizada-v2", "personalizada-v3"].includes(p.surveyVersion)) throw new Error("Versión de encuesta no válida");
   const profile = JSON.parse(p.surveyProfile || "null");
   const allowed = new Set(["mJue","mVie","mSab","mBienvenida","mVespertina","mAtardecer","coctel","sidra","txakoli","claseA","claseB","hotel","breakfast","dJue","lVie","dVie","lSab","dSab","lDom","dExtra"]);
   if (!profile || Object.keys(profile).sort().join(",") !== "i,p,v,x,y" || profile.v !== 1 ||
@@ -52,8 +52,14 @@ function limpiar(p) {
   }
   out.alojadoHotel = rights.has("hotel");
   out.pack = profile.p;
-  if (out.surveyVersion === "personalizada-v2") {
+  if (["personalizada-v2", "personalizada-v3"].includes(out.surveyVersion)) {
     for (const key of ["formatoClases", "clasesNiveles", "sugerencias"]) delete out[key];
+  }
+  if (out.surveyVersion === "personalizada-v3") {
+    for (const key of ["informacion", "reserva", "calidadPrecio"]) delete out[key];
+  } else {
+    delete out.organizacionAntes;
+    delete out.organizacionDurante;
   }
   out.tomoClases = classes ? "Sí" : "No";
   if (!out.consentimiento) delete out.email;
