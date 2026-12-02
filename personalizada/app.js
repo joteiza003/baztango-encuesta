@@ -1,4 +1,4 @@
-import { LANGS, PACKS, T } from "./i18n.js?v=personalizada2";
+import { LANGS, PACKS, T } from "./i18n.js?v=personalizada2-dj1";
 import { decodeProfile, hasActivity, hasMeals, hasClasses, packKey, questionApplies, stepsFor, summaryHtml, applyResponseProfile } from './profile.js?v=personalizada2';
 import { PROFILE_TEXT } from './profile-labels.js?v=personalizada2';
 
@@ -94,8 +94,8 @@ function groupBlock([q, rows], t) {
         <input class="fld" type="text" name="${sug}" maxlength="500" placeholder="${esc(t.phSug)}" aria-label="${esc(label)} · ${esc(t.sugAdd.replace(/^\+\s*/, ""))}" value="${esc(answers[sug] || "")}"></details>` : ""}</div>${rating(key, t)}</div>`).join("")}</fieldset>`;
 }
 function djBlock(t) {
-  return `<fieldset class="q"><legend class="qh">${t.qDjNuevos}</legend><div class="djs-new">${[1, 2, 3].map((n) => `
-      <label class="djn"><span>DJ ${n}</span><input class="fld" type="text" name="djPropuesto${n}" maxlength="120" placeholder="${esc(t.phDj)}" value="${esc(answers["djPropuesto" + n] || "")}"></label>`).join("")}</div></fieldset>`;
+  return `<fieldset class="q"><legend class="qh">${t.qDjNuevos}</legend>
+      <label class="djn"><span>DJ</span><input class="fld" type="text" name="djPropuesto1" maxlength="120" placeholder="${esc(t.phDj)}" value="${esc(answers.djPropuesto1 || "")}"></label></fieldset>`;
 }
 const eb = (s) => `<span class="eb">${s}</span>`;
 
@@ -370,8 +370,6 @@ function payload() {
     mejoras: str("mejoras"),
     tomoClases: opt("tomoClases", t.oTomoClases),
     djPropuesto1: str("djPropuesto1", 120),
-    djPropuesto2: str("djPropuesto2", 120),
-    djPropuesto3: str("djPropuesto3", 120),
     volver: opt("volver", t.volver),
     email: answers.consentimiento ? str("email", 200) : null,
     consentimiento: !!answers.consentimiento && !!str("email", 200)
