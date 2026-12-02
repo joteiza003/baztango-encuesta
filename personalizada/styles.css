@@ -475,3 +475,9 @@ textarea.fld{min-height:64px}
 .booking-details > summary:hover .booking-toggle{background:rgba(146,195,65,.1);transform:translateY(-1px)}
 .booking-details[open] .booking-columns{margin-top:10px;animation:item .45s var(--ease) both}
 @media(max-width:600px){.booking-details > summary{flex-direction:column;align-items:flex-start;gap:8px}.booking-toggle{padding:5px 10px;font-size:11px}}
+
+/* Pregunta sin responder al intentar avanzar */
+.missing > .rl b,.missing > legend.qh,fieldset.missing > legend{color:var(--red-2)}
+.row.missing{border-top-color:rgba(255,90,60,.55)}
+.missing .seg span,.missing .opt span{border-color:rgba(255,90,60,.75);box-shadow:0 0 0 1px rgba(255,90,60,.25) inset}
+.missing{animation:shake .45s}

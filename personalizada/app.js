@@ -1,4 +1,4 @@
-import { LANGS, PACKS, T } from "./i18n.js?v=nps-sin-tango1";
+import { LANGS, PACKS, T } from "./i18n.js?v=obligatorias1";
 import { decodeProfile, hasActivity, hasMeals, hasClasses, packKey, questionApplies, stepsFor, summaryHtml, applyResponseProfile } from './profile.js?v=plegado1';
 import { PROFILE_TEXT } from './profile-labels.js?v=anonimo1';
 
@@ -186,6 +186,11 @@ app.addEventListener("change", (e) => {
   if (el.type === "checkbox") answers[el.name] = el.checked;
   else answers[el.name] = el.value;
   if (el.name === "pack") warn("");
+  const box = el.closest(".missing");
+  if (box && el.type === "radio") {
+    box.classList.remove("missing");
+    if (!app.querySelector(".missing") && document.getElementById("warn")?.textContent === T[lang].needAll) warn("");
+  }
   if (el.name === "tomoClases") {
     const box = app.querySelector('[data-show-when="tomoClases"]');
     if (box) box.hidden = el.value !== "0";
@@ -211,6 +216,29 @@ app.addEventListener("click", (e) => {
 });
 
 function warn(msg) { const w = document.getElementById("warn"); if (w) w.textContent = msg; }
+// Preguntas de opción (valoraciones, elecciones, recomendación) visibles en la página actual sin responder.
+// Los campos de texto y el email siguen siendo opcionales.
+function unanswered() {
+  const card = app.querySelector(".card");
+  if (!card) return [];
+  const names = new Set();
+  card.querySelectorAll('input[type="radio"]').forEach((i) => {
+    if (!i.closest(".pg-off") && !i.closest("[hidden]")) names.add(i.name);
+  });
+  return [...names].filter((n) => answers[n] === undefined || answers[n] === "")
+    .map((n) => card.querySelector(`input[name="${n}"]`))
+    .map((i) => i.closest(".row") || i.closest("fieldset") || i.parentElement);
+}
+function blockIfUnanswered() {
+  const missing = unanswered();
+  app.querySelectorAll(".missing").forEach((el) => el.classList.remove("missing"));
+  if (!missing.length) return false;
+  missing.forEach((el) => el.classList.add("missing"));
+  warn(T[lang].needAll);
+  const r = missing[0].getBoundingClientRect();
+  if (r.top < 0 || r.bottom > window.innerHeight) missing[0].scrollIntoView({ behavior: "smooth", block: "center" });
+  return true;
+}
 function visibleSteps() {
   return stepsFor(profile, answers.pack === "ep");
 }
@@ -329,6 +357,7 @@ function next() {
   if (profileError) return;
   const t = T[lang];
   if (step === 1 && !answers.pack && (pages[page] || []).some((x) => x.el.querySelector(".packs"))) return warn(t.needPack);
+  if (blockIfUnanswered()) return;
   if (page < pages.length - 1) return showPage(page + 1, "next");
   if (step === 1 && !answers.pack) return warn(t.needPack);
   if (step === 7) {
